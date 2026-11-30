@@ -9,13 +9,44 @@
   (function theme() {
     const b = $("btn-theme"), racine = document.documentElement;
     if (!b) return;
-    const maj = () => { const sombre = racine.dataset.theme === "sombre"; b.setAttribute("aria-pressed", sombre); b.textContent = sombre ? "Thème clair" : "Thème sombre"; };
+    const maj = () => {
+      const sombre = racine.dataset.theme === "sombre", texte = sombre ? "Passer au thème clair" : "Passer au thème sombre";
+      b.setAttribute("aria-pressed", sombre); b.setAttribute("aria-label", texte); b.title = texte;
+    };
     b.addEventListener("click", () => {
       racine.dataset.theme = racine.dataset.theme === "sombre" ? "clair" : "sombre";
       try { localStorage.setItem("portail.theme", racine.dataset.theme); } catch (e) { /* stockage indisponible */ }
       maj();
     });
     maj();
+  })();
+
+  /* ---------- Barre de navigation : un filet apparaît dès qu'on fait défiler ---------- */
+  (function barre() {
+    const barre = $("barre");
+    if (!barre) return;
+    const maj = () => barre.classList.toggle("decollee", window.scrollY > 8);
+    window.addEventListener("scroll", maj, { passive: true });
+    maj();
+  })();
+
+  /* ---------- Diaporamas : chaque figure s'anime à son entrée à l'écran, puis à chaque survol ---------- */
+  (function diaporamas() {
+    const cartes = document.querySelectorAll(".diapo");
+    if (!cartes.length) return;
+    const jouer = carte => { carte.classList.remove("joue"); void carte.offsetWidth; carte.classList.add("joue"); };
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(entrees => entrees.forEach(e => {
+        if (e.isIntersecting) { jouer(e.target); obs.unobserve(e.target); }
+      }), { threshold: 0.45 });
+      cartes.forEach(c => obs.observe(c));
+    } else cartes.forEach(c => c.classList.add("joue"));
+    cartes.forEach(c => {
+      let attente = false;
+      const rejouer = () => { if (attente) return; attente = true; jouer(c); setTimeout(() => { attente = false; }, 1800); };
+      c.addEventListener("mouseenter", rejouer);
+      c.querySelector("a").addEventListener("focus", rejouer);
+    });
   })();
 
   /* ---------- Mue : une boucle for ---------- */

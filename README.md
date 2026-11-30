@@ -17,9 +17,10 @@ L'accueil renvoie aussi vers deux diaporamas publiés dans leurs propres dépôt
 
 Tout le site est dans `public/`, en fichiers statiques, sans dépendance :
 
-- `index.html` : la page d'accueil. Chaque bande présente un site dans ses propres couleurs et polices, avec un petit essai interactif.
+- `index.html` : la page d'accueil. Une barre fixe en haut (logo, liens vers les quatre sites et vers les diaporamas, bouton de thème), puis une bande par site dans ses propres couleurs et polices, avec un petit essai interactif, puis la section des diaporamas.
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` : le logo (un moulinet de quatre feuilles, une par site, dans l'ordre Mue, Synapse, Périple, Sésame).
 - `portail.css` : la feuille de style. Les couleurs de chaque site sont regroupées dans son bloc (`.site-mue`, `.site-synapse`, `.site-periple`, `.site-sesame`).
-- `portail.js` : les quatre essais (boucle `for`, neurone, polygones d'Archimède, chiffre de César).
+- `portail.js` : le thème, la barre, les quatre essais (boucle `for`, neurone, polygones d'Archimède, chiffre de César) et l'animation des figures des diaporamas.
 - `polices/` : les polices des quatre sites, servies par le portail (licence SIL Open Font License).
 - `nombre-derive/`, `recurrence/` : les diaporamas, inchangés.
 - `pyodide/` : l'interpréteur Python partagé par les quatre sites (voir `pyodide/LISEZ-MOI.txt`).
@@ -33,7 +34,7 @@ Astro ne sert qu'à publier le contenu de `public/` : chaque envoi sur la branch
 
 ## Ajouter un site ou un diaporama
 
-Un diaporama : déposer son dossier dans `public/` (ou le publier dans son propre dépôt), puis ajouter une ligne à la liste `.diapos` de `index.html`.
+Un diaporama : déposer son dossier dans `public/` (ou le publier dans son propre dépôt), puis copier une carte `<li class="diapo …">` de la liste `.diapos` dans `index.html`. Chaque carte a son écran (une figure SVG) et ses couleurs (`--acc`, `--acc2`, `--acc-texte`) dans `portail.css`.
 Un site : copier une bande `<section class="site …">` dans `index.html` et lui donner son bloc de couleurs dans `portail.css`.
 
 ## Fichiers communs aux quatre sites
