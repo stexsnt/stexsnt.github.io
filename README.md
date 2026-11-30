@@ -9,7 +9,7 @@ Page d'accueil commune aux quatre sites pour le lycée :
 | Périple | L'histoire des mathématiques | https://stexsnt.github.io/periple/ |
 | Sésame | La cryptologie, de César au quantique | https://stexsnt.github.io/sesame/ |
 
-Le dépôt héberge aussi deux diaporamas interactifs : `/nombre-derive/` et `/recurrence/`.
+Le dépôt héberge aussi trois diaporamas interactifs : `/nombre-derive/`, `/exponentielle/` et `/recurrence/`.
 L'accueil renvoie aussi vers deux diaporamas publiés dans leurs propres dépôts :
 [`stexsnt/approximation`](https://github.com/stexsnt/approximation) et [`stexsnt/produitscalaire`](https://github.com/stexsnt/produitscalaire).
 
@@ -22,7 +22,7 @@ Tout le site est dans `public/`, en fichiers statiques, sans dépendance :
 - `portail.css` : la feuille de style. Les couleurs de chaque site sont regroupées dans son bloc (`.site-mue`, `.site-synapse`, `.site-periple`, `.site-sesame`).
 - `portail.js` : le thème, la barre, les quatre essais (boucle `for`, neurone, polygones d'Archimède, chiffre de César) et l'animation des figures des diaporamas.
 - `polices/` : les polices des quatre sites, servies par le portail (licence SIL Open Font License).
-- `nombre-derive/`, `recurrence/` : les diaporamas, inchangés.
+- `nombre-derive/`, `exponentielle/`, `recurrence/` : les diaporamas (un fichier `index.html` chacun, notes de présentation avec la touche N).
 - `pyodide/` : l'interpréteur Python partagé par les quatre sites (voir `pyodide/LISEZ-MOI.txt`).
 
 ## Publication

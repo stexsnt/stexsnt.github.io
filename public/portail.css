@@ -223,6 +223,12 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 
 .diapos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 4vw, 3.25rem); }
 .diapo a { display: block; text-decoration: none; height: 100%; }
+/* Nombre impair de diaporamas : la dernière carte prend toute la largeur, écran à gauche, texte à droite. */
+.diapo:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.diapo:last-child:nth-child(odd) a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 3.25rem); align-content: center; }
+.diapo:last-child:nth-child(odd) .ecran { grid-row: 1 / span 5; align-self: start; }
+.diapo:last-child:nth-child(odd) .diapo-meta { margin-top: clamp(.5rem, 3vw, 2.5rem); }
+.diapo:last-child:nth-child(odd) .diapo-ouvrir { justify-self: start; }
 .diapo a:focus-visible { outline-offset: 8px; border-radius: 18px; }
 .ecran { position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; isolation: isolate;
   background: radial-gradient(70% 90% at 85% 0%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 65%),
@@ -252,6 +258,7 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .d-derive { --acc: #FFA45C; --acc2: #93ABFF; --acc-texte: #C2561B; }
 .d-approx { --acc: #FB7185; --acc2: #60A5FA; --acc-texte: #C8183F; }
 .d-scalaire { --acc: #22D3EE; --acc2: #F43F5E; --acc-texte: #0E7490; }
+.d-expo { --acc: #FF8A6B; --acc2: #98A6FF; --acc-texte: #B5381F; }
 .d-recurrence { --acc: #F3E7A6; --acc2: #7FD1AC; --acc-texte: #8A6A0C; }
 
 /* Les figures */
@@ -292,6 +299,12 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .d-recurrence .sol { stroke: var(--e-pale); stroke-width: 1; }
 .d-recurrence .l-init { font-size: 14px; fill: #7FD1AC; }
 
+
+.d-expo .segs { fill: none; stroke: var(--e-pale); stroke-width: 1.15; stroke-linecap: round; }
+.d-expo .exp { fill: none; stroke: #FF8A6B; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; }
+.d-expo .euler { fill: none; stroke: #98A6FF; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.d-expo .eu { fill: #98A6FF; stroke: var(--ecran); stroke-width: 1.5; }
+.d-expo .formule .pt2 { font-size: 14px; }
 /* Animations : jouées quand la carte entre à l'écran, puis à chaque survol (voir portail.js). */
 .fig .tangente, .fig .domino, .fig .point-dom, .d-scalaire .projete, .d-approx .loupe { transform-box: view-box; }
 .d-derive.joue .tangente { animation: secante 1.9s cubic-bezier(.65, 0, .25, 1) both; }
@@ -307,6 +320,10 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 @keyframes projette { from { scale: 0 1; opacity: 0; } }
 .d-scalaire.joue .l-oh { animation: apparait .5s ease 1.8s both; }
 .d-recurrence.joue .domino, .d-recurrence.joue .point-dom { animation: chute .5s cubic-bezier(.55, 0, .9, .45) both; animation-delay: calc(.3s + var(--i) * .13s); }
+.d-expo.joue .exp { animation: trace-exp 1.8s cubic-bezier(.5, 0, .2, 1) .2s both; }
+.d-expo.joue .eu { animation: apparait .4s ease both; animation-delay: calc(.4s + var(--i) * .25s); }
+.d-expo.joue .euler { animation: apparait .6s ease .5s both; }
+@keyframes trace-exp { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes chute { to { rotate: var(--alpha); } }
 .prof { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; margin-top: 1.2rem; }
 .prof-texte p { margin: 0 0 1rem; max-width: 38rem; color: var(--encre2); }
@@ -329,6 +346,7 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 /* ---------- Petits écrans ---------- */
 @media (max-width: 860px) {
   .diapos { grid-template-columns: minmax(0, 1fr); max-width: 36rem; }
+  .diapo:last-child:nth-child(odd) a { display: block; }
   .projection-tete { grid-template-columns: minmax(0, 1fr); }
   .site-int { grid-template-columns: minmax(0, 1fr); }
   .site-int.inverse .site-texte { order: 0; }
@@ -392,4 +410,5 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 [data-theme="sombre"] .d-approx { --acc-texte: #FB7185; }
 [data-theme="sombre"] .d-scalaire { --acc-texte: #22D3EE; }
 [data-theme="sombre"] .d-recurrence { --acc-texte: #F3E7A6; }
+[data-theme="sombre"] .d-expo { --acc-texte: #FF8A6B; }
 [data-theme="sombre"] .barre.decollee { box-shadow: 0 10px 30px -20px #000; }

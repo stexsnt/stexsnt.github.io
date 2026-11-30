@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une fonction égale à sa dérivée — la fonction exponentielle</title>
+<meta name="description" content="Diaporama interactif de Première spécialité : retrouver une fonction à partir de sa pente, champs de pentes de f′(x) = k, f′(x) = x et f′(x) = f(x), méthode d'Euler, définition de la fonction exponentielle.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<script>
+/* Même thème que l'accueil du portail si l'élève l'a choisi, sinon réglage de l'appareil. */
+(function(){var t=null;try{t=localStorage.getItem('portail.theme');}catch(e){}
+  if(t==='sombre')document.documentElement.dataset.theme='dark';else if(t==='clair')document.documentElement.dataset.theme='light';})();
+</script>
+<style>
+/* Idée de mise en page : papier chaud, grands titres en Fraunces, une couleur par équation,
+   partout la même : indigo pour f′(x) = k, sauge pour f′(x) = x, braise pour f′(x) = f(x). */
+:root{
+  --bg:#f6f4ef; --surface:#fcfbf8; --ink:#16171b; --muted:#6a6b70; --line:#dedbd3; --grid:#ebe8e1; --seg:#8e8f96;
+  --c1:#3346a8; --c2:#23795a; --c3:#c2412a; --pop:#fbe5d6; --on-pop:#3b1a10;
+  --ok:#1d6b4f; --no:#b3261e;
+  --display:"Fraunces","Iowan Old Style",Georgia,serif;
+  --body:"Geist","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#101114; --surface:#18191d; --ink:#eceae5; --muted:#a3a2a0; --line:#2d2e33; --grid:#222328; --seg:#6f7078;
+    --c1:#98a6ff; --c2:#72d4a8; --c3:#ff8a6b; --pop:#33201a; --on-pop:#ffd9c7;
+    --ok:#7fd1ac; --no:#f08a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101114; --surface:#18191d; --ink:#eceae5; --muted:#a3a2a0; --line:#2d2e33; --grid:#222328; --seg:#6f7078;
+  --c1:#98a6ff; --c2:#72d4a8; --c3:#ff8a6b; --pop:#33201a; --on-pop:#ffd9c7;
+  --ok:#7fd1ac; --no:#f08a80;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+.deck{position:relative;flex:1;min-height:0}
+.slide{position:absolute;inset:0;visibility:hidden;overflow-y:auto;
+  padding:clamp(18px,3.4vw,60px) clamp(18px,6vw,112px);
+  font-size:clamp(15px,min(1.55vw,2.7vh),25px);line-height:1.5;
+  display:flex;flex-direction:column;gap:.85em}
+.slide.on{visibility:visible}
+.eyebrow{font-size:.62em;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:500;display:flex;align-items:center;gap:.9em}
+.eyebrow::before{content:"";width:2.4em;height:1px;background:var(--muted)}
+h1,h2{font-family:var(--display);font-weight:340;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance;font-variation-settings:"opsz" 144}
+h1{font-size:5em}
+h2{font-size:2.55em;word-spacing:.06em}
+h2 mjx-container{margin-right:.12em}
+h1 em,h2 em{font-style:italic;font-weight:300}
+h1 em{color:var(--c3)}
+h2 em{color:var(--accent,var(--c3))}
+h3{font-family:var(--body);font-weight:600;font-size:.78em;letter-spacing:.06em;text-transform:uppercase;margin:0}
+p,ul,ol{margin:0}
+ul,ol{padding-left:1.1em;display:flex;flex-direction:column;gap:.45em}
+ul li::marker{color:var(--muted)}
+.lead{font-size:1.2em;max-width:30em;color:var(--muted)}
+.muted{color:var(--muted)}
+.e1{color:var(--c1);font-weight:600} .e2{color:var(--c2);font-weight:600} .e3{color:var(--c3);font-weight:600}
+.s1{--accent:var(--c1)} .s2{--accent:var(--c2)} .s3{--accent:var(--c3)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2.2em;align-items:center;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:.75em}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.05em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.85em 1.1em}
+.card.t1{border-top:2px solid var(--c1)} .card.t2{border-top:2px solid var(--c2)} .card.t3{border-top:2px solid var(--c3)}
+.box{background:var(--pop);color:var(--on-pop);border-radius:14px;padding:.8em 1.1em;font-weight:500}
+.math{font-size:1.05em;overflow-x:auto;padding:.15em 0}
+.fig{display:flex;flex-direction:column;gap:.5em;align-items:center;min-width:0}
+.fig canvas{display:block;width:min(100%,calc(46vh * 16 / 10));aspect-ratio:16/10;background:var(--surface);border:1px solid var(--line);border-radius:14px;touch-action:none}
+.fig canvas.prise{cursor:crosshair}
+.fig canvas:focus-visible{outline:2px solid var(--accent,var(--c3));outline-offset:3px}
+.ctl{display:flex;flex-wrap:wrap;gap:.5em 1.1em;align-items:center;justify-content:center;font-size:.72em;width:100%}
+.ctl label{display:flex;align-items:center;gap:.5em}
+.ctl input[type=range]{width:11em;accent-color:var(--accent,var(--ink))}
+.ctl input[type=checkbox]{accent-color:var(--accent,var(--ink));width:1.05em;height:1.05em}
+.ctl output{font-variant-numeric:tabular-nums;font-weight:600;min-width:2.6em;display:inline-block}
+button{font:inherit;font-weight:500;color:var(--bg);background:var(--ink);border:1px solid var(--ink);border-radius:99em;padding:.3em 1.1em;cursor:pointer;transition:opacity .15s}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:hover{opacity:.82}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
+.status{font-size:.76em;min-height:2.5em;text-align:center;max-width:34em;color:var(--muted)}
+.status b{color:var(--ink);font-weight:600}
+.read{font-size:.72em;font-variant-numeric:tabular-nums;display:grid;grid-template-columns:auto auto;gap:.2em 1.2em;justify-content:center;margin:0}
+.read dt{color:var(--muted)}
+.read dd{margin:0;font-weight:600;text-align:right;min-width:5em}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2em;flex:1;align-content:center}
+.trio .fig canvas{width:100%}
+.trio h3{display:flex;align-items:center;gap:.6em}
+.trio h3 i{display:inline-block;width:.7em;height:.7em;border-radius:50%}
+.trio p{font-size:.82em}
+.nw{white-space:nowrap}
+.defile{overflow-x:auto;width:100%}
+table.bilan{border-collapse:collapse;width:100%;min-width:34em;font-size:.8em}
+table.bilan th,table.bilan td{border-bottom:1px solid var(--line);padding:.55em .7em;text-align:left;vertical-align:middle}
+table.bilan thead th{font-weight:500;color:var(--muted);font-size:.85em;letter-spacing:.04em}
+table.bilan tbody th{font-weight:600}
+.code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.78em;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.9em 1.1em;white-space:pre;overflow-x:auto;margin:0}
+.code .k{color:var(--c1);font-weight:600} .code .n{color:var(--c3)} .code .c{color:var(--muted)}
+.vals{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.8em}
+.vals td,.vals th{border:1px solid var(--line);padding:.35em .8em;text-align:center}
+.vals th{font-weight:500;color:var(--muted)}
+.qs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
+.qs li{display:flex;flex-direction:column;gap:.55em}
+.qs .n{font-family:var(--display);font-style:italic;font-size:1.6em;line-height:1;color:var(--muted)}
+.answer{visibility:hidden;color:var(--c3);font-weight:600}
+.answer.shown{visibility:inherit}
+.hist{font-size:.85em;color:var(--muted);max-width:44em}
+.hist b{color:var(--ink);font-weight:600}
+.big{font-family:var(--display);font-size:1.6em;line-height:1.2;font-variant-numeric:tabular-nums;text-align:center}
+#notes{background:var(--surface);border-top:1px solid var(--line);padding:.8em clamp(18px,6vw,112px);font-size:clamp(14px,1.25vw,18px);max-height:26vh;overflow-y:auto;color:var(--muted)}
+#notes[hidden]{display:none}
+#notes b{font-family:var(--display);font-style:italic;font-weight:400;font-size:1.2em;color:var(--ink)}
+nav{display:flex;align-items:center;gap:.9em;padding:.6em clamp(18px,6vw,112px);border-top:1px solid var(--line);font-size:14px}
+nav button{background:transparent;color:var(--ink);border-color:var(--line);padding:.25em .9em}
+nav .count{font-variant-numeric:tabular-nums;color:var(--muted);min-width:4.5em;text-align:center}
+nav progress{flex:1;height:3px;accent-color:var(--c3);min-width:40px}
+nav .accueil{display:inline-flex;align-items:center;gap:.45em;color:var(--muted);text-decoration:none;font-weight:500}
+nav .accueil:hover{color:var(--ink)}
+nav .accueil svg{width:18px;height:18px}
+@media (max-width:760px){
+  .two,.trio,.qs{grid-template-columns:1fr}
+  h1{font-size:2.8em} h2{font-size:1.95em}
+  nav .hint,nav .accueil span{display:none}
+}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{e:'\\mathrm{e}',R:'\\mathbb{R}'}},svg:{fontCache:'global'}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" data-note="Annoncer l'enjeu du chapitre 8. Jusqu'ici, on partait d'une fonction pour calculer sa dérivée. Aujourd'hui, on fait le chemin inverse : on connaît la dérivée, on cherche la fonction. Et ce chemin va nous faire découvrir une fonction nouvelle.">
+  <div class="center">
+    <p class="eyebrow">Première · Spécialité mathématiques · Chapitre 8</p>
+    <h1>Une fonction égale<br>à sa <em>dérivée</em></h1>
+    <p class="lead">Retrouver une fonction quand on ne connaît que sa pente, et découvrir ainsi la fonction exponentielle.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-note="Rappeler que f′(a) est le coefficient directeur de la tangente au point d'abscisse a. Si on connaît la pente en chaque point, on peut dessiner en chaque point un petit morceau de tangente : c'est un champ de pentes. Cliquer dans la figure à plusieurs endroits : la courbe qui passe par le point choisi suit les segments. Nommer une seule fois les équations différentielles (Terminale), puis ne plus utiliser le mot.">
+  <p class="eyebrow">Le problème</p>
+  <h2>On connaît la pente,<br>pas la <em>fonction</em></h2>
+  <div class="two">
+    <div class="col">
+      <p>En chaque point de la courbe, \(f'(x)\) est le <b>coefficient directeur de la tangente</b>.</p>
+      <p>Si une relation donne cette pente, on dessine en chaque point un petit segment de tangente : c'est un <b>champ de pentes</b>.</p>
+      <p>La courbe cherchée doit <b>suivre les segments</b>. Cliquez dans la figure pour choisir son point de départ.</p>
+      <p class="muted">Une égalité qui fait intervenir la dérivée d'une fonction inconnue s'appelle une <i>équation différentielle</i>. Vous les étudierez en Terminale.</p>
+    </div>
+    <div class="fig" id="f-intro"></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide s1" data-note="Premier cas, le plus simple : la pente est la même partout. Faire varier k : tous les segments tournent ensemble. Les élèves reconnaissent les droites de coefficient directeur k. Cocher « Toutes les solutions » : une famille de droites parallèles. Insister sur la dernière phrase : une fois le point de départ imposé, il n'y a plus qu'une seule solution.">
+  <p class="eyebrow">Cas 1 · la pente ne dépend de rien</p>
+  <h2><span class="nw">\(f'(x)=k\)&nbsp;:</span> des <em>droites</em></h2>
+  <div class="two">
+    <div class="col">
+      <p>La pente vaut \(k\) en tout point : <b class="e1">tous les segments sont parallèles</b>.</p>
+      <p>Les courbes qui les suivent sont des droites de coefficient directeur \(k\) :</p>
+      <p class="math">\[f(x)=kx+b\qquad\text{car}\qquad (kx+b)'=k.\]</p>
+      <p class="box">Si l'on impose le point de départ, par exemple \(f(0)=b\), il n'y a plus qu'<b>une seule</b> solution.</p>
+    </div>
+    <div class="fig" id="f-k"></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide s2" data-note="Deuxième cas : la pente dépend de l'abscisse. Faire remarquer que, sur une même verticale, tous les segments sont identiques. Résultat : les courbes sont toutes la même parabole, décalée vers le haut ou vers le bas. Les élèves peuvent le vérifier en dérivant x²/2 + c. Déplacer le point de départ, puis cocher « Toutes les solutions ».">
+  <p class="eyebrow">Cas 2 · la pente ne dépend que de x</p>
+  <h2><span class="nw">\(f'(x)=x\)&nbsp;:</span> des <em>paraboles</em></h2>
+  <div class="two">
+    <div class="col">
+      <p>La pente au point d'abscisse \(x\) vaut \(x\) : <b class="e2">sur chaque verticale, les segments sont identiques</b>.</p>
+      <p>Les courbes sont des paraboles qui se déduisent les unes des autres par <b>translation verticale</b> :</p>
+      <p class="math">\[f(x)=\frac{x^2}{2}+c\qquad\text{car}\qquad\Big(\frac{x^2}{2}+c\Big)'=x.\]</p>
+      <p class="box">Encore une fois, un point de départ donné fixe \(c\) : <b>une seule</b> solution.</p>
+    </div>
+    <div class="fig" id="f-x"></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide s3" data-note="Le cas décisif. Faire observer que, cette fois, c'est sur chaque horizontale que les segments sont identiques : la pente est égale à la hauteur. Sur l'axe des abscisses, la pente est nulle : la fonction nulle est une solution. Demander aux élèves de chercher une fonction connue qui convienne : affine, carré, inverse, racine carrée… aucune. Déplacer le point : les courbes ne se croisent jamais et ont toutes la même forme.">
+  <p class="eyebrow">Cas 3 · la pente dépend de la hauteur</p>
+  <h2><span class="nw">\(f'(x)=f(x)\)&nbsp;:</span> une courbe <em>inconnue</em></h2>
+  <div class="two">
+    <div class="col">
+      <p>La pente en un point est égale à son ordonnée : <b class="e3">sur chaque horizontale, les segments sont identiques</b>.</p>
+      <ul>
+        <li>Plus la courbe monte, plus elle monte vite.</li>
+        <li>Sur l'axe des abscisses, la pente est nulle : la fonction nulle convient.</li>
+        <li>Les courbes ne se croisent jamais.</li>
+      </ul>
+      <p class="box">Aucune fonction connue ne vérifie \(f'=f\) avec \(f(0)=1\). Il faut en <b>construire</b> une.</p>
+    </div>
+    <div class="fig" id="f-f"></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-note="Diapositive de synthèse visuelle, à faire décrire par les élèves : de quoi dépend la pente, et ce que cela donne pour les courbes. Les deux premiers cas se résolvent avec des fonctions connues. Le troisième non : c'est lui qui va définir une nouvelle fonction.">
+  <p class="eyebrow">Comparer</p>
+  <h2>De quoi dépend la <em>pente</em> ?</h2>
+  <div class="trio">
+    <div class="col"><h3><i style="background:var(--c1)"></i>\(f'(x)=k\)</h3><div class="fig" id="m-k"></div><p>De rien : segments parallèles, solutions <b>affines</b>.</p></div>
+    <div class="col"><h3><i style="background:var(--c2)"></i>\(f'(x)=x\)</h3><div class="fig" id="m-x"></div><p>De \(x\) : segments identiques sur chaque <b>verticale</b>, paraboles <b>translatées verticalement</b>.</p></div>
+    <div class="col"><h3><i style="background:var(--c3)"></i>\(f'(x)=f(x)\)</h3><div class="fig" id="m-f"></div><p>De \(f(x)\) : segments identiques sur chaque <b>horizontale</b>, une fonction <b>nouvelle</b>.</p></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide s3" data-note="Faire le lien avec l'approximation affine (diaporama précédent, chapitre de dérivation). Pour une fonction égale à sa dérivée, on remplace f′(x) par f(x) : on obtient une multiplication par 1 + h à chaque pas. Les valeurs obtenues forment donc une suite géométrique de raison 1 + h. C'est le paragraphe 4.1 du cours.">
+  <p class="eyebrow">Construire la courbe · l'idée</p>
+  <h2>Avancer à petits <em>pas</em></h2>
+  <div class="center">
+    <p>Si \(f\) est dérivable en \(x\) et \(h\) proche de \(0\), l'approximation affine donne :</p>
+    <p class="math">\[f(x+h)\approx f(x)+h\,f'(x).\]</p>
+    <p>Pour une fonction égale à sa dérivée, \(f'(x)=f(x)\), donc :</p>
+    <p class="math">\[f(x+h)\approx f(x)+h\,f(x)=(1+h)\,f(x).\]</p>
+    <p class="box">En partant de \(f(0)=1\), chaque pas multiplie par \(1+h\) : les valeurs approchées de \(f(h)\), \(f(2h)\), … forment une suite <b>géométrique</b> de raison \(1+h\).</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide s3" data-note="La méthode d'Euler en direct. Commencer avec h = 1 : un seul pas, on obtient 2. Puis h = 0,5 : 2,25. Faire avancer pas à pas pour montrer que chaque segment suit la pente du point où l'on se trouve. Diminuer h : la ligne brisée se rapproche d'une courbe, et la valeur en x = 1 se rapproche de 2,718. Révéler enfin la courbe exacte.">
+  <p class="eyebrow">Construire la courbe · la méthode d'Euler</p>
+  <h2>Suivre les segments, <em>pas à pas</em></h2>
+  <div class="two">
+    <div class="col">
+      <p>On part du point \((0\,;1)\). À chaque pas, on suit la pente du point où l'on est, sur une longueur \(h\) :</p>
+      <p class="math">\[y_0=1\qquad y_{n+1}=(1+h)\,y_n.\]</p>
+      <p>Plus le pas \(h\) est petit, plus la ligne brisée épouse les segments.</p>
+      <p class="box">Quand \(h\) diminue, la valeur obtenue en \(x=1\) se stabilise autour de \(2{,}718\).</p>
+    </div>
+    <div class="fig" id="f-euler"></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide s3" data-note="Le programme du cours, paragraphe 4.1. Le faire tourner sur Vittascience ou sur la NumWorks. euler(h, n) renvoie une valeur approchée de e puissance nh. Avec n = 1/h, on approche f(1). Le tableau de droite est le paragraphe 4.2 : (1 + 1/n) puissance n, c'est exactement Euler avec h = 1/n.">
+  <p class="eyebrow">Construire la courbe · en Python</p>
+  <h2>Le même calcul, <em>en Python</em></h2>
+  <div class="two">
+    <div class="col">
+<pre class="code"><span class="k">def</span> euler(h, n):
+    x = <span class="n">0</span>
+    y = <span class="n">1</span>
+    <span class="k">for</span> i <span class="k">in</span> range(n):
+        y = y + h * y
+        x = x + h
+    <span class="k">return</span> y</pre>
+      <p class="muted">Chaque tour de boucle fait un pas : \(y\) est multiplié par \(1+h\).</p>
+    </div>
+    <div class="col">
+      <table class="vals" aria-label="Valeurs renvoyées par la fonction euler">
+        <thead><tr><th>Appel</th><th>Pas \(h\)</th><th>Résultat</th></tr></thead>
+        <tbody>
+          <tr><td><code>euler(1, 1)</code></td><td>\(1\)</td><td>\(2\)</td></tr>
+          <tr><td><code>euler(0.5, 2)</code></td><td>\(0{,}5\)</td><td>\(2{,}25\)</td></tr>
+          <tr><td><code>euler(0.1, 10)</code></td><td>\(0{,}1\)</td><td>\(\approx 2{,}5937\)</td></tr>
+          <tr><td><code>euler(0.01, 100)</code></td><td>\(0{,}01\)</td><td>\(\approx 2{,}7048\)</td></tr>
+          <tr><td><code>euler(0.001, 1000)</code></td><td>\(0{,}001\)</td><td>\(\approx 2{,}7169\)</td></tr>
+        </tbody>
+      </table>
+      <p>Avec \(h=\frac1n\), le résultat est \(\left(1+\frac1n\right)^n\), qui se rapproche de \(2{,}718\ldots\) quand \(n\) devient grand.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide s3" data-note="On formalise. La figure a suggéré qu'une seule courbe passe par (0 ; 1). Le lemme montre qu'une telle fonction ne s'annule jamais : c'est lui qui permet la démonstration d'unicité, faite dans le cours (paragraphe 1.1). L'existence est admise : la méthode d'Euler en donne une construction approchée.">
+  <p class="eyebrow">Définition</p>
+  <h2>La fonction <em>exponentielle</em></h2>
+  <div class="center">
+    <p class="card t3"><b>Lemme.</b> S'il existe une fonction \(f\) dérivable sur \(\R\) telle que \(f(0)=1\) et \(f'=f\), alors, pour tout réel \(x\), \(f(x)\times f(-x)=1\) : cette fonction <b>ne s'annule jamais</b>.</p>
+    <p class="card t3"><b>Théorème.</b> Il existe une <b>unique</b> fonction \(f\) définie et dérivable sur \(\R\) telle que \(f(0)=1\) et \(f'(x)=f(x)\) pour tout réel \(x\). <span class="muted">(Existence admise, unicité démontrée dans le cours.)</span></p>
+    <p class="box"><b>Définition.</b> Cette fonction est la <b>fonction exponentielle</b>, notée \(\exp\) : \(\quad\exp(0)=1\quad\text{et}\quad\exp'(x)=\exp(x)\) pour tout réel \(x\).</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide s3" data-note="Ce que la figure laisse voir et que le cours démontrera : la courbe passe par (0 ; 1), la tangente en 0 a pour équation y = x + 1, la fonction est strictement croissante car sa pente est sa hauteur, positive. Déplacer le curseur : le produit exp(x) × exp(−x) reste égal à 1, c'est le lemme. On note e = exp(1), environ 2,718.">
+  <p class="eyebrow">Premières lectures</p>
+  <h2>Ce que montre la <em>courbe</em></h2>
+  <div class="two">
+    <div class="col">
+      <ul>
+        <li>\(\exp(0)=1\) : la courbe passe par \((0\,;1)\).</li>
+        <li>Tangente en \(0\) : \(y=\exp'(0)(x-0)+\exp(0)\), soit \(y=x+1\).</li>
+        <li>La courbe reste au-dessus de l'axe des abscisses et <b>monte</b> : sa pente est sa hauteur.</li>
+        <li>\(\exp(x)\times\exp(-x)=1\) : faites varier \(x\).</li>
+      </ul>
+      <p class="box">On note \(\e=\exp(1)\approx2{,}718\).</p>
+    </div>
+    <div class="fig" id="f-lect"></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-note="Bilan à recopier. Les trois lignes ont la même structure : une famille de solutions, et une seule si l'on impose la valeur en 0. La troisième ligne est la seule qui ait demandé une fonction nouvelle.">
+  <p class="eyebrow">Bilan</p>
+  <h2>Trois équations, trois <em>familles</em></h2>
+  <div class="center">
+    <div class="defile"><table class="bilan">
+      <thead><tr><th scope="col">Équation</th><th scope="col">La pente dépend de</th><th scope="col">Solutions</th><th scope="col">Avec \(f(0)=1\)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="e1">\(f'(x)=k\)</th><td>rien</td><td>\(f(x)=kx+b\), droites parallèles</td><td>\(f(x)=kx+1\)</td></tr>
+        <tr><th scope="row" class="e2">\(f'(x)=x\)</th><td>l'abscisse \(x\)</td><td>\(f(x)=\frac{x^2}{2}+c\), paraboles translatées</td><td>\(f(x)=\frac{x^2}{2}+1\)</td></tr>
+        <tr><th scope="row" class="e3">\(f'(x)=f(x)\)</th><td>la hauteur \(f(x)\)</td><td>une fonction nouvelle, construite par la méthode d'Euler</td><td>\(f=\exp\)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-note="Questions flash. Laisser une minute par question, faire répondre sur ardoise, puis révéler. Question 3 : deux pas de 0,5, 1 × 1,5 × 1,5 = 2,25. Question 4 : la pente est égale à l'ordonnée, quelle que soit l'abscisse.">
+  <p class="eyebrow">Questions flash</p>
+  <h2>À vous</h2>
+  <div class="center">
+    <ol class="qs">
+      <li class="card"><span class="n">01</span><p>La fonction \(g(x)=3x+2\) vérifie \(g'(x)=k\). Pour quelle valeur de \(k\) ?</p>
+        <p><button type="button" class="ghost reveal" data-target="a1">Réponse</button> <span class="answer" id="a1">\(k=3\)</span></p></li>
+      <li class="card"><span class="n">02</span><p>Une fonction \(f\) vérifie \(f'(x)=x\) et \(f(0)=-1\). Donner \(f(x)\).</p>
+        <p><button type="button" class="ghost reveal" data-target="a2">Réponse</button> <span class="answer" id="a2">\(f(x)=\frac{x^2}{2}-1\)</span></p></li>
+      <li class="card"><span class="n">03</span><p>Méthode d'Euler pour \(f'=f\), \(f(0)=1\), pas \(h=0{,}5\) : valeur approchée de \(f(1)\) ?</p>
+        <p><button type="button" class="ghost reveal" data-target="a3">Réponse</button> <span class="answer" id="a3">\(1{,}5\times1{,}5=2{,}25\)</span></p></li>
+      <li class="card"><span class="n">04</span><p>Dans le champ de pentes de \(f'(x)=f(x)\), quelle est la pente aux points \((-1\,;2)\) et \((3\,;2)\) ?</p>
+        <p><button type="button" class="ghost reveal" data-target="a4">Réponse</button> <span class="answer" id="a4">\(2\) dans les deux cas</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-note="Pour finir, un peu d'histoire (encadré du cours), puis annoncer la suite du chapitre : propriétés algébriques et nombre e (paragraphes 1.2 et 1.3).">
+  <p class="eyebrow">Pour finir</p>
+  <h2>Une histoire d'<em>intérêts</em></h2>
+  <div class="center">
+    <p class="hist">En <b>1683</b>, <b>Jacques Bernoulli</b> se demande ce que devient un capital dont les intérêts sont versés de plus en plus souvent : il rencontre la limite de \(\left(1+\frac1n\right)^n\). Vers <b>1728</b>, <b>Leonhard Euler</b> note ce nombre \(\e\), en calcule de nombreuses décimales et en fait la base de la fonction exponentielle, seule fonction vérifiant \(y'=y\) et \(y(0)=1\).</p>
+    <p class="card t3"><b>La suite du chapitre.</b> La relation fonctionnelle \(\exp(x+y)=\exp(x)\times\exp(y)\), le nombre \(\e\) et la notation \(\e^x\).</p>
+  </div>
+</section>
+
+</main>
+
+<aside id="notes" hidden aria-live="polite"></aside>
+<nav aria-label="Navigation du diaporama">
+  <a class="accueil" href="../#diaporamas" title="Retour à l'accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#12805C" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z"/><path fill="#4338CA" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z" transform="rotate(90 16 16)"/><path fill="currentColor" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z" transform="rotate(180 16 16)"/><path fill="#D9A441" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z" transform="rotate(270 16 16)"/></svg><span>Accueil</span></a>
+  <button type="button" id="prev" aria-label="Diapositive précédente">←</button>
+  <span class="count" id="count"></span>
+  <button type="button" id="next" aria-label="Diapositive suivante">→</button>
+  <progress id="prog" value="1" max="14" aria-label="Avancement"></progress>
+  <span class="hint muted">Flèches du clavier pour naviguer</span>
+  <button type="button" id="notesBtn" aria-pressed="false">Notes<span class="hint"> (N)</span></button>
+</nav>
+
+<script>
+(function(){
+"use strict";
+var css=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fr(x,d){var s=x.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});return s.replace('-','−');}
+function frs(x,d){return (x>=0?'+ ':'− ')+fr(Math.abs(x),d);}
+function el(tag,attrs,html){var e=document.createElement(tag),k;for(k in attrs)e.setAttribute(k,attrs[k]);if(html!==undefined)e.innerHTML=html;return e;}
+function fit(canvas){
+  var r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  if(r.width<2) return null;
+  canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+  var c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,r.width,r.height);
+  return {c:c,W:r.width,H:r.height};
+}
+var figures=[];
+
+/* ---------- Repère, champ de pentes, courbes ---------- */
+function repere(g,v){
+  var W=g.W,H=g.H;
+  var sx=W/(v.x1-v.x0),sy=H/(v.y1-v.y0);
+  return {W:W,H:H,sx:sx,sy:sy,X:function(x){return (x-v.x0)*sx;},Y:function(y){return H-(y-v.y0)*sy;},
+    ix:function(px){return v.x0+px/sx;},iy:function(py){return v.y0+(H-py)/sy;}};
+}
+function axes(c,R,v,mini){
+  var x,y;
+  c.lineWidth=1;c.strokeStyle=css('--grid');
+  for(x=Math.ceil(v.x0);x<=v.x1;x++){c.beginPath();c.moveTo(R.X(x),0);c.lineTo(R.X(x),R.H);c.stroke();}
+  for(y=Math.ceil(v.y0);y<=v.y1;y++){c.beginPath();c.moveTo(0,R.Y(y));c.lineTo(R.W,R.Y(y));c.stroke();}
+  c.strokeStyle=css('--muted');c.lineWidth=1.2;
+  c.beginPath();c.moveTo(0,R.Y(0));c.lineTo(R.W,R.Y(0));c.moveTo(R.X(0),0);c.lineTo(R.X(0),R.H);c.stroke();
+  if(mini)return;
+  c.fillStyle=css('--muted');c.font='11px '+css('--body');
+  c.textAlign='center';c.textBaseline='top';
+  for(x=Math.ceil(v.x0);x<=v.x1;x++){if(x!==0&&R.X(x)>8&&R.X(x)<R.W-8)c.fillText(fr(x,0),R.X(x),R.Y(0)+4);}
+  c.textAlign='right';c.textBaseline='middle';
+  for(y=Math.ceil(v.y0);y<=v.y1;y++){if(y!==0&&R.Y(y)>8&&R.Y(y)<R.H-8)c.fillText(fr(y,0),R.X(0)-5,R.Y(y));}
+  c.textAlign='right';c.textBaseline='top';c.fillText('O',R.X(0)-4,R.Y(0)+3);
+}
+function champ(c,R,v,pente,pas,couleur,epais){
+  var x,y,m,dx,dy,n,L=pas*Math.min(R.sx,R.sy)*0.36;
+  c.strokeStyle=couleur;c.lineWidth=epais||1.3;c.lineCap='round';c.beginPath();
+  for(x=Math.ceil(v.x0/pas)*pas;x<=v.x1+1e-9;x+=pas){
+    for(y=Math.ceil(v.y0/pas)*pas;y<=v.y1+1e-9;y+=pas){
+      m=pente(x,y);dx=R.sx;dy=-m*R.sy;n=Math.hypot(dx,dy);dx*=L/n;dy*=L/n;
+      c.moveTo(R.X(x)-dx,R.Y(y)-dy);c.lineTo(R.X(x)+dx,R.Y(y)+dy);
+    }
+  }
+  c.stroke();
+}
+function courbe(c,R,v,f,a,b,couleur,largeur,alpha){
+  var N=240,i,x,y,lim=(v.y1-v.y0)*3,ouvert=false;
+  c.save();c.globalAlpha=alpha||1;c.strokeStyle=couleur;c.lineWidth=largeur||2.6;c.lineJoin='round';c.lineCap='round';c.beginPath();
+  for(i=0;i<=N;i++){
+    x=a+(b-a)*i/N;y=f(x);
+    if(!isFinite(y)||y>v.y1+lim||y<v.y0-lim){ouvert=false;continue;}
+    if(ouvert)c.lineTo(R.X(x),R.Y(y));else{c.moveTo(R.X(x),R.Y(y));ouvert=true;}
+  }
+  c.stroke();c.restore();
+}
+function point(c,R,x,y,couleur,r){
+  c.fillStyle=couleur;c.strokeStyle=css('--surface');c.lineWidth=2.5;
+  c.beginPath();c.arc(R.X(x),R.Y(y),r||6,0,6.2832);c.fill();c.stroke();
+}
+
+/* ---------- Une figure à champ de pentes, avec un point de départ à choisir ---------- */
+function figureChamp(id,o){
+  var host=document.getElementById(id);if(!host)return;
+  var canvas=el('canvas',{role:'img',tabindex:'0','class':'prise','aria-label':o.aria});
+  host.appendChild(canvas);
+  var ctl=el('div',{'class':'ctl'},(o.ctl||'')+(o.famille?'<label><input type="checkbox" class="fam"> Toutes les solutions</label>':''));
+  host.appendChild(ctl);
+  var status=el('p',{'class':'status','aria-live':'polite'});host.appendChild(status);
+  var A={x:o.depart[0],y:o.depart[1]},anim=1,raf=0,glisse=false,R=null,v=o.vue;
+  var fam=ctl.querySelector('.fam');
+  function p(){return o.param?o.param(ctl):null;}
+  function draw(){
+    var g=fit(canvas);if(!g)return;var c=g.c,P=p();R=repere(g,v);
+    axes(c,R,v);
+    champ(c,R,v,function(x,y){return o.pente(x,y,P);},o.pas||0.5,css('--seg'));
+    var col=css(o.couleur);
+    if(fam&&fam.checked)o.famille(P).forEach(function(q){courbe(c,R,v,o.sol(q[0],q[1],P),v.x0,v.x1,col,1.6,.38);});
+    var f=o.sol(A.x,A.y,P),a=A.x-(A.x-v.x0)*anim,b=A.x+(v.x1-A.x)*anim;
+    courbe(c,R,v,f,a,b,col,2.8);
+    point(c,R,A.x,A.y,col,6.5);
+    c.fillStyle=css('--ink');c.font='600 13px '+css('--body');c.textAlign=A.x>v.x1-1.6?'right':'left';c.textBaseline='bottom';
+    c.fillText('('+fr(A.x,1)+' ; '+fr(A.y,1)+')',R.X(A.x)+(A.x>v.x1-1.6?-10:10),R.Y(A.y)-8);
+    status.innerHTML=o.texte(A,P);
+  }
+  function lancer(){
+    if(raf)cancelAnimationFrame(raf);
+    if(reduce){anim=1;draw();return;}
+    var t0=null;anim=0;
+    (function pas(ts){if(t0===null)t0=ts;anim=Math.min(1,(ts-t0)/900);anim=1-Math.pow(1-anim,3);draw();if(anim<1)raf=requestAnimationFrame(pas);else raf=0;})(performance.now());
+  }
+  function place(e,animer){
+    if(!R)return;var r=canvas.getBoundingClientRect();
+    var x=Math.round(R.ix(e.clientX-r.left)*10)/10,y=Math.round(R.iy(e.clientY-r.top)*10)/10;
+    A.x=Math.max(v.x0+.2,Math.min(v.x1-.2,x));A.y=Math.max(v.y0+.2,Math.min(v.y1-.2,y));
+    if(animer)lancer();else{anim=1;draw();}
+  }
+  canvas.addEventListener('pointerdown',function(e){glisse=true;canvas.setPointerCapture(e.pointerId);place(e,true);});
+  canvas.addEventListener('pointermove',function(e){if(glisse){if(raf){cancelAnimationFrame(raf);raf=0;}place(e,false);}});
+  canvas.addEventListener('pointerup',function(){glisse=false;});
+  canvas.addEventListener('keydown',function(e){
+    var d={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,.5],ArrowDown:[0,-.5]}[e.key];
+    if(!d)return;e.preventDefault();e.stopPropagation();
+    A.x=Math.max(v.x0+.2,Math.min(v.x1-.2,A.x+d[0]));A.y=Math.max(v.y0+.2,Math.min(v.y1-.2,A.y+d[1]));anim=1;draw();
+  });
+  ctl.addEventListener('input',function(){anim=1;draw();});
+  figures.push(draw);
+}
+var VUE={x0:-4,x1:4,y0:-2.5,y1:2.5};
+
+figureChamp('f-intro',{vue:VUE,couleur:'--c2',depart:[-2,1],aria:'Champ de pentes : en chaque point, un petit segment de tangente. Cliquer place le point de départ de la courbe.',
+  pente:function(x){return x;},sol:function(a,b){var c=b-a*a/2;return function(x){return x*x/2+c;};},
+  texte:function(){return 'Cliquez ou faites glisser dans la figure : la courbe part du point choisi et <b>suit les segments</b>.';}});
+
+figureChamp('f-k',{vue:VUE,couleur:'--c1',depart:[0,1],aria:'Champ de pentes de f prime de x égale k, avec une droite solution.',
+  ctl:'<label>k <input type="range" class="k" min="-2" max="2" step="0.5" value="0.5"> <output class="kv">0,5</output></label>',
+  param:function(ctl){var k=+ctl.querySelector('.k').value;ctl.querySelector('.kv').textContent=fr(k,1);return k;},
+  pente:function(x,y,k){return k;},
+  sol:function(a,b,k){var c=b-k*a;return function(x){return k*x+c;};},
+  famille:function(){var t=[],c;for(c=-6;c<=6;c+=1)t.push([0,c]);return t;},
+  texte:function(A,k){var b=A.y-k*A.x;return 'Solution par ce point : <b>f(x) = '+fr(k,1)+'x '+frs(b,2)+'</b>, et f(0) = '+fr(b,2)+'.';}});
+
+figureChamp('f-x',{vue:VUE,couleur:'--c2',depart:[0,-1],aria:'Champ de pentes de f prime de x égale x, avec une parabole solution.',
+  pente:function(x){return x;},
+  sol:function(a,b){var c=b-a*a/2;return function(x){return x*x/2+c;};},
+  famille:function(){var t=[],c;for(c=-8;c<=2;c+=1)t.push([0,c]);return t;},
+  texte:function(A){var c=A.y-A.x*A.x/2;return 'Solution par ce point : <b>f(x) = x²/2 '+frs(c,2)+'</b>.';}});
+
+figureChamp('f-f',{vue:VUE,couleur:'--c3',depart:[0,1],aria:'Champ de pentes de f prime égale f, avec une courbe solution qui ne correspond à aucune fonction connue.',
+  pente:function(x,y){return y;},
+  sol:function(a,b){return function(x){return b*Math.exp(x-a);};},
+  famille:function(){return [[0,-2],[0,-1],[0,-.5],[0,-.25],[0,0],[0,.25],[0,.5],[0,1],[0,2]];},
+  texte:function(A){return A.y===0?'Depuis un point de l\'axe des abscisses, la courbe reste sur l\'axe : <b>la fonction nulle</b> est solution.':
+    'La pente au point de départ vaut <b>'+fr(A.y,1)+'</b>, son ordonnée. La courbe traverse l\'axe des ordonnées en <b>'+fr(A.y*Math.exp(-A.x),2)+'</b>.';}});
+
+/* ---------- Trois petits champs côte à côte ---------- */
+function mini(id,pente,sols,couleur){
+  var host=document.getElementById(id);if(!host)return;
+  var canvas=el('canvas',{role:'img','aria-label':'Champ de pentes avec quelques solutions'});host.appendChild(canvas);
+  var v={x0:-3,x1:3,y0:-1.875,y1:1.875};
+  figures.push(function(){
+    var g=fit(canvas);if(!g)return;var c=g.c,R=repere(g,v);
+    axes(c,R,v,true);champ(c,R,v,pente,0.5,css('--seg'),1.1);
+    sols.forEach(function(f,i){courbe(c,R,v,f,v.x0,v.x1,css(couleur),i===0?2.4:1.4,i===0?1:.45);});
+  });
+}
+mini('m-k',function(){return .5;},[function(x){return .5*x;},function(x){return .5*x+1;},function(x){return .5*x-1;},function(x){return .5*x+2;},function(x){return .5*x-2;}],'--c1');
+mini('m-x',function(x){return x;},[function(x){return x*x/2-1;},function(x){return x*x/2;},function(x){return x*x/2-2;},function(x){return x*x/2+1;},function(x){return x*x/2-3;}],'--c2');
+mini('m-f',function(x,y){return y;},[function(x){return Math.exp(x);},function(x){return .4*Math.exp(x);},function(x){return .15*Math.exp(x);},function(x){return -.4*Math.exp(x);},function(x){return -.15*Math.exp(x);}],'--c3');
+
+/* ---------- Méthode d'Euler ---------- */
+(function(){
+  var host=document.getElementById('f-euler');if(!host)return;
+  var PAS=[1,0.5,0.25,0.2,0.1,0.05,0.02,0.01],v={x0:-1.2,x1:1.8,y0:-0.3,y1:3.05};
+  var canvas=el('canvas',{role:'img','aria-label':'Méthode d\'Euler : ligne brisée partant du point (0 ; 1), qui suit le champ de pentes de f prime égale f jusqu\'à x = 1.'});
+  var ctl=el('div',{'class':'ctl'},'<label>Pas h <input type="range" id="eu-h" min="0" max="'+(PAS.length-1)+'" step="1" value="0"> <output id="eu-hv">1</output></label>');
+  var b1=el('button',{type:'button','class':'ghost'},'Pas suivant'),b2=el('button',{type:'button'},'Tous les pas');
+  var vrai=el('label',{},'<input type="checkbox" id="eu-vrai"> Courbe exacte');
+  ctl.appendChild(b1);ctl.appendChild(b2);ctl.appendChild(vrai);
+  var read=el('dl',{'class':'read','aria-live':'polite'});
+  host.appendChild(canvas);host.appendChild(ctl);host.appendChild(read);
+  var sl=ctl.querySelector('#eu-h'),out=ctl.querySelector('#eu-hv'),cb=vrai.querySelector('input'),k=1;
+  function h(){return PAS[+sl.value];}
+  function n(){return Math.round(1/h());}
+  function draw(){
+    var g=fit(canvas);if(!g)return;var c=g.c,R=repere(g,v),H=h(),N=n(),i,x=0,y=1;
+    axes(c,R,v);
+    champ(c,R,v,function(x,y){return y;},0.25,css('--seg'),1);
+    c.setLineDash([4,5]);c.strokeStyle=css('--muted');c.lineWidth=1;c.beginPath();c.moveTo(R.X(1),R.Y(0));c.lineTo(R.X(1),R.Y(v.y1));c.stroke();c.setLineDash([]);
+    if(cb.checked)courbe(c,R,v,Math.exp,v.x0,v.x1,css('--c3'),2,.45);
+    c.strokeStyle=css('--c3');c.lineWidth=2.6;c.lineJoin='round';c.beginPath();c.moveTo(R.X(0),R.Y(1));
+    for(i=0;i<k;i++){y=y*(1+H);x=x+H;c.lineTo(R.X(x),R.Y(y));}
+    c.stroke();
+    if(N<=20){x=0;y=1;for(i=0;i<=k;i++){point(c,R,x,y,css('--c3'),i===0?6:4.2);y=y*(1+H);x=x+H;}}
+    else point(c,R,0,1,css('--c3'),6);
+    if(k===N){var Y=Math.pow(1+H,N);c.fillStyle=css('--ink');c.font='600 13px '+css('--body');c.textAlign='left';c.textBaseline='middle';
+      c.fillText('≈ '+fr(Y,4),R.X(1)+10,R.Y(Y));}
+    var yk=Math.pow(1+H,k);
+    read.innerHTML='<dt>pas h</dt><dd>'+fr(H,2)+'</dd><dt>pas effectués</dt><dd>'+k+' / '+N+'</dd><dt>abscisse atteinte</dt><dd>'+fr(k*H,2)+'</dd><dt>valeur approchée</dt><dd>'+fr(yk,4)+'</dd>';
+  }
+  sl.addEventListener('input',function(){out.textContent=fr(h(),2).replace(/,00$/,'').replace(/(,\d)0$/,'$1');k=0;draw();});
+  b1.addEventListener('click',function(){if(k<n())k++;draw();});
+  b2.addEventListener('click',function(){k=n();draw();});
+  cb.addEventListener('change',draw);
+  figures.push(draw);
+})();
+
+/* ---------- Lectures sur la courbe ---------- */
+(function(){
+  var host=document.getElementById('f-lect');if(!host)return;
+  var v={x0:-3.6,x1:2,y0:-0.4,y1:3.1};
+  var canvas=el('canvas',{role:'img','aria-label':'Courbe de la fonction exponentielle, sa tangente en 0 d\'équation y = x + 1, et les points d\'abscisses x et moins x.'});
+  var ctl=el('div',{'class':'ctl'},'<label>x <input type="range" id="le-x" min="0" max="1.1" step="0.05" value="0.6"> <output id="le-xv">0,60</output></label>');
+  var read=el('dl',{'class':'read','aria-live':'polite'});
+  host.appendChild(canvas);host.appendChild(ctl);host.appendChild(read);
+  var sl=ctl.querySelector('#le-x'),out=ctl.querySelector('#le-xv');
+  function draw(){
+    var g=fit(canvas);if(!g)return;var c=g.c,R=repere(g,v),x=+sl.value,a=Math.exp(x),b=Math.exp(-x);
+    out.textContent=fr(x,2);
+    axes(c,R,v);
+    courbe(c,R,v,function(t){return t+1;},-1.4,2,css('--c1'),1.8);
+    courbe(c,R,v,Math.exp,v.x0,v.x1,css('--c3'),2.8);
+    c.setLineDash([4,5]);c.strokeStyle=css('--muted');c.lineWidth=1;c.beginPath();
+    c.moveTo(R.X(x),R.Y(0));c.lineTo(R.X(x),R.Y(a));c.moveTo(R.X(-x),R.Y(0));c.lineTo(R.X(-x),R.Y(b));
+    c.moveTo(R.X(1),R.Y(0));c.lineTo(R.X(1),R.Y(Math.E));c.lineTo(R.X(0),R.Y(Math.E));c.stroke();c.setLineDash([]);
+    point(c,R,0,1,css('--ink'),4.5);point(c,R,1,Math.E,css('--c3'),4.5);
+    point(c,R,x,a,css('--c3'),6);point(c,R,-x,b,css('--c3'),6);
+    c.font='600 13px '+css('--body');c.fillStyle=css('--c1');c.textAlign='left';c.textBaseline='bottom';c.fillText('y = x + 1',R.X(1.3),R.Y(2.3)-6);
+    c.fillStyle=css('--c3');c.textAlign='right';c.textBaseline='middle';c.fillText('e',R.X(0)-6,R.Y(Math.E));
+    read.innerHTML='<dt>exp(x)</dt><dd>'+fr(a,3)+'</dd><dt>exp(−x)</dt><dd>'+fr(b,3)+'</dd><dt>produit</dt><dd>'+fr(a*b,3)+'</dd>';
+  }
+  sl.addEventListener('input',draw);
+  figures.push(draw);
+})();
+
+function redraw(){figures.forEach(function(d){d();});}
+
+/* ---------- navigation ---------- */
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+var count=document.getElementById('count'),prog=document.getElementById('prog'),notes=document.getElementById('notes'),notesBtn=document.getElementById('notesBtn');
+prog.max=slides.length;
+function show(i,fromHash){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach(function(s,k){s.classList.toggle('on',k===cur);s.setAttribute('aria-hidden',k===cur?'false':'true');});
+  count.textContent=(cur+1)+' / '+slides.length;prog.value=cur+1;
+  notes.innerHTML='<b>À dire.</b> '+(slides[cur].dataset.note||'');
+  if(!fromHash){try{history.replaceState(null,'','#diapo-'+(cur+1));}catch(e){}}
+  redraw();
+}
+function fromHash(){var m=/^#diapo-(\d+)$/.exec(location.hash);show(m?parseInt(m[1],10)-1:0,true);}
+function toggleNotes(){notes.hidden=!notes.hidden;notesBtn.setAttribute('aria-pressed',String(!notes.hidden));redraw();}
+document.getElementById('prev').addEventListener('click',function(){show(cur-1);});
+document.getElementById('next').addEventListener('click',function(){show(cur+1);});
+notesBtn.addEventListener('click',toggleNotes);
+document.addEventListener('keydown',function(e){
+  var tag=e.target.tagName;
+  if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA') return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){show(cur+1);e.preventDefault();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1);e.preventDefault();}
+  else if(e.key==='n'||e.key==='N'){toggleNotes();}
+});
+document.querySelectorAll('.reveal').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){
+    var on=document.getElementById(b.dataset.target).classList.toggle('shown');
+    b.textContent=on?'Masquer':label;
+  });
+});
+window.addEventListener('hashchange',fromHash);
+window.addEventListener('resize',redraw);
+if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',redraw);}
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
+fromHash();
+})();
+</script>
+</body>
+</html>
