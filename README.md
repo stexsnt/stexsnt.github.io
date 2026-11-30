@@ -10,6 +10,8 @@ Page d'accueil commune aux quatre sites pour le lycée :
 | Sésame | La cryptologie, de César au quantique | https://stexsnt.github.io/sesame/ |
 
 Le dépôt héberge aussi deux diaporamas interactifs : `/nombre-derive/` et `/recurrence/`.
+L'accueil renvoie aussi vers deux diaporamas publiés dans leurs propres dépôts :
+[`stexsnt/approximation`](https://github.com/stexsnt/approximation) et [`stexsnt/produitscalaire`](https://github.com/stexsnt/produitscalaire).
 
 ## Organisation
 
@@ -31,7 +33,7 @@ Astro ne sert qu'à publier le contenu de `public/` : chaque envoi sur la branch
 
 ## Ajouter un site ou un diaporama
 
-Un diaporama : déposer son dossier dans `public/`, puis ajouter une ligne à la liste `.diapos` de `index.html`.
+Un diaporama : déposer son dossier dans `public/` (ou le publier dans son propre dépôt), puis ajouter une ligne à la liste `.diapos` de `index.html`.
 Un site : copier une bande `<section class="site …">` dans `index.html` et lui donner son bloc de couleurs dans `portail.css`.
 
 ## Fichiers communs aux quatre sites
