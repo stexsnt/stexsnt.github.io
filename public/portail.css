@@ -1,4 +1,4 @@
-/* Portail des quatre sites. La page d'accueil est neutre ; chaque bande reprend
+/* Portail des cinq sites. La page d'accueil est neutre ; chaque bande reprend
    les couleurs et les polices du site qu'elle présente. */
 
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: normal; font-display: swap; src: url(polices/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
@@ -19,14 +19,14 @@
 
 :root {
   --page: #F4F5F9; --encre: #14213D; --encre2: #4A5672; --trait: #D3D8E6;
-  --mue: #12805C; --synapse: #4338CA; --periple: #0B1026; --sesame: #8A5E00; --sesame-vif: #D9A441;
+  --mue: #12805C; --synapse: #4338CA; --periple: #0B1026; --sesame: #8A5E00; --sesame-vif: #D9A441; --tremplin: #C4471A; --tremplin-vif: #F0642E;
   --atkinson: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --marge: clamp(1.25rem, 5vw, 4.5rem);
   --large: 74rem;
 }
 /* Thème sombre : choisi par le bouton en haut à droite, sinon par le réglage de l'appareil (voir portail.js). */
 [data-theme="sombre"] { --page: #0D1322; --encre: #EDF0F8; --encre2: #A9B3CC; --trait: #2A3350;
-  --mue: #3CCB96; --synapse: #A9A5FF; --periple: #F5F3FF; --sesame: #E5B95C; --sesame-vif: #E5B95C; color-scheme: dark; }
+  --mue: #3CCB96; --synapse: #A9A5FF; --periple: #F5F3FF; --sesame: #E5B95C; --sesame-vif: #E5B95C; --tremplin: #FF8A5C; --tremplin-vif: #FF7A45; color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -47,9 +47,9 @@ a { color: inherit; }
 .marque { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; flex: none;
   font: 800 1.28rem/1 "Bricolage Grotesque", "Trebuchet MS", sans-serif; letter-spacing: -0.035em; }
 .logo { width: 2rem; height: 2rem; flex: none; transition: rotate .6s cubic-bezier(.3, 1.4, .5, 1); }
-.marque:hover .logo, .marque:focus-visible .logo { rotate: 90deg; }
+.marque:hover .logo, .marque:focus-visible .logo { rotate: 72deg; }
 .logo .f-mue { fill: var(--mue); } .logo .f-synapse { fill: var(--synapse); }
-.logo .f-periple { fill: var(--periple); } .logo .f-sesame { fill: var(--sesame-vif); }
+.logo .f-periple { fill: var(--periple); } .logo .f-sesame { fill: var(--sesame-vif); } .logo .f-tremplin { fill: var(--tremplin-vif); }
 .menu { margin-left: auto; min-width: 0; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: .15rem; }
 .menu a, .m-court { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .8rem; border-radius: 999px; white-space: nowrap;
@@ -57,7 +57,7 @@ a { color: inherit; }
 .menu a::before, .m-court::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--puce); flex: none; transition: scale .2s ease; }
 .menu a:hover, .menu a:focus-visible, .m-court:hover { color: var(--encre); background: color-mix(in srgb, var(--puce) 11%, transparent); }
 .menu a:hover::before { scale: 1.3; }
-.m-mue { --puce: var(--mue); } .m-synapse { --puce: var(--synapse); } .m-periple { --puce: var(--periple); } .m-sesame { --puce: var(--sesame-vif); }
+.m-mue { --puce: var(--mue); } .m-synapse { --puce: var(--synapse); } .m-periple { --puce: var(--periple); } .m-sesame { --puce: var(--sesame-vif); } .m-tremplin { --puce: var(--tremplin-vif); }
 .m-sep { margin-left: .5rem; padding-left: .65rem; border-left: 1px solid var(--trait); }
 .m-diapos { --puce: var(--encre); }
 .m-court { display: none !important; }
@@ -70,7 +70,7 @@ a { color: inherit; }
 [data-theme="sombre"] .ic-soleil { display: block; }
 [id] { scroll-margin-top: calc(var(--barre-h) + .5rem); }
 
-/* ---------- Ouverture : quatre verbes, quatre polices ---------- */
+/* ---------- Ouverture : cinq verbes, une police par site ---------- */
 .ouverture { max-width: var(--large); margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) var(--marge) clamp(2.5rem, 6vw, 4rem); }
 .amorce { margin: 0 0 clamp(1.25rem, 3vw, 2rem); font-size: clamp(1.1rem, 1rem + .6vw, 1.4rem); color: var(--encre2); max-width: 40rem; }
 .verbes { margin: 0; font-size: inherit; font-weight: inherit; display: grid; }
@@ -85,12 +85,18 @@ a { color: inherit; }
 .v-synapse .mot { font-family: "Sora", "Trebuchet MS", sans-serif; font-weight: 700; color: var(--synapse); letter-spacing: -0.045em; font-size: clamp(2.55rem, 1.1rem + 7.2vw, 6.4rem); }
 .v-periple .mot { font-family: "CMU Serif", Georgia, serif; font-weight: 400; font-style: italic; color: var(--periple); letter-spacing: -0.015em; }
 .v-sesame .mot { font-family: "Zilla Slab", Rockwell, serif; font-weight: 700; color: var(--sesame); }
+/* Tremplin : le point final est la balle du logo, lancée au-dessus de la ligne ; elle rebondit au survol. */
+.v-tremplin .mot { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-weight: 800; color: var(--tremplin); letter-spacing: -0.035em; }
+.v-tremplin .balle { display: inline-block; width: .19em; height: .19em; margin-left: .07em; border-radius: 50%; background: var(--tremplin-vif); translate: 0 -.62em; }
+.v-tremplin:hover .balle, .v-tremplin:focus-visible .balle { animation: rebond .7s cubic-bezier(.3, 0, .4, 1); }
+@keyframes rebond { 0% { translate: 0 -.62em; } 45% { translate: .05em -.02em; scale: 1.15 .8; } 60% { scale: 1; } 100% { translate: 0 -.62em; } }
 .promesses { list-style: none; margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 2rem; color: var(--encre2); }
 .promesses li { padding-left: 1.1rem; position: relative; }
 .promesses li::before { content: ""; position: absolute; left: 0; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--mue); }
 .promesses li:nth-child(2)::before { background: var(--synapse); }
 .promesses li:nth-child(3)::before { background: var(--periple); }
 .promesses li:nth-child(4)::before { background: var(--sesame); }
+.promesses li:nth-child(5)::before { background: var(--tremplin-vif); }
 
 /* ---------- Bandes : structure commune ---------- */
 .site { background: var(--s-fond); color: var(--s-encre); font-family: var(--s-texte); scroll-margin-top: 0; }
@@ -200,6 +206,52 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .demo-sesame .reglage { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; color: #A9BDC2; white-space: nowrap; }
 .demo-sesame .reglage output { font: 700 1.3rem "IBM Plex Mono", ui-monospace, monospace; display: inline-block; min-width: 1.4em; }
 .chiffre { margin: 0; min-height: 2.8em; color: #E5B95C; font: 700 clamp(1.25rem, .9rem + 1.6vw, 1.9rem)/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .14em; overflow-wrap: anywhere; }
+
+/* ---------- Tremplin ---------- */
+.site-tremplin { --s-fond: #FAF6EC; --s-carte: #FFFFFF; --s-encre: #172033; --s-encre2: #4D5669; --s-trait: #E4DCCA;
+  --s-accent: #172033; --s-sur-accent: #FAF6EC; --s-ombre: #F0642E; --s-vif: #C4471A; --s-rayon: 12px;
+  --t-carreau: rgba(23, 32, 51, .05); --t-orange: #F0642E; --t-orange-f: #C4471A; --t-pale: #FDE7DB;
+  --t-bon: #1C6955; --t-bon-pale: #DFF1E8; --t-faux: #B23A2F; --t-faux-pale: #FAE3DF; --t-vide: #E4DCCA;
+  --s-texte: var(--atkinson); --s-titre: 800 clamp(2.2rem, 1.3rem + 3.6vw, 3.9rem)/1.05 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --s-enseigne: 800 1.6rem "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  background-image: linear-gradient(var(--t-carreau) 1px, transparent 1px), linear-gradient(90deg, var(--t-carreau) 1px, transparent 1px);
+  background-size: 26px 26px; }
+.site-tremplin .enseigne svg { width: 2.4rem; }
+.site-tremplin .enseigne .rampe { fill: none; stroke: var(--s-encre); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.site-tremplin .enseigne .arc { fill: none; stroke: var(--t-orange); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2 5; }
+.site-tremplin .enseigne .balle { fill: var(--t-orange); }
+.site-tremplin h2 { text-decoration: underline; text-decoration-color: var(--t-orange); text-decoration-thickness: .09em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
+.demo-tremplin { border-radius: 16px; box-shadow: 0 1px 0 rgba(23, 32, 51, .06), 0 14px 34px -18px rgba(23, 32, 51, .3); gap: 1.1rem; }
+.tre-tete { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-weight: 700; font-size: .92rem; }
+.tre-cap { background: var(--t-pale); color: var(--t-orange-f); padding: .25rem .7rem; border-radius: 999px; }
+.tre-num { color: var(--s-encre2); font-variant-numeric: tabular-nums; }
+.tre-enonce { margin: 0; min-height: 2.6em; font: 700 clamp(1.25rem, 1rem + 1vw, 1.55rem)/1.3 var(--atkinson); }
+.tre-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.tre-choix button { min-height: 3.3rem; padding: .5rem .8rem; border: 2px solid var(--s-trait); border-radius: 12px; background: var(--s-carte); color: var(--s-encre);
+  font: 700 1.12rem/1.25 var(--atkinson); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, translate .1s ease; }
+.tre-choix button:hover:not(:disabled) { border-color: var(--s-encre); translate: 0 -1px; }
+.tre-choix button:disabled { cursor: default; }
+.tre-choix button.bon { border-color: var(--t-bon); background: var(--t-bon-pale); color: var(--t-bon); }
+.tre-choix button.faux { border-color: var(--t-faux); background: var(--t-faux-pale); color: var(--t-faux); }
+.tre-choix button.eteint { opacity: .45; }
+.tre-retour { margin: 0; min-height: 4.9em; padding: .7rem .9rem; border-left: 4px solid var(--s-trait); border-radius: 0 10px 10px 0; color: var(--s-encre2); font-size: 1rem; }
+.tre-retour[data-etat="bon"] { border-left-color: var(--t-bon); background: var(--t-bon-pale); color: var(--s-encre); }
+.tre-retour[data-etat="faux"] { border-left-color: var(--t-faux); background: var(--t-faux-pale); color: var(--s-encre); }
+.tre-retour b { color: inherit; }
+.tre-pied { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.tre-boites { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: .92rem; color: var(--s-encre2); }
+.tre-cases { display: flex; gap: .25rem; }
+.tre-cases i { width: 1.05rem; height: 1.05rem; border-radius: 4px; background: var(--t-vide); transition: background-color .3s ease, scale .3s cubic-bezier(.3, 1.6, .5, 1); }
+.tre-cases i.plein { background: var(--t-orange); }
+.tre-cases i.vient { scale: 1.3; }
+.tre-suite { min-height: 2.75rem; padding: .5rem 1.1rem; border: 2px solid var(--s-encre); border-radius: 12px; background: var(--s-encre); color: var(--s-fond);
+  font: 700 1rem var(--atkinson); cursor: pointer; box-shadow: 0 3px 0 var(--t-orange); transition: translate .08s ease, opacity .15s ease; }
+.tre-suite:hover:not(:disabled) { translate: 0 -1px; }
+.tre-suite:active:not(:disabled) { translate: 0 2px; box-shadow: 0 1px 0 var(--t-orange); }
+.tre-suite:disabled { opacity: .35; cursor: default; box-shadow: none; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; font-size: .92em; margin: 0 .08em; }
+.frac > span + span { border-top: 2px solid currentColor; padding-top: .08em; min-width: 1.1em; text-align: center; }
+.demo-tremplin sup { font-size: .68em; line-height: 0; }
 
 /* ---------- Diaporamas et professeurs ---------- */
 .bloc { max-width: var(--large); margin: 0 auto; padding: clamp(3rem, 7vw, 5rem) var(--marge) 0; }
@@ -343,6 +395,7 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .espaces li:nth-child(2) a::before { background: var(--synapse); }
 .espaces li:nth-child(3) a::before { background: var(--periple); }
 .espaces li:nth-child(4) a::before { background: var(--sesame); }
+.espaces li:nth-child(5) a::before { background: var(--tremplin-vif); }
 .espaces a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .pied { max-width: var(--large); margin: 0 auto; padding: clamp(3rem, 7vw, 5rem) var(--marge) 3rem; color: var(--encre2); font-size: .98rem; }
 .pied p { margin: 0 0 .4rem; }
@@ -366,16 +419,27 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
   .neurone-corps { grid-template-columns: minmax(0, 1fr); }
   .neurone-fig { max-width: 11rem; justify-self: center; }
   .console { min-height: 0; }
+  .tre-choix button { font-size: 1.05rem; padding: .45rem .5rem; }
 }
-@media (max-width: 760px) {
+@media (max-width: 880px) {
   :root { --barre-h: 3.6rem; }
   .barre-int { flex-wrap: wrap; column-gap: .5rem; padding-top: .45rem; }
   .menu { order: 3; flex: 1 0 100%; margin: 0 calc(-1 * var(--marge)); padding: 0 var(--marge) .5rem; overflow-x: auto; scrollbar-width: none; }
   .menu::-webkit-scrollbar { display: none; }
   .menu ul { gap: 0; justify-content: space-between; }
-  .menu a { padding: .35rem .5rem; font-size: .95rem; gap: .4rem; }
+  .menu a { padding: .35rem .4rem; font-size: .93rem; gap: .35rem; }
+  .menu li:nth-last-child(2) a { padding-right: 0; }
   .menu li:first-child a { padding-left: 0; }
   .m-sep { display: none; }
+}
+@media (max-width: 400px) {
+  .menu a { padding: .35rem .25rem; font-size: .88rem; gap: .3rem; }
+  .menu a::before { width: .45rem; height: .45rem; }
+}
+@media (max-width: 350px) {
+  .menu a { font-size: .8rem; padding: .35rem .15rem; gap: .25rem; }
+}
+@media (max-width: 880px) {
   .m-court { display: inline-flex !important; margin-left: auto; padding: .4rem .8rem; border: 1.5px solid var(--trait); }
   .bascule { width: 2.4rem; height: 2.4rem; }
   [id] { scroll-margin-top: 6.4rem; }
@@ -383,7 +447,7 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 /* Sections claires atteintes depuis le menu : leur bord haut s'arrête juste sous la barre */
 section.projection[id], section.bloc[id] { scroll-margin-top: calc(var(--barre-reelle, var(--barre-h)) - 1px); }
 @media (prefers-reduced-motion: reduce) {
-  .fig *, .joue .fig * { animation: none !important; }
+  .fig *, .joue .fig *, .v-tremplin .balle { animation: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
@@ -410,6 +474,13 @@ section.projection[id], section.bloc[id] { scroll-margin-top: calc(var(--barre-r
 [data-theme="sombre"] .verite tr.actif td b { background: #948DFF; color: #12142B; }
 [data-theme="sombre"] .verdict { color: #B1B4D6; }
 [data-theme="sombre"] .verdict[data-etat="reussi"] { color: #4FD1C5; }
+
+/* ---------- Thème sombre : Tremplin reprend son propre mode nuit ---------- */
+[data-theme="sombre"] .site-tremplin { --s-fond: #11151D; --s-carte: #1A2030; --s-encre: #EEF0F5; --s-encre2: #A9B1C2; --s-trait: #2B3346;
+  --s-accent: #EEF0F5; --s-sur-accent: #11151D; --s-ombre: #FF7A45; --s-vif: #FF9A6E;
+  --t-carreau: rgba(255, 255, 255, .035); --t-orange: #FF7A45; --t-orange-f: #FF9A6E; --t-pale: #3A2418;
+  --t-bon: #5CC395; --t-bon-pale: #173326; --t-faux: #F07468; --t-faux-pale: #3A2020; --t-vide: #2B3346; }
+[data-theme="sombre"] .demo-tremplin { box-shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 14px 34px -18px rgba(0, 0, 0, .7); }
 
 /* ---------- Thème sombre : la salle de projection ---------- */
 [data-theme="sombre"] .projection { --p-fond: #0A0F1C; --p-trait: #1E2740; --ecran: #121A2E; }

@@ -1,4 +1,4 @@
-/* Portail : quatre essais interactifs, un par site. Aucune dépendance. */
+/* Portail : cinq essais interactifs, un par site. Aucune dépendance. */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -143,5 +143,76 @@
     msg.addEventListener("input", maj);
     cle.addEventListener("input", maj);
     maj();
+  })();
+  /* ---------- Tremplin : une question flash, avec un retour ciblé pour chaque erreur classique ---------- */
+  (function tremplin() {
+    const enonce = $("tre-enonce"), choix = $("tre-choix"), retour = $("tre-retour"), suite = $("tre-suite"),
+      cap = $("tre-cap"), num = $("tre-num"), cases = document.querySelectorAll("#tre-cases i");
+    if (!enonce) return;
+    const hasard = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+    const frac = (n, d) => `<span class="frac" role="img" aria-label="${n} sur ${d}"><span>${n}</span><span>${d}</span></span>`;
+    const pc = x => Number.isInteger(x) ? String(x) : fr(x, 2).replace(/0+$/, "").replace(/,$/, "");
+    // Chaque générateur rend : capacité, énoncé, propositions [texte, juste ?, explication].
+    const modeles = [
+      () => { const a = hasard(2, 7);
+        return { cap: "Calcul littéral", q: `Développe (x + ${a})<sup>2</sup>.`, r: [
+          [`x<sup>2</sup> + ${2 * a}x + ${a * a}`, true, `Oui. (a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup> : le double produit vaut 2 × x × ${a} = ${2 * a}x.`],
+          [`x<sup>2</sup> + ${a * a}`, false, `Tu as mis chaque terme au carré. Or (x + ${a})<sup>2</sup> = (x + ${a})(x + ${a}) : il manque le double produit <b>2 × x × ${a} = ${2 * a}x</b>.`],
+          [`x<sup>2</sup> + ${a}x + ${a * a}`, false, `Presque. Le terme du milieu est le <b>double</b> produit : 2 × x × ${a} = ${2 * a}x, et non ${a}x.`],
+          [`2x + ${2 * a}`, false, `Le carré n'est pas le double : (x + ${a})<sup>2</sup> = (x + ${a}) × (x + ${a}), et non 2 × (x + ${a}).`]] }; },
+      () => { const [b, d] = [[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [2, 7], [3, 7]][hasard(0, 6)];
+        return { cap: "Fractions", q: `Calcule ${frac(1, b)} + ${frac(1, d)}.`, r: [
+          [frac(b + d, b * d), true, `Oui. Au même dénominateur ${b * d} : ${frac(d, b * d)} + ${frac(b, b * d)} = ${frac(b + d, b * d)}.`],
+          [frac(2, b + d), false, `On n'additionne pas les dénominateurs entre eux. Il faut d'abord <b>réduire au même dénominateur</b> : ${b * d}.`],
+          [frac(1, b + d), false, `${frac(1, b + d)} est plus petit que ${frac(1, b)} : impossible pour une somme de nombres positifs. Réduis d'abord au même dénominateur, ${b * d}.`],
+          [frac(2, b * d), false, `Le dénominateur ${b * d} est le bon, mais les numérateurs doivent être multipliés eux aussi : ${frac(1, b)} = ${frac(d, b * d)} et ${frac(1, d)} = ${frac(b, b * d)}.`]] }; },
+      () => { const t = [10, 20, 30, 50][hasard(0, 3)], c1 = 1 + t / 100, c2 = 1 - t / 100, p = t * t / 100,
+          calc = `${fr(c1, 1)} × ${fr(c2, 1)} = ${pc(c1 * c2)}`;
+        return { cap: "Évolutions", q: `Un prix augmente de ${t} %, puis baisse de ${t} %. Au total, il…`, r: [
+          [`baisse de ${pc(p)} %`, true, `Oui. On multiplie les coefficients : ${calc}, soit une baisse de ${pc(p)} %.`],
+          ["ne change pas", false, `Les deux ${t} % ne portent pas sur la même valeur : la baisse s'applique au prix déjà augmenté. Multiplie les coefficients : ${calc}.`],
+          [`augmente de ${pc(p)} %`, false, `Le sens est inversé : ${calc}, un coefficient <b>inférieur à 1</b>, donc le prix baisse.`],
+          [`baisse de ${2 * t} %`, false, `Les pourcentages ne s'ajoutent pas. On multiplie les coefficients : ${calc}.`]] }; },
+      () => { const a = hasard(2, 6); let b = hasard(2, 6); if (b === a) b = a === 6 ? 2 : a + 1;
+        return { cap: "Puissances", q: `Écris 10<sup>${a}</sup> × 10<sup>${b}</sup> sous la forme d'une puissance de 10.`, r: [
+          [`10<sup>${a + b}</sup>`, true, `Oui. 10<sup>${a}</sup> × 10<sup>${b}</sup> = 10<sup>${a} + ${b}</sup> = 10<sup>${a + b}</sup> : on ajoute les exposants.`],
+          [`10<sup>${a * b}</sup>`, false, `Pour un produit de puissances de même base, on <b>ajoute</b> les exposants : 10<sup>${a} + ${b}</sup>. On les multiplie pour une puissance de puissance, (10<sup>${a}</sup>)<sup>${b}</sup>.`],
+          [`100<sup>${a + b}</sup>`, false, `L'exposant est bon, mais la base reste 10 : on ne multiplie pas les bases entre elles.`],
+          [`20<sup>${a + b}</sup>`, false, `L'exposant est bon, mais la base reste 10 : 10<sup>${a}</sup> × 10<sup>${b}</sup> = 10<sup>${a + b}</sup>.`]] }; }
+    ];
+    // Espaces insécables autour des opérateurs : une égalité ne se coupe pas en fin de ligne.
+    const insec = h => h.replace(/ ([×+=−]) /g, "\u00a0$1\u00a0");
+    let rang = 0, n = 0, boites = 0;
+    const majBoites = (vient) => cases.forEach((c, i) => { c.classList.toggle("plein", i < boites); c.classList.toggle("vient", i === vient); });
+    function poser() {
+      const m = modeles[rang++ % modeles.length]();
+      n++; cap.textContent = m.cap; num.textContent = "Question " + n;
+      enonce.innerHTML = insec(m.q);
+      choix.innerHTML = "";
+      retour.removeAttribute("data-etat");
+      retour.textContent = "Choisis une réponse : si elle est fausse, tu sauras pourquoi.";
+      suite.disabled = true;
+      melange(m.r.slice()).forEach(([texte, juste, pourquoi]) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.innerHTML = insec(texte);
+        b.addEventListener("click", () => {
+          choix.querySelectorAll("button").forEach(x => { x.disabled = true; if (x !== b && !x.dataset.juste) x.classList.add("eteint"); });
+          const bonne = choix.querySelector("[data-juste]");
+          bonne.classList.add("bon");
+          if (!juste) b.classList.add("faux");
+          retour.dataset.etat = juste ? "bon" : "faux";
+          retour.innerHTML = insec(pourquoi);
+          const avant = boites;
+          boites = juste ? Math.min(5, boites + 1) : Math.max(0, boites - 1);
+          majBoites(juste && boites > avant ? boites - 1 : -1);
+          suite.disabled = false; suite.focus({ preventScroll: true });
+        });
+        if (juste) b.dataset.juste = "1";
+        choix.appendChild(b);
+      });
+    }
+    suite.addEventListener("click", poser);
+    poser();
   })();
 })();
