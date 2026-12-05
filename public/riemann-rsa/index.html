@@ -229,7 +229,7 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 #deck.mobile th, #deck.mobile td { padding: .35em .3em; }
 #deck.mobile svg { max-width: 100%; height: auto !important; }
 #deck.mobile #cover svg { left: auto !important; right: -45% !important; top: 0 !important; width: 100% !important; height: 100% !important; max-width: none; opacity: .35; }
-#deck.mobile #cover > *:not(svg) { position: relative; }
+#deck.mobile #cover > *:not(svg):not(.folio) { position: relative; }
 #deck.mobile .figz { align-self: center; }
 #deck.mobile .chart { width: auto; height: auto; }
 #deck.mobile .bar-row { flex-wrap: wrap; height: auto; gap: 4px 10px; padding: 9px 0; }
@@ -243,7 +243,7 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 #deck.mobile .tl-item { margin-top: 0; gap: 2px; }
 #deck.mobile .tl-item .dot { display: none; }
 #deck.mobile .tl-item .yr { font-size: 30px; }
-#deck.mobile .folio { position: static; width: auto; margin-top: 28px; }
+#deck.mobile .folio { position: relative; left: auto; bottom: auto; width: auto; margin-top: 28px; }
 #deck.mobile .folio p { font-size: 11px; letter-spacing: 1px; }
 
 </style>
