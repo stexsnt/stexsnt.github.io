@@ -28,6 +28,11 @@
     const maj = () => barre.classList.toggle("decollee", window.scrollY > 8);
     window.addEventListener("scroll", maj, { passive: true });
     maj();
+    // Hauteur réelle de la barre (elle passe sur deux lignes sur téléphone) : sert à caler
+    // l'arrivée sur les sections claires, sans laisser voir la bande précédente.
+    const hauteur = () => document.documentElement.style.setProperty("--barre-reelle", barre.getBoundingClientRect().height + "px");
+    window.addEventListener("resize", hauteur, { passive: true });
+    hauteur();
   })();
 
   /* ---------- Diaporamas : chaque figure s'anime à son entrée à l'écran, puis à chaque survol ---------- */

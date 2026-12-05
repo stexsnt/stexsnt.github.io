@@ -380,6 +380,8 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
   .bascule { width: 2.4rem; height: 2.4rem; }
   [id] { scroll-margin-top: 6.4rem; }
 }
+/* Sections claires atteintes depuis le menu : leur bord haut s'arrête juste sous la barre */
+section.projection[id], section.bloc[id] { scroll-margin-top: calc(var(--barre-reelle, var(--barre-h)) - 1px); }
 @media (prefers-reduced-motion: reduce) {
   .fig *, .joue .fig * { animation: none !important; }
   html { scroll-behavior: auto; }
