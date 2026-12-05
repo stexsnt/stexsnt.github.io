@@ -22,7 +22,7 @@ Tout le site est dans `public/`, en fichiers statiques, sans dépendance :
 - `portail.css` : la feuille de style. Les couleurs de chaque site sont regroupées dans son bloc (`.site-mue`, `.site-synapse`, `.site-periple`, `.site-sesame`).
 - `portail.js` : le thème, la barre, les quatre essais (boucle `for`, neurone, polygones d'Archimède, chiffre de César) et l'animation des figures des diaporamas.
 - `polices/` : les polices des quatre sites, servies par le portail (licence SIL Open Font License).
-- `nombre-derive/`, `exponentielle/`, `recurrence/`, `riemann-rsa/` : les diaporamas (un fichier `index.html` chacun, notes de présentation avec la touche N). `riemann-rsa/` est assemblé à partir d'un diaporama Claude (canevas 1920 × 1080 mis à l'échelle, touche F pour le plein écran).
+- `nombre-derive/`, `exponentielle/`, `recurrence/`, `riemann-rsa/` : les diaporamas (un fichier `index.html` chacun, notes de présentation avec la touche N). `riemann-rsa/` est assemblé à partir d'un diaporama Claude (canevas 1920 × 1080 mis à l'échelle, touche F pour le plein écran ; sur téléphone, mode lecture avec texte à taille normale et défilement vertical).
 - `pyodide/` : l'interpréteur Python partagé par les quatre sites (voir `pyodide/LISEZ-MOI.txt`).
 
 ## Publication

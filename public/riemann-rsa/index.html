@@ -42,7 +42,8 @@ nav .count { font-family: 'Geist Mono', 'Courier New', monospace; font-variant-n
 nav .accueil { color: #BCC3D0; text-decoration: none; }
 nav .accueil:hover { color: #D9B36C; }
 nav progress { flex: 1; height: 3px; accent-color: #D9B36C; min-width: 40px; }
-@media (max-width: 760px) { nav .hint { display: none; } }
+nav .accueil, nav button { white-space: nowrap; }
+@media (max-width: 760px) { nav .hint { display: none; } nav { gap: .6em; padding: .55em 14px; } nav .n-long { display: none; } }
 @media (prefers-reduced-motion: reduce) { #deck *, #deck > section { animation: none !important; transition: none !important; } }
 
 /* ---------- Styles du diaporama ---------- */
@@ -188,6 +189,63 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0px); } }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
+
+/* ---------- Barres du graphique : longueur portée par --w ---------- */
+.bar { width: calc(var(--w) * 1px); }
+
+/* ---------- Mode lecture : petits écrans (activé par le script quand le canevas serait trop réduit) ---------- */
+#deck.mobile { left: 0; top: 0; width: 100%; height: 100%; transform: none !important; }
+#deck.mobile > section { inset: 0; width: auto; height: auto; padding: 28px 22px 40px; overflow-x: hidden; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; overscroll-behavior: contain; justify-content: safe center !important; }
+#deck.mobile *:not(svg):not(.bar):not(.figz):not(.figz *)[style*="width"] { width: auto !important; }
+#deck.mobile [style*="margin-top"] { margin-top: 20px !important; }
+#deck.mobile [style*="margin-bottom"] { margin-bottom: 16px !important; }
+#deck.mobile h1 { font-size: 44px; letter-spacing: -.5px; }
+#deck.mobile h2 { font-size: 32px; letter-spacing: 0; }
+#deck.mobile h3 { font-size: 19px; }
+#deck.mobile p { font-size: 17px; }
+#deck.mobile .small, #deck.mobile .list { font-size: 15.5px; }
+#deck.mobile .list { padding-left: 20px; }
+#deck.mobile .list li { margin-bottom: 6px; }
+#deck.mobile .lede { font-size: 23px; }
+#deck.mobile .eyebrow { font-size: 12px; letter-spacing: 2px; margin-bottom: 12px; }
+#deck.mobile .num, #deck.mobile .panel .lab { font-size: 13px; letter-spacing: 1.5px; }
+#deck.mobile .big { font-size: 30px; }
+#deck.mobile .formula { font-size: 56px; }
+#deck.mobile .stat .n { font-size: 52px; }
+#deck.mobile .two { flex-direction: column; align-items: stretch !important; gap: 18px !important; }
+#deck.mobile .two > * { flex: none !important; }
+#deck.mobile .cards, #deck.mobile .tri { grid-template-columns: 1fr !important; gap: 14px; }
+#deck.mobile .stats { grid-template-columns: 1fr 1fr; gap: 18px; }
+#deck.mobile .card { padding: 18px 18px !important; gap: 8px; border-radius: 14px; }
+#deck.mobile .panel { padding: 18px 20px; gap: 6px; border-radius: 16px; }
+#deck.mobile .box { padding: 14px 16px; }
+#deck.mobile .tri .col { padding-top: 12px; gap: 6px; }
+#deck.mobile .row { flex-direction: column; gap: 6px; padding: 14px 0 !important; }
+#deck.mobile .row .k { width: auto; gap: 4px; }
+#deck.mobile #harvest .row { flex-direction: row; gap: 14px; }
+#deck.mobile .tbl, #deck.mobile .std { width: 100%; font-size: 14px; }
+#deck.mobile .powers { width: 100%; font-size: 13px; }
+#deck.mobile th, #deck.mobile td { padding: .35em .3em; }
+#deck.mobile svg { max-width: 100%; height: auto !important; }
+#deck.mobile #cover svg { left: auto !important; right: -45% !important; top: 0 !important; width: 100% !important; height: 100% !important; max-width: none; opacity: .35; }
+#deck.mobile #cover > *:not(svg) { position: relative; }
+#deck.mobile .figz { align-self: center; }
+#deck.mobile .chart { width: auto; height: auto; }
+#deck.mobile .bar-row { flex-wrap: wrap; height: auto; gap: 4px 10px; padding: 9px 0; }
+#deck.mobile .bar-row .lbl { width: 100%; flex-direction: row; gap: 10px; align-items: baseline; }
+#deck.mobile .bar-row .yr, #deck.mobile .bar-row .src { font-size: 13px; }
+#deck.mobile .bar { height: 14px; width: calc(var(--w) * .062%); }
+#deck.mobile .bar-row .val { font-size: 15px; }
+#deck.mobile .marker { display: none; }
+#deck.mobile .chart > p { position: static !important; margin-top: 8px; }
+#deck.mobile .tl { grid-template-columns: 1fr; gap: 16px; border-top: none; border-left: 2px solid var(--line-light); padding-left: 18px; }
+#deck.mobile .tl-item { margin-top: 0; gap: 2px; }
+#deck.mobile .tl-item .dot { display: none; }
+#deck.mobile .tl-item .yr { font-size: 30px; }
+#deck.mobile .folio { position: static; width: auto; margin-top: 28px; }
+#deck.mobile .folio p { font-size: 11px; letter-spacing: 1px; }
+
 </style>
 </head>
 <body>
@@ -265,7 +323,7 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <p class="r" style="--i:3; margin-bottom:32px">Riemann relie leur répartition aux zéros d’une fonction, ζ(s). Son hypothèse : tous les zéros « non triviaux » sont sur <b>une seule droite</b>, celle où la partie réelle vaut ½.</p>
 <div class="box r" style="--i:4"><p class="small"><b>Conséquence :</b> le nombre de premiers jusqu’à x, noté π(x), suit la courbe Li(x) avec une erreur de l’ordre de √x · ln x. C’est une loi <i>statistique</i> sur la foule des premiers.</p></div>
 </div>
-<div class="f" style="--i:2; position:relative; width:680px; height:780px">
+<div class="f figz" style="--i:2; position:relative; width:680px; height:780px">
 <svg aria-label="La bande critique entre les abscisses 0 et 1, traversée par la droite d’abscisse un demi, sur laquelle sont placés les dix premiers zéros de la fonction zêta." width="680" height="780" viewBox="0 0 680 780" style="position:absolute; left:0px; top:0px; width:680px; height:780px">
 <defs><radialGradient id="zg"><stop offset="0" stop-color="#D9B36C" stop-opacity="0.9"/><stop offset="1" stop-color="#D9B36C" stop-opacity="0"/></radialGradient></defs>
 <rect x="140" y="40" width="400" height="680" fill="#2F6577" fill-opacity="0.08"/>
@@ -360,11 +418,11 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <h2 class="r" style="--i:1; margin-bottom:40px">Combien de qubits pour casser <i>RSA-2048</i> ?</h2>
 <div class="chart">
 <div class="rows">
-<div class="bar-row r" style="--i:2"><div class="lbl"><p class="yr">2012</p><p class="src">estimation de référence</p></div><div class="bar" style="width:923px"></div><p class="val">≈ 1 milliard</p></div>
-<div class="bar-row r" style="--i:3"><div class="lbl"><p class="yr">2019</p><p class="src">Gidney et Ekerå</p></div><div class="bar" style="width:661px"></div><p class="val">20 millions · 8 h</p></div>
-<div class="bar-row r" style="--i:4"><div class="lbl"><p class="yr">Mai 2025</p><p class="src">Gidney, Google</p></div><div class="bar" style="width:461px"></div><p class="val">&lt; 1 million · &lt; 1 semaine</p></div>
-<div class="bar-row r" style="--i:5"><div class="lbl"><p class="yr">Fév. 2026</p><p class="src">Iceberg Quantum</p></div><div class="bar" style="width:308px"></div><p class="val">&lt; 100 000</p></div>
-<div class="bar-row r" style="--i:6"><div class="lbl"><p class="yr">Oct. 2026</p><p class="src">Alice &amp; Bob, qubits « chat »</p></div><div class="bar hot" style="width:208px"></div><p class="val">22 593 · 3,14 jours</p></div>
+<div class="bar-row r" style="--i:2"><div class="lbl"><p class="yr">2012</p><p class="src">estimation de référence</p></div><div class="bar" style="--w:923"></div><p class="val">≈ 1 milliard</p></div>
+<div class="bar-row r" style="--i:3"><div class="lbl"><p class="yr">2019</p><p class="src">Gidney et Ekerå</p></div><div class="bar" style="--w:661"></div><p class="val">20 millions · 8 h</p></div>
+<div class="bar-row r" style="--i:4"><div class="lbl"><p class="yr">Mai 2025</p><p class="src">Gidney, Google</p></div><div class="bar" style="--w:461"></div><p class="val">&lt; 1 million · &lt; 1 semaine</p></div>
+<div class="bar-row r" style="--i:5"><div class="lbl"><p class="yr">Fév. 2026</p><p class="src">Iceberg Quantum</p></div><div class="bar" style="--w:308"></div><p class="val">&lt; 100 000</p></div>
+<div class="bar-row r" style="--i:6"><div class="lbl"><p class="yr">Oct. 2026</p><p class="src">Alice &amp; Bob, qubits « chat »</p></div><div class="bar hot" style="--w:208"></div><p class="val">22 593 · 3,14 jours</p></div>
 </div>
 <div class="marker f" style="--i:7"></div>
 <p class="small f" style="--i:7; position:absolute; left:432px; top:452px; width:1232px; color:#8FBFD0">Pointillés : ≈ 6 100 qubits, le plus grand assemblage réalisé à ce jour (et encore bien trop bruités).</p>
@@ -498,7 +556,7 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
   <button type="button" id="next" aria-label="Diapositive suivante">→</button>
   <progress id="prog" value="1" max="17" aria-label="Avancement"></progress>
   <span class="hint">Flèches pour naviguer · F plein écran</span>
-  <button type="button" id="notesBtn" aria-pressed="false">Notes (N)</button>
+  <button type="button" id="notesBtn" aria-pressed="false">Notes<span class="n-long"> (N)</span></button>
 </nav>
 
 <script>
@@ -508,9 +566,19 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
   var count = document.getElementById('count'), prog = document.getElementById('prog');
   var notes = document.getElementById('notes'), notesBtn = document.getElementById('notesBtn');
 
+  var figz = [].slice.call(deck.querySelectorAll('.figz'));
   function fit() {
     var k = Math.min(scene.clientWidth / 1920, scene.clientHeight / 1080);
-    deck.style.transform = 'scale(' + k + ') translate(-50%, -50%)';
+    var mobile = k < 0.5;
+    deck.classList.toggle('mobile', mobile);
+    if (mobile) {
+      deck.style.transform = 'none';
+      var z = Math.min(1, (scene.clientWidth - 44) / 680);
+      figz.forEach(function (f) { f.style.zoom = z; });
+    } else {
+      deck.style.transform = 'scale(' + k + ') translate(-50%, -50%)';
+      figz.forEach(function (f) { f.style.zoom = ''; });
+    }
   }
   function show(i, fromHash) {
     cur = Math.max(0, Math.min(slides.length - 1, i));
@@ -523,6 +591,7 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
     notes.innerHTML = '';
     var b = document.createElement('b'); b.textContent = 'À dire. ';
     notes.appendChild(b); notes.appendChild(document.createTextNode(slides[cur].dataset.note || ''));
+    slides[cur].scrollTop = 0;
     if (!fromHash) { try { history.replaceState(null, '', '#diapo-' + (cur + 1)); } catch (e) {} }
   }
   function fromHash() { var m = /^#diapo-(\d+)$/.exec(location.hash); show(m ? parseInt(m[1], 10) - 1 : 0, true); }
@@ -544,15 +613,15 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
     else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
     else if (e.key === 'f' || e.key === 'F') { pleinEcran(); }
   });
-  var x0 = null;
-  scene.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  var x0 = null, y0 = null;
+  scene.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   scene.addEventListener('touchend', function (e) {
     if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
   });
   scene.addEventListener('click', function (e) {
-    if (e.target.closest('a')) return;
+    if (e.target.closest('a') || deck.classList.contains('mobile')) return;
     var r = scene.getBoundingClientRect();
     show(cur + (e.clientX - r.left > r.width / 3 ? 1 : -1));
   });
