@@ -22,6 +22,21 @@
   })();
 
   /* ---------- Barre de navigation : un filet apparaît dès qu'on fait défiler ---------- */
+  /* Menu du haut : il mène aux sections de la page et signale celle qu'on est en train de lire. */
+  (function sectionsDuMenu() {
+    const liens = [...document.querySelectorAll(".menu a[href^='#'], .m-court[href^='#']")];
+    const cibles = [...new Set(liens.map(a => a.getAttribute("href").slice(1)))].map(id => document.getElementById(id)).filter(Boolean);
+    if (!cibles.length || !("IntersectionObserver" in window)) return;
+    const visibles = new Map();
+    const marquer = () => {
+      let actif = null;
+      for (const el of cibles) if (visibles.get(el)) { actif = el.id; break; }
+      liens.forEach(a => { if (a.getAttribute("href") === "#" + actif) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    };
+    const obs = new IntersectionObserver(es => { es.forEach(e => visibles.set(e.target, e.isIntersecting)); marquer(); }, { rootMargin: "-35% 0px -60% 0px" });
+    cibles.forEach(el => obs.observe(el));
+  })();
+
   (function barre() {
     const barre = $("barre");
     if (!barre) return;

@@ -57,6 +57,8 @@ a { color: inherit; }
 .menu a::before, .m-court::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--puce); flex: none; transition: scale .2s ease; }
 .menu a:hover, .menu a:focus-visible, .m-court:hover { color: var(--encre); background: color-mix(in srgb, var(--puce) 11%, transparent); }
 .menu a:hover::before { scale: 1.3; }
+.menu a[aria-current], .m-court[aria-current] { color: var(--encre); background: color-mix(in srgb, var(--puce) 16%, transparent); }
+.menu a[aria-current]::before { scale: 1.3; }
 .m-mue { --puce: var(--mue); } .m-synapse { --puce: var(--synapse); } .m-periple { --puce: var(--periple); } .m-sesame { --puce: var(--sesame-vif); } .m-tremplin { --puce: var(--tremplin-vif); }
 .m-sep { margin-left: .5rem; padding-left: .65rem; border-left: 1px solid var(--trait); }
 .m-diapos { --puce: var(--encre); }
