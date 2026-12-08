@@ -7,7 +7,7 @@ Page d'accueil commune aux cinq sites pour le lycée :
 | Mue | Python, de la Seconde à la Terminale | https://stexsnt.github.io/python-lycee/ |
 | Synapse | L'intelligence artificielle en SNT | https://stexsnt.github.io/synapse/ |
 | Périple | L'histoire des mathématiques | https://stexsnt.github.io/periple/ |
-| Sésame | La cryptologie, de César au quantique | https://stexsnt.github.io/sesame/ |
+| Sésame | La cryptographie, de César au quantique | https://stexsnt.github.io/sesame/ |
 | Tremplin | La remédiation en mathématiques, jusqu'à l'épreuve anticipée | https://stexsnt.github.io/tremplin/ |
 
 Le dépôt héberge aussi quatre diaporamas interactifs : `/nombre-derive/`, `/exponentielle/`, `/recurrence/` et `/riemann-rsa/`.
