@@ -8,7 +8,7 @@ Page d'accueil commune aux cinq sites pour le lycée :
 | Synapse | L'intelligence artificielle en SNT | https://stexsnt.github.io/synapse/ |
 | Périple | L'histoire des mathématiques | https://stexsnt.github.io/periple/ |
 | Sésame | La cryptographie, de César au quantique | https://stexsnt.github.io/sesame/ |
-| Tremplin | La remédiation en mathématiques et la préparation du bac, de l'épreuve anticipée de première à l'épreuve finale de terminale | https://stexsnt.github.io/tremplin/ |
+| Tremplin | La remédiation en mathématiques et la préparation du bac, de l'épreuve anticipée de première à l'épreuve finale de terminale, et du Grand oral | https://stexsnt.github.io/tremplin/ |
 
 Le dépôt héberge aussi quatre diaporamas interactifs : `/nombre-derive/`, `/exponentielle/`, `/recurrence/` et `/riemann-rsa/`.
 L'accueil renvoie aussi vers deux diaporamas publiés dans leurs propres dépôts :
