@@ -510,3 +510,9 @@ section.projection[id], section.bloc[id] { scroll-margin-top: calc(var(--barre-r
 [data-theme="sombre"] .d-riemann { --acc-texte: #D9B36C; }
 [data-theme="sombre"] .d-complexes { --acc-texte: #F2967C; }
 [data-theme="sombre"] .barre.decollee { box-shadow: 0 10px 30px -20px #000; }
+
+/* Racine carrée dans le texte : barre horizontale au-dessus de tout le radicande, comme en France */
+.rac { white-space: nowrap; }
+.rac::before { content: "√"; display: inline-block; transform: scaleY(1.2); transform-origin: 50% 90%; margin-right: -.02em; }
+.rac-sous { display: inline-block; line-height: 1; border-top: .07em solid currentColor; padding: .12em .08em 0 .08em; }
+.d-complexes .radical { stroke: #F2967C; }
