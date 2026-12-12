@@ -315,6 +315,7 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .d-expo { --acc: #FF8A6B; --acc2: #98A6FF; --acc-texte: #B5381F; }
 .d-recurrence { --acc: #F3E7A6; --acc2: #7FD1AC; --acc-texte: #8A6A0C; }
 .d-riemann { --acc: #D9B36C; --acc2: #8FBFD0; --acc-texte: #7A5718; }
+.d-complexes { --acc: #F2967C; --acc2: #8FB4E8; --acc-texte: #B0442B; }
 
 /* Les figures */
 .fig .courbe { fill: none; stroke: var(--e-encre); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -365,6 +366,16 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .d-riemann .zero { fill: #FBF1DA; stroke: #D9B36C; stroke-width: 2; }
 .d-riemann .formule .pt2 { font-size: 14px; }
 .d-riemann .l-rsa { font-size: 14px; fill: #8FBFD0; }
+.d-complexes .axe-re { stroke: #8FB4E8; stroke-width: 1.2; opacity: .8; }
+.d-complexes .axe-im { stroke: #F2967C; stroke-width: 1.2; opacity: .8; }
+.d-complexes .cercle { fill: none; stroke: var(--e-pale); stroke-width: 1; stroke-dasharray: 2 4; }
+.d-complexes .vz { stroke: var(--e-encre); stroke-width: 2.2; stroke-linecap: round; opacity: .55; }
+.d-complexes .vz.v0 { opacity: 1; }
+.d-complexes .fl-cx { fill: var(--e-encre); }
+.d-complexes .quart { fill: none; stroke: #F2967C; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; }
+.d-complexes .fl-cx2 { fill: #F2967C; }
+.d-complexes .l-z { font-size: 14px; }
+.d-complexes .formule .pt2 { font-size: 14px; fill: #F2967C; }
 /* Animations : jouées quand la carte entre à l'écran, puis à chaque survol (voir portail.js). */
 .fig .tangente, .fig .domino, .fig .point-dom, .d-scalaire .projete, .d-approx .loupe { transform-box: view-box; }
 .d-derive.joue .tangente { animation: secante 1.9s cubic-bezier(.65, 0, .25, 1) both; }
@@ -385,6 +396,8 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .d-expo.joue .euler { animation: apparait .6s ease .5s both; }
 .d-riemann.joue .critique { animation: trace-exp 1.4s cubic-bezier(.5, 0, .2, 1) .1s both; }
 .d-riemann.joue .zero { animation: apparait .4s ease both; animation-delay: calc(.5s + var(--i) * .12s); }
+.d-complexes.joue .vz, .d-complexes.joue .l-z { animation: apparait .45s ease both; animation-delay: calc(.2s + var(--i, 0) * .35s); }
+.d-complexes.joue .quart { animation: trace-exp 1.2s cubic-bezier(.5, 0, .2, 1) .4s both; }
 @keyframes trace-exp { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes chute { to { rotate: var(--alpha); } }
 .prof { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; margin-top: 1.2rem; }
@@ -495,4 +508,5 @@ section.projection[id], section.bloc[id] { scroll-margin-top: calc(var(--barre-r
 [data-theme="sombre"] .d-recurrence { --acc-texte: #F3E7A6; }
 [data-theme="sombre"] .d-expo { --acc-texte: #FF8A6B; }
 [data-theme="sombre"] .d-riemann { --acc-texte: #D9B36C; }
+[data-theme="sombre"] .d-complexes { --acc-texte: #F2967C; }
 [data-theme="sombre"] .barre.decollee { box-shadow: 0 10px 30px -20px #000; }

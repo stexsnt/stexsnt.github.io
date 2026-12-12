@@ -12,7 +12,8 @@ Page d'accueil commune aux cinq sites pour le lycée :
 
 Le dépôt héberge aussi quatre diaporamas interactifs : `/nombre-derive/`, `/exponentielle/`, `/recurrence/` et `/riemann-rsa/`.
 L'accueil renvoie aussi vers deux diaporamas publiés dans leurs propres dépôts :
-[`stexsnt/approximation`](https://github.com/stexsnt/approximation) et [`stexsnt/produitscalaire`](https://github.com/stexsnt/produitscalaire).
+[`stexsnt/approximation`](https://github.com/stexsnt/approximation) et [`stexsnt/produitscalaire`](https://github.com/stexsnt/produitscalaire),
+et vers le diaporama sur l'histoire des nombres complexes, publié avec Tremplin (`stexsnt/tremplin`, dossier `diaporamas/complexes/`).
 
 ## Organisation
 
