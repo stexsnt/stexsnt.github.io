@@ -19,14 +19,14 @@
 
 :root {
   --page: #F4F5F9; --encre: #14213D; --encre2: #4A5672; --trait: #D3D8E6;
-  --mue: #12805C; --synapse: #4338CA; --periple: #0B1026; --sesame: #8A5E00; --sesame-vif: #D9A441; --tremplin: #C4471A; --tremplin-vif: #F0642E;
+  --mue: #12805C; --synapse: #4338CA; --periple: #0B1026; --sesame: #8A5E00; --sesame-vif: #D9A441; --tremplin: #A84A34; --tremplin-vif: #B5523B;
   --atkinson: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --marge: clamp(1.25rem, 5vw, 4.5rem);
   --large: 74rem;
 }
 /* Thème sombre : choisi par le bouton en haut à droite, sinon par le réglage de l'appareil (voir portail.js). */
 [data-theme="sombre"] { --page: #0D1322; --encre: #EDF0F8; --encre2: #A9B3CC; --trait: #2A3350;
-  --mue: #3CCB96; --synapse: #A9A5FF; --periple: #F5F3FF; --sesame: #E5B95C; --sesame-vif: #E5B95C; --tremplin: #FF8A5C; --tremplin-vif: #FF7A45; color-scheme: dark; }
+  --mue: #3CCB96; --synapse: #A9A5FF; --periple: #F5F3FF; --sesame: #E5B95C; --sesame-vif: #E5B95C; --tremplin: #E89C85; --tremplin-vif: #E08F76; color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -210,22 +210,22 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .chiffre { margin: 0; min-height: 2.8em; color: #E5B95C; font: 700 clamp(1.25rem, .9rem + 1.6vw, 1.9rem)/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .14em; overflow-wrap: anywhere; }
 
 /* ---------- Tremplin ---------- */
-.site-tremplin { --s-fond: #FAF6EC; --s-carte: #FFFFFF; --s-encre: #172033; --s-encre2: #4D5669; --s-trait: #E4DCCA;
-  --s-accent: #172033; --s-sur-accent: #FAF6EC; --s-ombre: #F0642E; --s-vif: #C4471A; --s-rayon: 12px;
-  --t-carreau: rgba(23, 32, 51, .05); --t-orange: #F0642E; --t-orange-f: #C4471A; --t-pale: #FDE7DB;
-  --t-bon: #1C6955; --t-bon-pale: #DFF1E8; --t-faux: #B23A2F; --t-faux-pale: #FAE3DF; --t-vide: #E4DCCA;
+.site-tremplin { --s-fond: #F8F4EC; --s-carte: #FFFFFF; --s-encre: #26303B; --s-encre2: #56606B; --s-trait: #E5DCCD;
+  --s-accent: #26303B; --s-sur-accent: #F8F4EC; --s-ombre: #B5523B; --s-vif: #8F3D2A; --s-rayon: 12px;
+  --t-carreau: rgba(38, 48, 59, .05); --t-terre: #B5523B; --t-terre-f: #8F3D2A; --t-pale: #F6E3DA;
+  --t-bon: #235F4E; --t-bon-pale: #E3EBDD; --t-faux: #B02F45; --t-faux-pale: #F8E1E4; --t-vide: #E5DCCD;
   --s-texte: var(--atkinson); --s-titre: 800 clamp(2.2rem, 1.3rem + 3.6vw, 3.9rem)/1.05 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
   --s-enseigne: 800 1.6rem "Bricolage Grotesque", "Trebuchet MS", sans-serif;
   background-image: linear-gradient(var(--t-carreau) 1px, transparent 1px), linear-gradient(90deg, var(--t-carreau) 1px, transparent 1px);
   background-size: 26px 26px; }
 .site-tremplin .enseigne svg { width: 2.4rem; }
 .site-tremplin .enseigne .rampe { fill: none; stroke: var(--s-encre); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
-.site-tremplin .enseigne .arc { fill: none; stroke: var(--t-orange); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2 5; }
-.site-tremplin .enseigne .balle { fill: var(--t-orange); }
-.site-tremplin h2 { text-decoration: underline; text-decoration-color: var(--t-orange); text-decoration-thickness: .09em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
+.site-tremplin .enseigne .arc { fill: none; stroke: var(--t-terre); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2 5; }
+.site-tremplin .enseigne .balle { fill: var(--t-terre); }
+.site-tremplin h2 { text-decoration: underline; text-decoration-color: var(--t-terre); text-decoration-thickness: .09em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
 .demo-tremplin { border-radius: 16px; box-shadow: 0 1px 0 rgba(23, 32, 51, .06), 0 14px 34px -18px rgba(23, 32, 51, .3); gap: 1.1rem; }
 .tre-tete { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-weight: 700; font-size: .92rem; }
-.tre-cap { background: var(--t-pale); color: var(--t-orange-f); padding: .25rem .7rem; border-radius: 999px; }
+.tre-cap { background: var(--t-pale); color: var(--t-terre-f); padding: .25rem .7rem; border-radius: 999px; }
 .tre-num { color: var(--s-encre2); font-variant-numeric: tabular-nums; }
 .tre-enonce { margin: 0; min-height: 2.6em; font: 700 clamp(1.25rem, 1rem + 1vw, 1.55rem)/1.3 var(--atkinson); }
 .tre-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
@@ -244,12 +244,12 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .tre-boites { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: .92rem; color: var(--s-encre2); }
 .tre-cases { display: flex; gap: .25rem; }
 .tre-cases i { width: 1.05rem; height: 1.05rem; border-radius: 4px; background: var(--t-vide); transition: background-color .3s ease, scale .3s cubic-bezier(.3, 1.6, .5, 1); }
-.tre-cases i.plein { background: var(--t-orange); }
+.tre-cases i.plein { background: var(--t-terre); }
 .tre-cases i.vient { scale: 1.3; }
 .tre-suite { min-height: 2.75rem; padding: .5rem 1.1rem; border: 2px solid var(--s-encre); border-radius: 12px; background: var(--s-encre); color: var(--s-fond);
-  font: 700 1rem var(--atkinson); cursor: pointer; box-shadow: 0 3px 0 var(--t-orange); transition: translate .08s ease, opacity .15s ease; }
+  font: 700 1rem var(--atkinson); cursor: pointer; box-shadow: 0 3px 0 var(--t-terre); transition: translate .08s ease, opacity .15s ease; }
 .tre-suite:hover:not(:disabled) { translate: 0 -1px; }
-.tre-suite:active:not(:disabled) { translate: 0 2px; box-shadow: 0 1px 0 var(--t-orange); }
+.tre-suite:active:not(:disabled) { translate: 0 2px; box-shadow: 0 1px 0 var(--t-terre); }
 .tre-suite:disabled { opacity: .35; cursor: default; box-shadow: none; }
 .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; font-size: .92em; margin: 0 .08em; }
 .frac > span + span { border-top: 2px solid currentColor; padding-top: .08em; min-width: 1.1em; text-align: center; }
@@ -491,10 +491,10 @@ section.projection[id], section.bloc[id] { scroll-margin-top: calc(var(--barre-r
 [data-theme="sombre"] .verdict[data-etat="reussi"] { color: #4FD1C5; }
 
 /* ---------- Thème sombre : Tremplin reprend son propre mode nuit ---------- */
-[data-theme="sombre"] .site-tremplin { --s-fond: #11151D; --s-carte: #1A2030; --s-encre: #EEF0F5; --s-encre2: #A9B1C2; --s-trait: #2B3346;
-  --s-accent: #EEF0F5; --s-sur-accent: #11151D; --s-ombre: #FF7A45; --s-vif: #FF9A6E;
-  --t-carreau: rgba(255, 255, 255, .035); --t-orange: #FF7A45; --t-orange-f: #FF9A6E; --t-pale: #3A2418;
-  --t-bon: #5CC395; --t-bon-pale: #173326; --t-faux: #F07468; --t-faux-pale: #3A2020; --t-vide: #2B3346; }
+[data-theme="sombre"] .site-tremplin { --s-fond: #161A1F; --s-carte: #20262D; --s-encre: #F0EDE7; --s-encre2: #B1B7BD; --s-trait: #343C45;
+  --s-accent: #F0EDE7; --s-sur-accent: #161A1F; --s-ombre: #E08F76; --s-vif: #EEAB96;
+  --t-carreau: rgba(255, 255, 255, .035); --t-terre: #E08F76; --t-terre-f: #EEAB96; --t-pale: #3B2923;
+  --t-bon: #74BE98; --t-bon-pale: #223228; --t-faux: #EE7F90; --t-faux-pale: #3B2229; --t-vide: #343C45; }
 [data-theme="sombre"] .demo-tremplin { box-shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 14px 34px -18px rgba(0, 0, 0, .7); }
 
 /* ---------- Thème sombre : la salle de projection ---------- */
