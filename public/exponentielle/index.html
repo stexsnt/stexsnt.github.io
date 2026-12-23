@@ -6,8 +6,7 @@
 <title>Une fonction égale à sa dérivée — la fonction exponentielle</title>
 <meta name="description" content="Diaporama interactif de Première spécialité : retrouver une fonction à partir de sa pente, champs de pentes de f′(x) = k, f′(x) = x et f′(x) = f(x), méthode d'Euler, définition de la fonction exponentielle.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link href="../commun/polices.css" rel="stylesheet">
 <script>
 /* Même thème que l'accueil du portail si l'élève l'a choisi, sinon réglage de l'appareil. */
 (function(){var t=null;try{t=localStorage.getItem('portail.theme');}catch(e){}
@@ -117,6 +116,8 @@ table.bilan tbody th{font-weight:600}
 #notes b{font-family:var(--display);font-style:italic;font-weight:400;font-size:1.2em;color:var(--ink)}
 nav{display:flex;align-items:center;gap:.9em;padding:.6em clamp(18px,6vw,112px);border-top:1px solid var(--line);font-size:14px}
 nav button{background:transparent;color:var(--ink);border-color:var(--line);padding:.25em .9em}
+.mt{white-space:nowrap}
+nav button{white-space:nowrap}
 nav .count{font-variant-numeric:tabular-nums;color:var(--muted);min-width:4.5em;text-align:center}
 nav progress{flex:1;height:3px;accent-color:var(--c3);min-width:40px}
 nav .accueil{display:inline-flex;align-items:center;gap:.45em;color:var(--muted);text-decoration:none;font-weight:500}
@@ -129,7 +130,7 @@ nav .accueil svg{width:18px;height:18px}
 }
 </style>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],macros:{e:'\\mathrm{e}',R:'\\mathbb{R}'}},svg:{fontCache:'global'}};</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" defer></script>
+<script src="../commun/mathjax-tex-svg.js" defer></script>
 </head>
 <body>
 <main class="deck" id="deck">
@@ -150,7 +151,7 @@ nav .accueil svg{width:18px;height:18px}
   <div class="two">
     <div class="col">
       <p>En chaque point de la courbe, \(f'(x)\) est le <b>coefficient directeur de la tangente</b>.</p>
-      <p>Si une relation donne cette pente, on dessine en chaque point un petit segment de tangente : c'est un <b>champ de pentes</b>.</p>
+      <p>Si une relation donne cette pente, on dessine en chaque point un petit segment de tangente : c'est un <b>champ de pentes</b>.</p>
       <p>La courbe cherchée doit <b>suivre les segments</b>. Cliquez dans la figure pour choisir son point de départ.</p>
       <p class="muted">Une égalité qui fait intervenir la dérivée d'une fonction inconnue s'appelle une <i>équation différentielle</i>. Vous les étudierez en Terminale.</p>
     </div>
@@ -164,10 +165,10 @@ nav .accueil svg{width:18px;height:18px}
   <h2><span class="nw">\(f'(x)=k\)&nbsp;:</span> des <em>droites</em></h2>
   <div class="two">
     <div class="col">
-      <p>La pente vaut \(k\) en tout point : <b class="e1">tous les segments sont parallèles</b>.</p>
-      <p>Les courbes qui les suivent sont des droites de coefficient directeur \(k\) :</p>
+      <p>La pente vaut \(k\) en tout point : <b class="e1">tous les segments sont parallèles</b>.</p>
+      <p>Les courbes qui les suivent sont des droites de coefficient directeur <span class="mt">\(k\) :</span></p>
       <p class="math">\[f(x)=kx+b\qquad\text{car}\qquad (kx+b)'=k.\]</p>
-      <p class="box">Si l'on impose le point de départ, par exemple \(f(0)=b\), il n'y a plus qu'<b>une seule</b> solution.</p>
+      <p class="box">Si l'on impose le point de départ, par exemple <span class="mt">\(f(0)=b\),</span> il n'y a plus qu'<b>une seule</b> solution.</p>
     </div>
     <div class="fig" id="f-k"></div>
   </div>
@@ -179,10 +180,10 @@ nav .accueil svg{width:18px;height:18px}
   <h2><span class="nw">\(f'(x)=x\)&nbsp;:</span> des <em>paraboles</em></h2>
   <div class="two">
     <div class="col">
-      <p>La pente au point d'abscisse \(x\) vaut \(x\) : <b class="e2">sur chaque verticale, les segments sont identiques</b>.</p>
-      <p>Les courbes sont des paraboles qui se déduisent les unes des autres par <b>translation verticale</b> :</p>
+      <p>La pente au point d'abscisse \(x\) vaut <span class="mt">\(x\) :</span> <b class="e2">sur chaque verticale, les segments sont identiques</b>.</p>
+      <p>Les courbes sont des paraboles qui se déduisent les unes des autres par <b>translation verticale</b> :</p>
       <p class="math">\[f(x)=\frac{x^2}{2}+c\qquad\text{car}\qquad\Big(\frac{x^2}{2}+c\Big)'=x.\]</p>
-      <p class="box">Encore une fois, un point de départ donné fixe \(c\) : <b>une seule</b> solution.</p>
+      <p class="box">Encore une fois, un point de départ donné fixe <span class="mt">\(c\) :</span> <b>une seule</b> solution.</p>
     </div>
     <div class="fig" id="f-x"></div>
   </div>
@@ -194,10 +195,10 @@ nav .accueil svg{width:18px;height:18px}
   <h2><span class="nw">\(f'(x)=f(x)\)&nbsp;:</span> une courbe <em>inconnue</em></h2>
   <div class="two">
     <div class="col">
-      <p>La pente en un point est égale à son ordonnée : <b class="e3">sur chaque horizontale, les segments sont identiques</b>.</p>
+      <p>La pente en un point est égale à son ordonnée : <b class="e3">sur chaque horizontale, les segments sont identiques</b>.</p>
       <ul>
         <li>Plus la courbe monte, plus elle monte vite.</li>
-        <li>Sur l'axe des abscisses, la pente est nulle : la fonction nulle convient.</li>
+        <li>Sur l'axe des abscisses, la pente est nulle : la fonction nulle convient.</li>
         <li>Les courbes ne se croisent jamais.</li>
       </ul>
       <p class="box">Aucune fonction connue ne vérifie \(f'=f\) avec \(f(0)=1\). Il faut en <b>construire</b> une.</p>
@@ -209,11 +210,11 @@ nav .accueil svg{width:18px;height:18px}
 <!-- 6 -->
 <section class="slide" data-note="Diapositive de synthèse visuelle, à faire décrire par les élèves : de quoi dépend la pente, et ce que cela donne pour les courbes. Les deux premiers cas se résolvent avec des fonctions connues. Le troisième non : c'est lui qui va définir une nouvelle fonction.">
   <p class="eyebrow">Comparer</p>
-  <h2>De quoi dépend la <em>pente</em> ?</h2>
+  <h2>De quoi dépend la <em>pente</em> ?</h2>
   <div class="trio">
-    <div class="col"><h3><i style="background:var(--c1)"></i>\(f'(x)=k\)</h3><div class="fig" id="m-k"></div><p>De rien : segments parallèles, solutions <b>affines</b>.</p></div>
-    <div class="col"><h3><i style="background:var(--c2)"></i>\(f'(x)=x\)</h3><div class="fig" id="m-x"></div><p>De \(x\) : segments identiques sur chaque <b>verticale</b>, paraboles <b>translatées verticalement</b>.</p></div>
-    <div class="col"><h3><i style="background:var(--c3)"></i>\(f'(x)=f(x)\)</h3><div class="fig" id="m-f"></div><p>De \(f(x)\) : segments identiques sur chaque <b>horizontale</b>, une fonction <b>nouvelle</b>.</p></div>
+    <div class="col"><h3><i style="background:var(--c1)"></i>\(f'(x)=k\)</h3><div class="fig" id="m-k"></div><p>De rien : segments parallèles, solutions <b>affines</b>.</p></div>
+    <div class="col"><h3><i style="background:var(--c2)"></i>\(f'(x)=x\)</h3><div class="fig" id="m-x"></div><p>De <span class="mt">\(x\) :</span> segments identiques sur chaque <b>verticale</b>, paraboles <b>translatées verticalement</b>.</p></div>
+    <div class="col"><h3><i style="background:var(--c3)"></i>\(f'(x)=f(x)\)</h3><div class="fig" id="m-f"></div><p>De <span class="mt">\(f(x)\) :</span> segments identiques sur chaque <b>horizontale</b>, une fonction <b>nouvelle</b>.</p></div>
   </div>
 </section>
 
@@ -222,11 +223,11 @@ nav .accueil svg{width:18px;height:18px}
   <p class="eyebrow">Construire la courbe · l'idée</p>
   <h2>Avancer à petits <em>pas</em></h2>
   <div class="center">
-    <p>Si \(f\) est dérivable en \(x\) et \(h\) proche de \(0\), l'approximation affine donne :</p>
+    <p>Si \(f\) est dérivable en \(x\) et \(h\) proche de <span class="mt">\(0\),</span> l'approximation affine donne :</p>
     <p class="math">\[f(x+h)\approx f(x)+h\,f'(x).\]</p>
-    <p>Pour une fonction égale à sa dérivée, \(f'(x)=f(x)\), donc :</p>
+    <p>Pour une fonction égale à sa dérivée, <span class="mt">\(f'(x)=f(x)\),</span> donc :</p>
     <p class="math">\[f(x+h)\approx f(x)+h\,f(x)=(1+h)\,f(x).\]</p>
-    <p class="box">En partant de \(f(0)=1\), chaque pas multiplie par \(1+h\) : les valeurs approchées de \(f(h)\), \(f(2h)\), … forment une suite <b>géométrique</b> de raison \(1+h\).</p>
+    <p class="box">En partant de <span class="mt">\(f(0)=1\),</span> chaque pas multiplie par <span class="mt">\(1+h\) :</span> les valeurs approchées de <span class="mt">\(f(h)\),</span> <span class="mt">\(f(2h)\),</span> … forment une suite <b>géométrique</b> de raison \(1+h\).</p>
   </div>
 </section>
 
@@ -236,7 +237,7 @@ nav .accueil svg{width:18px;height:18px}
   <h2>Suivre les segments, <em>pas à pas</em></h2>
   <div class="two">
     <div class="col">
-      <p>On part du point \((0\,;1)\). À chaque pas, on suit la pente du point où l'on est, sur une longueur \(h\) :</p>
+      <p>On part du point \((0\,;1)\). À chaque pas, on suit la pente du point où l'on est, sur une longueur <span class="mt">\(h\) :</span></p>
       <p class="math">\[y_0=1\qquad y_{n+1}=(1+h)\,y_n.\]</p>
       <p>Plus le pas \(h\) est petit, plus la ligne brisée épouse les segments.</p>
       <p class="box">Quand \(h\) diminue, la valeur obtenue en \(x=1\) se stabilise autour de \(2{,}718\).</p>
@@ -258,7 +259,7 @@ nav .accueil svg{width:18px;height:18px}
         y = y + h * y
         x = x + h
     <span class="k">return</span> y</pre>
-      <p class="muted">Chaque tour de boucle fait un pas : \(y\) est multiplié par \(1+h\).</p>
+      <p class="muted">Chaque tour de boucle fait un pas : \(y\) est multiplié par \(1+h\).</p>
     </div>
     <div class="col">
       <table class="vals" aria-label="Valeurs renvoyées par la fonction euler">
@@ -271,7 +272,7 @@ nav .accueil svg{width:18px;height:18px}
           <tr><td><code>euler(0.001, 1000)</code></td><td>\(0{,}001\)</td><td>\(\approx 2{,}7169\)</td></tr>
         </tbody>
       </table>
-      <p>Avec \(h=\frac1n\), le résultat est \(\left(1+\frac1n\right)^n\), qui se rapproche de \(2{,}718\ldots\) quand \(n\) devient grand.</p>
+      <p>Avec <span class="mt">\(h=\frac1n\),</span> le résultat est <span class="mt">\(\left(1+\frac1n\right)^n\),</span> qui se rapproche de \(2{,}718\ldots\) quand \(n\) devient grand.</p>
     </div>
   </div>
 </section>
@@ -281,9 +282,9 @@ nav .accueil svg{width:18px;height:18px}
   <p class="eyebrow">Définition</p>
   <h2>La fonction <em>exponentielle</em></h2>
   <div class="center">
-    <p class="card t3"><b>Lemme.</b> S'il existe une fonction \(f\) dérivable sur \(\R\) telle que \(f(0)=1\) et \(f'=f\), alors, pour tout réel \(x\), \(f(x)\times f(-x)=1\) : cette fonction <b>ne s'annule jamais</b>.</p>
+    <p class="card t3"><b>Lemme.</b> S'il existe une fonction \(f\) dérivable sur \(\R\) telle que \(f(0)=1\) et <span class="mt">\(f'=f\),</span> alors, pour tout réel <span class="mt">\(x\),</span> <span class="mt">\(f(x)\times f(-x)=1\) :</span> cette fonction <b>ne s'annule jamais</b>.</p>
     <p class="card t3"><b>Théorème.</b> Il existe une <b>unique</b> fonction \(f\) définie et dérivable sur \(\R\) telle que \(f(0)=1\) et \(f'(x)=f(x)\) pour tout réel \(x\). <span class="muted">(Existence admise, unicité démontrée dans le cours.)</span></p>
-    <p class="box"><b>Définition.</b> Cette fonction est la <b>fonction exponentielle</b>, notée \(\exp\) : \(\quad\exp(0)=1\quad\text{et}\quad\exp'(x)=\exp(x)\) pour tout réel \(x\).</p>
+    <p class="box"><b>Définition.</b> Cette fonction est la <b>fonction exponentielle</b>, notée <span class="mt">\(\exp\) :</span> \(\quad\exp(0)=1\quad\text{et}\quad\exp'(x)=\exp(x)\) pour tout réel \(x\).</p>
   </div>
 </section>
 
@@ -294,10 +295,10 @@ nav .accueil svg{width:18px;height:18px}
   <div class="two">
     <div class="col">
       <ul>
-        <li>\(\exp(0)=1\) : la courbe passe par \((0\,;1)\).</li>
-        <li>Tangente en \(0\) : \(y=\exp'(0)(x-0)+\exp(0)\), soit \(y=x+1\).</li>
-        <li>La courbe reste au-dessus de l'axe des abscisses et <b>monte</b> : sa pente est sa hauteur.</li>
-        <li>\(\exp(x)\times\exp(-x)=1\) : faites varier \(x\).</li>
+        <li><span class="mt">\(\exp(0)=1\) :</span> la courbe passe par \((0\,;1)\).</li>
+        <li>Tangente en <span class="mt">\(0\) :</span> <span class="mt">\(y=\exp'(0)(x-0)+\exp(0)\),</span> soit \(y=x+1\).</li>
+        <li>La courbe reste au-dessus de l'axe des abscisses et <b>monte</b> : sa pente est sa hauteur.</li>
+        <li><span class="mt">\(\exp(x)\times\exp(-x)=1\) :</span> faites varier \(x\).</li>
       </ul>
       <p class="box">On note \(\e=\exp(1)\approx2{,}718\).</p>
     </div>
@@ -313,8 +314,8 @@ nav .accueil svg{width:18px;height:18px}
     <div class="defile"><table class="bilan">
       <thead><tr><th scope="col">Équation</th><th scope="col">La pente dépend de</th><th scope="col">Solutions</th><th scope="col">Avec \(f(0)=1\)</th></tr></thead>
       <tbody>
-        <tr><th scope="row" class="e1">\(f'(x)=k\)</th><td>rien</td><td>\(f(x)=kx+b\), droites parallèles</td><td>\(f(x)=kx+1\)</td></tr>
-        <tr><th scope="row" class="e2">\(f'(x)=x\)</th><td>l'abscisse \(x\)</td><td>\(f(x)=\frac{x^2}{2}+c\), paraboles translatées</td><td>\(f(x)=\frac{x^2}{2}+1\)</td></tr>
+        <tr><th scope="row" class="e1">\(f'(x)=k\)</th><td>rien</td><td><span class="mt">\(f(x)=kx+b\),</span> droites parallèles</td><td>\(f(x)=kx+1\)</td></tr>
+        <tr><th scope="row" class="e2">\(f'(x)=x\)</th><td>l'abscisse \(x\)</td><td><span class="mt">\(f(x)=\frac{x^2}{2}+c\),</span> paraboles translatées</td><td>\(f(x)=\frac{x^2}{2}+1\)</td></tr>
         <tr><th scope="row" class="e3">\(f'(x)=f(x)\)</th><td>la hauteur \(f(x)\)</td><td>une fonction nouvelle, construite par la méthode d'Euler</td><td>\(f=\exp\)</td></tr>
       </tbody>
     </table></div>
@@ -327,13 +328,13 @@ nav .accueil svg{width:18px;height:18px}
   <h2>À vous</h2>
   <div class="center">
     <ol class="qs">
-      <li class="card"><span class="n">01</span><p>La fonction \(g(x)=3x+2\) vérifie \(g'(x)=k\). Pour quelle valeur de \(k\) ?</p>
+      <li class="card"><span class="n">01</span><p>La fonction \(g(x)=3x+2\) vérifie \(g'(x)=k\). Pour quelle valeur de <span class="mt">\(k\) ?</span></p>
         <p><button type="button" class="ghost reveal" data-target="a1">Réponse</button> <span class="answer" id="a1">\(k=3\)</span></p></li>
       <li class="card"><span class="n">02</span><p>Une fonction \(f\) vérifie \(f'(x)=x\) et \(f(0)=-1\). Donner \(f(x)\).</p>
         <p><button type="button" class="ghost reveal" data-target="a2">Réponse</button> <span class="answer" id="a2">\(f(x)=\frac{x^2}{2}-1\)</span></p></li>
-      <li class="card"><span class="n">03</span><p>Méthode d'Euler pour \(f'=f\), \(f(0)=1\), pas \(h=0{,}5\) : valeur approchée de \(f(1)\) ?</p>
+      <li class="card"><span class="n">03</span><p>Méthode d'Euler pour <span class="mt">\(f'=f\),</span> <span class="mt">\(f(0)=1\),</span> pas <span class="mt">\(h=0{,}5\) :</span> valeur approchée de <span class="mt">\(f(1)\) ?</span></p>
         <p><button type="button" class="ghost reveal" data-target="a3">Réponse</button> <span class="answer" id="a3">\(1{,}5\times1{,}5=2{,}25\)</span></p></li>
-      <li class="card"><span class="n">04</span><p>Dans le champ de pentes de \(f'(x)=f(x)\), quelle est la pente aux points \((-1\,;2)\) et \((3\,;2)\) ?</p>
+      <li class="card"><span class="n">04</span><p>Dans le champ de pentes de <span class="mt">\(f'(x)=f(x)\),</span> quelle est la pente aux points \((-1\,;2)\) et <span class="mt">\((3\,;2)\) ?</span></p>
         <p><button type="button" class="ghost reveal" data-target="a4">Réponse</button> <span class="answer" id="a4">\(2\) dans les deux cas</span></p></li>
     </ol>
   </div>
@@ -344,8 +345,8 @@ nav .accueil svg{width:18px;height:18px}
   <p class="eyebrow">Pour finir</p>
   <h2>Une histoire d'<em>intérêts</em></h2>
   <div class="center">
-    <p class="hist">En <b>1683</b>, <b>Jacques Bernoulli</b> se demande ce que devient un capital dont les intérêts sont versés de plus en plus souvent : il rencontre la limite de \(\left(1+\frac1n\right)^n\). Vers <b>1728</b>, <b>Leonhard Euler</b> note ce nombre \(\e\), en calcule de nombreuses décimales et en fait la base de la fonction exponentielle, seule fonction vérifiant \(y'=y\) et \(y(0)=1\).</p>
-    <p class="card t3"><b>La suite du chapitre.</b> La relation fonctionnelle \(\exp(x+y)=\exp(x)\times\exp(y)\), le nombre \(\e\) et la notation \(\e^x\).</p>
+    <p class="hist">En <b>1683</b>, <b>Jacques Bernoulli</b> se demande ce que devient un capital dont les intérêts sont versés de plus en plus souvent : il rencontre la limite de \(\left(1+\frac1n\right)^n\). Vers <b>1728</b>, <b>Leonhard Euler</b> note ce nombre <span class="mt">\(\e\),</span> en calcule de nombreuses décimales et en fait la base de la fonction exponentielle, seule fonction vérifiant \(y'=y\) et \(y(0)=1\).</p>
+    <p class="card t3"><b>La suite du chapitre.</b> La relation fonctionnelle <span class="mt">\(\exp(x+y)=\exp(x)\times\exp(y)\),</span> le nombre \(\e\) et la notation \(\e^x\).</p>
   </div>
 </section>
 

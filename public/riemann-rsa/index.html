@@ -6,9 +6,7 @@
 <title>Riemann, RSA et le quantique</title>
 <meta name="description" content="Pourquoi la preuve de l'hypothèse de Riemann ne casse pas RSA, comment l'algorithme de Shor menace le chiffrement actuel, et le bouclier post-quantique. Diaporama, décembre 2026.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="../commun/polices.css" rel="stylesheet">
 <style>
 /* ---------- La scène : un canevas 1920 × 1080 mis à l'échelle de la fenêtre ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -297,16 +295,16 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <h2 class="r" style="--i:1; margin-bottom:48px">Trois mises au point</h2>
 <div class="rows">
 <div class="row r" style="--i:2">
-<div class="k"><p class="num">01 — La preuve</p><h3>Riemann est démontrée… mais pas « par moi », ici</h3></div>
-<p class="v small">Le 20 novembre 2026, Levent Alpöge (Anthropic) a annoncé une preuve trouvée avec Claude, écrite en Lean et certifiée par Lean FRO et Mathlib le 21 novembre. La relecture humaine et l’examen du prix Clay suivent leur cours.</p>
+<div class="k"><p class="num">01 — La preuve</p><h3>Riemann est démontrée… par un humain et une IA</h3></div>
+<p class="v small">Le 20 novembre 2026, Levent Alpöge (Anthropic) a annoncé une preuve trouvée avec Claude, écrite en Lean et certifiée par Lean FRO et Mathlib le 21 novembre. La relecture par les mathématiciens se poursuit ; aucune version lisible n’est encore parue dans une revue.</p>
 </div>
 <div class="row r" style="--i:3">
-<div class="k"><p class="num">02 — Le mot juste</p><h3>On chiffre, on ne « crypte » pas</h3></div>
-<p class="v small"><b>Chiffrer</b> : rendre illisible avec une clé. <b>Déchiffrer</b> : relire avec la clé. <b>Décrypter</b> : relire sans la clé, c’est-à-dire casser. « Crypter » voudrait dire chiffrer sans clé : cela n’a pas de sens.</p>
+<div class="k"><p class="num">02 — Le mot juste</p><h3>On chiffre, on ne « crypte » pas</h3></div>
+<p class="v small"><b>Chiffrer</b> : rendre illisible avec une clé. <b>Déchiffrer</b> : relire avec la clé. <b>Décrypter</b> : relire sans la clé, c’est-à-dire casser. « Crypter » voudrait dire chiffrer sans clé : cela n’a pas de sens.</p>
 </div>
 <div class="row r" style="--i:4">
 <div class="k"><p class="num">03 — Le bon rôle</p><h3>Le post-quantique est le bouclier, pas l’épée</h3></div>
-<p class="v small">Ce qui menace RSA, c’est l’<b>ordinateur quantique</b> (algorithme de Shor). La cryptographie <b>post-quantique</b> est la parade : de nouveaux problèmes réputés difficiles, même pour une machine quantique, qui tournent sur nos ordinateurs actuels.</p>
+<p class="v small">Ce qui menace RSA, c’est l’<b>ordinateur quantique</b> (algorithme de Shor). La cryptographie <b>post-quantique</b> est la parade : de nouveaux problèmes réputés difficiles, même pour une machine quantique, qui tournent sur nos ordinateurs actuels.</p>
 </div>
 </div>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">02</p></div>
@@ -315,13 +313,13 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <p class="eyebrow r" style="--i:0">RSA en une diapositive</p>
 <h2 class="r" style="--i:1; margin-bottom:56px">Un cadenas fait de <i>deux nombres premiers</i></h2>
 <div class="two r" style="--i:2; gap:40px">
-<div class="panel easy"><p class="lab">Sens facile</p><p class="big">61 × 53 = 3 233</p><p class="small">Multiplier : instantané, même à la main.</p></div>
-<div class="panel hard"><p class="lab">Sens difficile</p><p class="big">3 233 = ? × ?</p><p class="small">Factoriser : il faut retrouver les deux facteurs cachés.</p></div>
+<div class="panel easy"><p class="lab">Sens facile</p><p class="big">61 × 53 = 3 233</p><p class="small">Multiplier : instantané, même à la main.</p></div>
+<div class="panel hard"><p class="lab">Sens difficile</p><p class="big">3 233 = ? × ?</p><p class="small">Factoriser : il faut retrouver les deux facteurs cachés.</p></div>
 </div>
 <div class="tri r" style="--i:3; margin-top:56px">
 <div class="col"><h3>Clé publique</h3><p class="small">n = 3 233 et e = 17. Tout le monde peut chiffrer un message avec.</p></div>
 <div class="col"><h3>Clé secrète</h3><p class="small">d = 2 753. On ne sait la calculer qu’en connaissant 61 et 53.</p></div>
-<div class="col"><h3>En vrai</h3><p class="small">n compte 617 chiffres (2 048 bits) : environ 300 000 milliards d’années de calcul classique.</p></div>
+<div class="col"><h3>En vrai</h3><p class="small">n compte 617 chiffres (2 048 bits) : environ 300 000 milliards d’années de calcul classique.</p></div>
 </div>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">03</p></div>
 </section>
@@ -330,9 +328,9 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <div class="col" style="width:900px">
 <p class="eyebrow r" style="--i:0">L’hypothèse de Riemann · 1859</p>
 <h2 class="r" style="--i:1; margin-bottom:36px">Une loi cachée derrière <i>le désordre des premiers</i></h2>
-<p class="r" style="--i:2; margin-bottom:24px">Les nombres premiers semblent tomber au hasard : 2, 3, 5, 7, 11, 13… 101, 103, 107, 109, 113, 127…</p>
-<p class="r" style="--i:3; margin-bottom:32px">Riemann relie leur répartition aux zéros d’une fonction, ζ(s). Son hypothèse : tous les zéros « non triviaux » sont sur <b>une seule droite</b>, celle où la partie réelle vaut ½.</p>
-<div class="box r" style="--i:4"><p class="small"><b>Conséquence :</b> le nombre de premiers jusqu’à x, noté π(x), suit la courbe Li(x) avec une erreur de l’ordre de √x · ln x. C’est une loi <i>statistique</i> sur la foule des premiers.</p></div>
+<p class="r" style="--i:2; margin-bottom:24px">Les nombres premiers semblent tomber au hasard : 2, 3, 5, 7, 11, 13… 101, 103, 107, 109, 113, 127…</p>
+<p class="r" style="--i:3; margin-bottom:32px">Riemann relie leur répartition aux zéros d’une fonction, ζ(s). Son hypothèse : tous les zéros « non triviaux » sont sur <b>une seule droite</b>, celle où la partie réelle vaut ½.</p>
+<div class="box r" style="--i:4"><p class="small"><b>Conséquence :</b> le nombre de premiers jusqu’à x, noté π(x), suit la courbe Li(x) avec une erreur de l’ordre de √x · ln x. C’est une loi <i>statistique</i> sur la foule des premiers.</p></div>
 </div>
 <div class="f figz" style="--i:2; position:relative; width:680px; height:780px">
 <svg aria-label="La bande critique entre les abscisses 0 et 1, traversée par la droite d’abscisse un demi, sur laquelle sont placés les dix premiers zéros de la fonction zêta." width="680" height="780" viewBox="0 0 680 780" style="position:absolute; left:0px; top:0px; width:680px; height:780px">
@@ -368,23 +366,23 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <h2 class="r" style="--i:1; margin-bottom:48px">Pourquoi Riemann <i>ne casse pas</i> RSA</h2>
 <div class="two r" style="--i:2; gap:32px">
 <div class="card" style="flex:1; padding:36px 40px"><p class="num">Ce que Riemann décrit</p><h3>La foule des nombres premiers</h3>
-<ul class="list"><li>Combien de premiers il y a jusqu’à x, à une erreur près.</li><li>À quel point ils sont réguliers « en moyenne ».</li><li>Des milliers de théorèmes « si Riemann est vraie… » deviennent vrais.</li></ul></div>
+<ul class="list"><li>Combien de premiers il y a jusqu’à x, à une erreur près.</li><li>À quel point ils sont réguliers « en moyenne ».</li><li>Des milliers de théorèmes « si Riemann est vraie… » deviennent vrais.</li></ul></div>
 <div class="card" style="flex:1; padding:36px 40px"><p class="num">Ce qu’il faudrait pour casser RSA</p><h3>Deux premiers bien précis</h3>
 <ul class="list"><li>Retrouver p et q cachés dans un n donné.</li><li>Une <b>méthode de calcul</b> rapide (un algorithme), pas une statistique.</li><li>Aucune étape de la preuve n’en fournit une.</li></ul></div>
 </div>
 <div class="two r" style="--i:3; margin-top:44px; gap:48px; align-items:center">
-<p class="lede" style="width:900px">Connaître le nombre exact de « Martin » en France ne donne le numéro de téléphone d’aucun d’entre eux.</p>
-<div class="box" style="flex:1"><p class="small"><b>Seul effet concret :</b> certains tests de primalité deviennent garantis. Utile pour <i>fabriquer</i> des clés, pas pour les casser.</p></div>
+<p class="lede" style="width:900px">Connaître le nombre exact de « Martin » en France ne donne le numéro de téléphone d’aucun d’entre eux.</p>
+<div class="box" style="flex:1"><p class="small"><b>Seul effet concret :</b> certains tests de primalité deviennent garantis. Utile pour <i>fabriquer</i> des clés, pas pour les casser.</p></div>
 </div>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">05</p></div>
 </section>
 <section id="verdict" data-note="À marteler : une avancée mathématique majeure n’entraîne pas automatiquement une avancée algorithmique. Ce qui pourrait affaiblir RSA, c’est (1) un nouvel algorithme classique de factorisation, (2) plus de puissance de calcul, ou (3) un ordinateur quantique exécutant Shor. Les deux diapositives suivantes traitent de (2) puis de (3)." aria-roledescription="diapositive" aria-label="6 sur 17" class="accent" data-transition="fade" style="justify-content:center">
 <p class="eyebrow r" style="--i:0">Réponse courte</p>
 <h1 class="r" style="--i:1; width:1500px; color:#10131C">Factoriser n’est <i>pas</i> devenu plus facile.</h1>
-<p class="r" style="--i:2; width:1240px; margin-top:56px">La preuve dit comment les nombres premiers se répartissent dans leur ensemble ; elle ne dit jamais quels sont les deux premiers cachés dans une clé. Les spécialistes sont unanimes : RSA reste exactement aussi solide qu’avant la preuve.</p>
+<p class="r" style="--i:2; width:1240px; margin-top:56px">La preuve dit comment les nombres premiers se répartissent dans leur ensemble ; elle ne dit jamais quels sont les deux premiers cachés dans une clé. Les cryptographes l’ont rappelé dès l’annonce : RSA reste aussi solide qu’avant la preuve.</p>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">06</p></div>
 </section>
-<section id="records" data-note="Les progrès classiques sont lents et réguliers : quelques dizaines de chiffres par décennie, grâce au crible algébrique (GNFS) et à plus de puissance. En 2026, l’IA n’a pas trouvé de raccourci mathématique : elle a rendu la méthode existante moins chère (réécriture des logiciels pour cartes graphiques, coordination des calculs). Conséquence pratique : les clés de 1024 bits deviennent atteignables pour un État ; les clés de 2048 bits restent solides face aux ordinateurs classiques. Fin novembre, des rumeurs prêtaient à des laboratoires d’IA une factorisation rapide ; rien de tel n’a été publié, et les résultats annoncés le 30 novembre concernent un tout autre sujet (diapositive « Rebondissement »)." aria-roledescription="diapositive" aria-label="7 sur 17" data-transition="fade">
+<section id="records" data-note="Les progrès classiques sont lents et réguliers : quelques dizaines de chiffres par décennie, grâce au crible algébrique (GNFS) et à plus de puissance. En 2026, l’IA n’a pas trouvé de raccourci mathématique : elle a rendu la méthode existante moins chère (réécriture des logiciels pour cartes graphiques, coordination des calculs). Conséquence pratique : les clés de 1024 bits deviennent atteignables pour un État ; les clés de 2048 bits restent solides face aux ordinateurs classiques. Fin novembre, des rumeurs prêtaient à des laboratoires d’IA une factorisation rapide ; rien de tel n’a été publié, et les résultats annoncés le 30 novembre concernent un tout autre sujet (diapositive « Même le bouclier se fait tester »)." aria-roledescription="diapositive" aria-label="7 sur 17" data-transition="fade">
 <p class="eyebrow r" style="--i:0">Ce qui use vraiment RSA, sans quantique</p>
 <h2 class="r" style="--i:1; margin-bottom:48px">Les records de factorisation <i>classique</i></h2>
 <table class="tbl r" style="--i:2">
@@ -394,7 +392,7 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <tr><td>Sept. 2026</td><td>RSA-896</td><td>270 chiffres</td><td class="tbl-note">Claude coordonne la puissance de calcul, sans nouvel algorithme</td></tr>
 </table>
 <div class="two r" style="--i:3; margin-top:56px; gap:32px">
-<div class="box" style="flex:1"><h3>RSA-1024 · 309 chiffres</h3><p class="small">Abandonné par le NIST depuis des années, encore présent dans de vieux certificats : à remplacer.</p></div>
+<div class="box" style="flex:1"><h3>RSA-1024 · 309 chiffres</h3><p class="small">Abandonné par le NIST depuis des années, encore présent dans de vieux certificats : à remplacer.</p></div>
 <div class="box" style="flex:1"><h3>RSA-2048 · 617 chiffres</h3><p class="small">Toujours hors de portée des ordinateurs classiques. La menace sérieuse est ailleurs.</p></div>
 </div>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">07</p></div>
@@ -403,7 +401,7 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <p class="eyebrow r" style="--i:0">La vraie menace</p>
 <h2 class="r" style="--i:1; margin-bottom:56px">L’ordinateur quantique <i>n’essaie pas tout à la fois</i></h2>
 <div class="cards">
-<div class="card r" style="--i:2"><p class="num">01 — Le qubit</p><h3>Des amplitudes, pas des 0 ou des 1</h3><p class="small">Un qubit porte une amplitude pour 0 et une pour 1. Avec n qubits, 2ⁿ amplitudes à la fois : à 300 qubits, plus que d’atomes dans l’Univers.</p></div>
+<div class="card r" style="--i:2"><p class="num">01 — Le qubit</p><h3>Des amplitudes, pas des 0 ou des 1</h3><p class="small">Un qubit porte une amplitude pour 0 et une pour 1. Avec n qubits, 2ⁿ amplitudes à la fois : à 300 qubits, plus que d’atomes dans l’Univers.</p></div>
 <div class="card r" style="--i:3"><p class="num">02 — L’interférence</p><h3>Des vagues qui s’annulent</h3><p class="small">Comme des vagues, les amplitudes s’ajoutent ou se détruisent. Un bon algorithme fait s’annuler les mauvaises réponses.</p></div>
 <div class="card r" style="--i:4"><p class="num">03 — La mesure</p><h3>Un seul résultat à la fin</h3><p class="small">On ne lit qu’une réponse. Tout l’art consiste à rendre la bonne presque certaine au moment de la lecture.</p></div>
 </div>
@@ -417,42 +415,42 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <tr><th style="width:28%; text-align:left">x</th><th style="text-align:center">1</th><th style="text-align:center">2</th><th style="text-align:center">3</th><th style="text-align:center">4</th><th style="text-align:center">5</th><th style="text-align:center">6</th><th style="text-align:center">7</th><th style="text-align:center">8</th></tr>
 <tr><td>7ˣ mod 15</td><td style="text-align:center">7</td><td style="text-align:center">4</td><td style="text-align:center">13</td><td style="text-align:center; color:#7A5718">1</td><td style="text-align:center">7</td><td style="text-align:center">4</td><td style="text-align:center">13</td><td style="text-align:center; color:#7A5718">1</td></tr>
 </table>
-<p class="r" style="--i:3; margin-top:28px">Le motif se répète tous les <b>r = 4</b> rangs : c’est la période.</p>
+<p class="r" style="--i:3; margin-top:28px">Le motif se répète tous les <b>r = 4</b> rangs : c’est la période.</p>
 <div class="two r" style="--i:4; margin-top:40px; gap:32px">
-<div class="box" style="flex:1"><h3>Le calcul final, classique</h3><p class="small mono" style="margin-top:12px">7² − 1 = 48 → PGCD(48 ; 15) = 3<br>7² + 1 = 50 → PGCD(50 ; 15) = 5<br>Donc 15 = 3 × 5.</p></div>
-<div class="box" style="flex:1"><h3>Le rôle du quantique</h3><p class="small" style="margin-top:12px">Trouver r quand n a 617 chiffres. Classiquement, le temps explose ; avec Shor, il ne croît que comme une puissance du nombre de chiffres.</p></div>
+<div class="box" style="flex:1"><h3>Le calcul final, classique</h3><p class="small mono" style="margin-top:12px">7² − 1 = 48 → PGCD(48 ; 15) = 3<br>7² + 1 = 50 → PGCD(50 ; 15) = 5<br>Donc 15 = 3 × 5.</p></div>
+<div class="box" style="flex:1"><h3>Le rôle du quantique</h3><p class="small" style="margin-top:12px">Trouver r quand n a 617 chiffres. Classiquement, le temps explose ; avec Shor, il ne croît que comme une puissance du nombre de chiffres.</p></div>
 </div>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">09</p></div>
 </section>
 <section id="qubits" data-note="Barres en échelle logarithmique (longueur proportionnelle à log10 du nombre de qubits, à partir de 1 000). En quatorze ans, l’estimation a été divisée par environ 40 000, sans que les machines aient besoin de grossir d’autant : ce sont surtout les algorithmes et la correction d’erreurs qui progressent. En mars 2026, une étude a même proposé environ 10 000 atomes neutres, au prix d’un calcul bien plus long. Attention : ces qubits doivent être de très bonne qualité et fonctionner pendant des jours ; les machines actuelles en sont encore loin. Les qubits « chat » d’Alice &amp; Bob (start-up française) limitent naturellement un type d’erreur, d’où le faible nombre requis." aria-roledescription="diapositive" aria-label="10 sur 17" class="dark2" data-transition="fade">
 <p class="eyebrow r" style="--i:0">Le seuil qui recule</p>
-<h2 class="r" style="--i:1; margin-bottom:40px">Combien de qubits pour casser <i>RSA-2048</i> ?</h2>
+<h2 class="r" style="--i:1; margin-bottom:40px">Combien de qubits pour casser <i>RSA-2048</i> ?</h2>
 <div class="chart">
 <div class="rows">
 <div class="bar-row r" style="--i:2"><div class="lbl"><p class="yr">2012</p><p class="src">estimation de référence</p></div><div class="bar" style="--w:923"></div><p class="val">≈ 1 milliard</p></div>
 <div class="bar-row r" style="--i:3"><div class="lbl"><p class="yr">2019</p><p class="src">Gidney et Ekerå</p></div><div class="bar" style="--w:661"></div><p class="val">20 millions · 8 h</p></div>
 <div class="bar-row r" style="--i:4"><div class="lbl"><p class="yr">Mai 2025</p><p class="src">Gidney, Google</p></div><div class="bar" style="--w:461"></div><p class="val">&lt; 1 million · &lt; 1 semaine</p></div>
 <div class="bar-row r" style="--i:5"><div class="lbl"><p class="yr">Fév. 2026</p><p class="src">Iceberg Quantum</p></div><div class="bar" style="--w:308"></div><p class="val">&lt; 100 000</p></div>
-<div class="bar-row r" style="--i:6"><div class="lbl"><p class="yr">Oct. 2026</p><p class="src">Alice &amp; Bob, qubits « chat »</p></div><div class="bar hot" style="--w:208"></div><p class="val">22 593 · 3,14 jours</p></div>
+<div class="bar-row r" style="--i:6"><div class="lbl"><p class="yr">Oct. 2026</p><p class="src">Alice &amp; Bob, qubits « chat »</p></div><div class="bar hot" style="--w:208"></div><p class="val">22 593 · 3,14 jours</p></div>
 </div>
 <div class="marker f" style="--i:7"></div>
-<p class="small f" style="--i:7; position:absolute; left:432px; top:452px; width:1232px; color:#8FBFD0">Pointillés : ≈ 6 100 qubits, le plus grand assemblage réalisé à ce jour (et encore bien trop bruités).</p>
+<p class="small f" style="--i:7; position:absolute; left:432px; top:452px; width:1232px; color:#8FBFD0">Pointillés : ≈ 6 100 qubits, le plus grand assemblage réalisé à ce jour (et encore bien trop bruités).</p>
 </div>
-<p class="small r" style="--i:8; color:#8A90A0">Échelle logarithmique : chaque cran vers la gauche divise par 10. Les estimations supposent des qubits de bonne qualité et des architectures différentes.</p>
+<p class="small r" style="--i:8; color:#8A90A0">Échelle logarithmique : chaque cran vers la gauche divise par 10. Les estimations supposent des qubits de bonne qualité et des architectures différentes.</p>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">10</p></div>
 </section>
 <section id="machines" data-note="Distinguer qubit physique (le composant réel, bruité) et qubit logique (un qubit fiable fabriqué avec plusieurs qubits physiques grâce à la correction d’erreurs). Les chiffres : un réseau d’environ 6 100 atomes neutres est le plus grand assemblage de qubits ; QuEra a démontré 96 qubits logiques en janvier 2026 ; IBM et l’université de Chicago 70 qubits logiques en juillet 2026 ; le Helios de Quantinuum (98 ions) a atteint 99,9995 % de fidélité logique, soit environ 5 erreurs par million d’opérations. IBM vise 2029 pour sa première grande machine tolérante aux fautes, qui resterait insuffisante pour casser RSA-2048. En France : Alice &amp; Bob, Pasqal, Quandela, et un plan public d’un milliard d’euros annoncé en mai 2026." aria-roledescription="diapositive" aria-label="11 sur 17" class="dark" data-transition="fade">
 <div class="two" style="gap:96px">
 <div class="col" style="width:600px">
 <p class="eyebrow r" style="--i:0">État des lieux · fin 2026</p>
-<h2 class="r" style="--i:1; margin-bottom:40px">Où en sont <i>les machines</i> ?</h2>
+<h2 class="r" style="--i:1; margin-bottom:40px">Où en sont <i>les machines</i> ?</h2>
 <p class="r" style="--i:2">Pour casser RSA-2048, il faudrait des dizaines de milliers de qubits de cette qualité, fiables pendant des jours.</p>
 <p class="lede r" style="--i:3; margin-top:32px">Personne n’y est encore. Mais l’écart se réduit chaque année.</p>
 </div>
 <div class="stats" style="flex:1">
-<div class="stat r" style="--i:3"><p class="n">6 100</p><p class="small">qubits physiques : le plus grand assemblage réalisé (atomes neutres).</p></div>
-<div class="stat r" style="--i:4"><p class="n">96</p><p class="small">qubits logiques, c’est-à-dire corrigés : record de QuEra (janvier 2026).</p></div>
-<div class="stat r" style="--i:5"><p class="n">5 / 10⁶</p><p class="small">erreurs par opération logique : Helios de Quantinuum, 98 ions.</p></div>
+<div class="stat r" style="--i:3"><p class="n">6 100</p><p class="small">qubits physiques : le plus grand assemblage réalisé (atomes neutres).</p></div>
+<div class="stat r" style="--i:4"><p class="n">96</p><p class="small">qubits logiques, c’est-à-dire corrigés : record de QuEra (janvier 2026).</p></div>
+<div class="stat r" style="--i:5"><p class="n">5 / 10⁶</p><p class="small">erreurs par opération logique : Helios de Quantinuum, 98 ions.</p></div>
 <div class="stat r" style="--i:6"><p class="n">2029</p><p class="small">objectif d’IBM pour sa première grande machine tolérante aux fautes.</p></div>
 </div>
 </div>
@@ -463,19 +461,19 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <h2 class="r" style="--i:1; margin-bottom:24px">Récolter maintenant, <i>déchiffrer plus tard</i></h2>
 <p class="r" style="--i:2; width:1400px; margin-bottom:48px">Des acteurs interceptent et archivent dès aujourd’hui des données chiffrées, en attendant la machine qui saura les ouvrir.</p>
 <div class="two" style="gap:96px; align-items:center">
-<div class="col r" style="--i:3; width:620px"><p class="formula"><i>x</i> + <i>y</i> &gt; <i>z</i></p><p class="small" style="margin-top:16px">Inégalité de Mosca : si elle est vraie, le danger a déjà commencé.</p></div>
+<div class="col r" style="--i:3; width:620px"><p class="formula"><i>x</i> + <i>y</i> &gt; <i>z</i></p><p class="small" style="margin-top:16px">Inégalité de Mosca : si elle est vraie, le danger a déjà commencé.</p></div>
 <div class="rows" style="flex:1">
 <div class="row r" style="--i:4; padding:22px 0"><p class="num" style="width:60px">x</p><p class="small" style="flex:1">Durée pendant laquelle le secret doit rester secret.</p></div>
 <div class="row r" style="--i:5; padding:22px 0"><p class="num" style="width:60px">y</p><p class="small" style="flex:1">Temps nécessaire pour migrer vers le post-quantique.</p></div>
 <div class="row r" style="--i:6; padding:22px 0"><p class="num" style="width:60px">z</p><p class="small" style="flex:1">Délai avant un ordinateur quantique capable de casser RSA.</p></div>
 </div>
 </div>
-<div class="box r" style="--i:7; margin-top:48px"><p class="small"><b>Exemple :</b> un dossier médical doit rester confidentiel 30 ans. Même si la machine n’arrive que dans 15 ans, il est concerné dès maintenant.</p></div>
+<div class="box r" style="--i:7; margin-top:48px"><p class="small"><b>Exemple :</b> un dossier médical doit rester confidentiel 30 ans. Même si la machine n’arrive que dans 15 ans, il est concerné dès maintenant.</p></div>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">12</p></div>
 </section>
 <section id="pqc" data-note="Point clé : la cryptographie post-quantique tourne sur nos ordinateurs actuels. Elle remplace la factorisation et le logarithme discret par des problèmes pour lesquels on ne connaît pas d’algorithme quantique efficace. Réseaux euclidiens : à partir d’une base de vecteurs, on forme tous les points à coordonnées entières ; trouver le point le plus proche d’une cible est simple en dimension 2 mais devient impraticable en dimension de plusieurs centaines, surtout si on ne dispose que d’une « mauvaise » base. Standards NIST publiés en août 2024 : FIPS 203, 204 et 205 ; HQC, fondé sur les codes correcteurs, a été retenu ensuite pour diversifier. L’hybridation (combiner un algorithme classique et un algorithme post-quantique) est la position de l’ANSSI." aria-roledescription="diapositive" aria-label="13 sur 17" data-transition="fade">
 <p class="eyebrow r" style="--i:0">Le bouclier</p>
-<h2 class="r" style="--i:1; margin-bottom:44px">Le post-quantique : <i>changer de problème difficile</i></h2>
+<h2 class="r" style="--i:1; margin-bottom:44px">Le post-quantique : <i>changer de problème difficile</i></h2>
 <div class="two" style="gap:64px">
 <div class="col f" style="--i:2; width:600px">
 <svg aria-label="Un réseau de points disposés en grille oblique ; un point cible doré tombe entre les points, et le point du réseau le plus proche est entouré." width="600" height="460" viewBox="20 60 600 460" style="width:600px; height:460px">
@@ -484,7 +482,7 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <circle cx="360" cy="280" r="16" fill="none" stroke="#2F6577" stroke-width="2.5"/>
 <circle cx="377" cy="301" r="9" fill="#D9B36C" stroke="#7A5718" stroke-width="2"/>
 </svg>
-<p class="small" style="margin-top:20px">Trouver le point du réseau le plus proche d’une cible : facile en 2 dimensions, vertigineux en 500.</p>
+<p class="small" style="margin-top:20px">Trouver le point du réseau le plus proche d’une cible : facile en 2 dimensions, vertigineux en 500.</p>
 </div>
 <div class="col r" style="--i:3; flex:1">
 <table class="std">
@@ -494,7 +492,7 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <tr><td>SLH-DSA · FIPS 205</td><td>Signatures</td><td>Fonctions de hachage</td></tr>
 <tr><td>HQC · en cours</td><td>Échange de clés</td><td>Codes correcteurs</td></tr>
 </table>
-<div class="box" style="margin-top:40px"><p class="small"><b>Déjà en service :</b> les navigateurs récents négocient un échange <i>hybride</i> (classique X25519 + ML-KEM-768). L’ANSSI recommande cette hybridation : si l’un cède, l’autre tient.</p></div>
+<div class="box" style="margin-top:40px"><p class="small"><b>Déjà en service :</b> les navigateurs récents négocient un échange <i>hybride</i> (classique X25519 + ML-KEM-768). L’ANSSI recommande cette hybridation : si l’un cède, l’autre tient.</p></div>
 </div>
 </div>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">13</p></div>
@@ -504,23 +502,23 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <h2 class="r" style="--i:1; margin-bottom:28px">Même le bouclier <i>se fait tester</i></h2>
 <p class="r" style="--i:2; width:1500px; margin-bottom:56px">Après une semaine de rumeurs sur une factorisation rapide, Anthropic publie quatre articles. Ils ne concernent pas RSA, mais le post-quantique lui-même.</p>
 <div class="tri">
-<div class="col r" style="--i:3"><h3>Ce qui a été trouvé</h3><p class="small">Un algorithme quantique « quasi polynomial » contre les réseaux structurés qui fondent ML-KEM et ML-DSA, découvert avec des modèles Claude non publiés.</p></div>
-<div class="col r" style="--i:4"><h3>Pourquoi rien ne casse</h3><p class="small">Il ne bat les attaques connues que pour des tailles bien au-delà des standards : un coût que les cryptographes jugent « galactique ». Aucun système déployé n’est touché.</p></div>
-<div class="col r" style="--i:5"><h3>La leçon</h3><p class="small">Diversifier les problèmes (réseaux, hachage, codes), hybrider avec le classique, et pouvoir changer d’algorithme vite : l’agilité cryptographique.</p></div>
+<div class="col r" style="--i:3"><h3>Ce qui a été trouvé</h3><p class="small">Un algorithme quantique « quasi polynomial » contre les réseaux structurés qui fondent ML-KEM et ML-DSA, découvert avec des modèles Claude non publiés.</p></div>
+<div class="col r" style="--i:4"><h3>Pourquoi rien ne casse</h3><p class="small">Il ne bat les attaques connues que pour des tailles bien au-delà des standards : un coût que les cryptographes jugent « galactique ». Aucun système déployé n’est touché.</p></div>
+<div class="col r" style="--i:5"><h3>La leçon</h3><p class="small">Diversifier les problèmes (réseaux, hachage, codes), hybrider avec le classique, et pouvoir changer d’algorithme vite : l’agilité cryptographique.</p></div>
 </div>
-<div class="box r" style="--i:6; margin-top:56px"><p class="small">Les réseaux <b>non structurés</b> ne sont pas concernés ; un autre des quatre articles renforce même leur sécurité théorique.</p></div>
+<div class="box r" style="--i:6; margin-top:56px"><p class="small">Les réseaux <b>non structurés</b> ne sont pas concernés ; un autre des quatre articles renforce même leur sécurité théorique.</p></div>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">14</p></div>
 </section>
-<section id="calendrier" data-note="Le calendrier est fixé par les agences, indépendamment de la date exacte d’arrivée d’un ordinateur quantique capable : c’est l’application directe de l’inégalité de Mosca. En France, l’ANSSI a annoncé en juin 2026, à la conférence France Quantum, l’arrêt progressif des certifications pour les produits sans cryptographie post-quantique à partir de 2027 et des achats exclusivement résistants au quantique d’ici 2030. Aux États-Unis, le plan finalisé par le NIST fin octobre 2026 prévoit l’abandon de RSA et des courbes elliptiques après 2030 et leur interdiction après 2035. Certains experts estiment que les progrès de l’IA rendent ce calendrier presque trop généreux." aria-roledescription="diapositive" aria-label="15 sur 17" data-transition="fade">
+<section id="calendrier" data-note="Le calendrier est fixé par les agences, indépendamment de la date exacte d’arrivée d’un ordinateur quantique capable : c’est l’application directe de l’inégalité de Mosca. En France, l’ANSSI a annoncé en juin 2026, à la conférence France Quantum, l’arrêt progressif des certifications pour les produits sans cryptographie post-quantique à partir de 2027 et des achats exclusivement résistants au quantique d’ici 2030. Aux États-Unis, le plan finalisé par le NIST fin octobre 2026 classe RSA et les courbes elliptiques « dépréciés » après 2030 (encore permis, mais à justifier) et les interdit après 2035. Certains experts estiment que les progrès de l’IA rendent ce calendrier presque trop généreux." aria-roledescription="diapositive" aria-label="15 sur 17" data-transition="fade">
 <p class="eyebrow r" style="--i:0">Le calendrier</p>
 <h2 class="r" style="--i:1; margin-bottom:96px">De Shor à <i>la fin de RSA</i></h2>
 <div class="tl">
-<div class="tl-item r" style="--i:2"><div class="dot"></div><p class="yr">1994</p><p class="small">Peter Shor publie son algorithme : RSA est condamné, en théorie.</p></div>
+<div class="tl-item r" style="--i:2"><div class="dot"></div><p class="yr">1994</p><p class="small">Peter Shor publie son algorithme : RSA est condamné, en théorie.</p></div>
 <div class="tl-item r" style="--i:3"><div class="dot"></div><p class="yr">2024</p><p class="small">Le NIST publie ML-KEM, ML-DSA et SLH-DSA (août).</p></div>
 <div class="tl-item r" style="--i:4"><div class="dot"></div><p class="yr">2026</p><p class="small">Riemann démontrée, record RSA-896, premières fissures théoriques du post-quantique.</p></div>
 <div class="tl-item r" style="--i:5"><div class="dot"></div><p class="yr">2027</p><p class="small">L’ANSSI cesse de certifier les produits sans post-quantique.</p></div>
-<div class="tl-item r" style="--i:6"><div class="dot"></div><p class="yr">2030</p><p class="small">Achats « résistants au quantique » exigés en France ; RSA retiré aux États-Unis.</p></div>
-<div class="tl-item r" style="--i:7"><div class="dot"></div><p class="yr">2035</p><p class="small">RSA et courbes elliptiques interdits selon le plan du NIST.</p></div>
+<div class="tl-item r" style="--i:6"><div class="dot"></div><p class="yr">2030</p><p class="small">Achats « résistants au quantique » demandés en France ; RSA déconseillé par le NIST.</p></div>
+<div class="tl-item r" style="--i:7"><div class="dot"></div><p class="yr">2035</p><p class="small">RSA et courbes elliptiques interdits dans les normes du NIST.</p></div>
 </div>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">15</p></div>
 </section>
@@ -529,11 +527,11 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <h2 class="r" style="--i:1; margin-bottom:56px">Quatre idées <i>à emporter</i></h2>
 <div class="cards" style="grid-template-columns:1fr 1fr 1fr 1fr">
 <div class="card r" style="--i:2; padding:40px 36px"><p class="num">01</p><h3>Riemann ne casse pas RSA</h3><p class="small">La preuve décrit la répartition des premiers, pas un moyen de les retrouver.</p></div>
-<div class="card r" style="--i:3; padding:40px 36px"><p class="num">02</p><h3>Factoriser reste difficile</h3><p class="small">Pour un ordinateur classique, les records avancent lentement : RSA-2048 tient.</p></div>
+<div class="card r" style="--i:3; padding:40px 36px"><p class="num">02</p><h3>Factoriser reste difficile</h3><p class="small">Pour un ordinateur classique, les records avancent lentement : RSA-2048 tient.</p></div>
 <div class="card r" style="--i:4; padding:40px 36px"><p class="num">03</p><h3>La menace, c’est Shor</h3><p class="small">La machine n’existe pas encore, mais ses besoins fondent et les données s’archivent déjà.</p></div>
-<div class="card r" style="--i:5; padding:40px 36px"><p class="num">04</p><h3>La parade est prête</h3><p class="small">Post-quantique hybride, problèmes variés, agilité : migration d’ici 2030 à 2035.</p></div>
+<div class="card r" style="--i:5; padding:40px 36px"><p class="num">04</p><h3>La parade est prête</h3><p class="small">Post-quantique hybride, problèmes variés, agilité : migration d’ici 2030 à 2035.</p></div>
 </div>
-<p class="lede r" style="--i:6; margin-top:64px; width:1400px">Une grande preuve change notre savoir ; seule une machine, ou un algorithme, change notre sécurité.</p>
+<p class="lede r" style="--i:6; margin-top:64px; width:1400px">Une grande preuve change notre savoir ; seule une machine, ou un algorithme, change notre sécurité.</p>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">16</p></div>
 </section>
 <section id="sources" data-note="Toutes les informations datées de 2026 proviennent d’articles publiés entre mai et début décembre 2026. La situation évolue vite : vérifier les sources avant une présentation publique, en particulier la relecture de la preuve de Riemann et l’analyse indépendante des résultats d’Anthropic sur les réseaux." aria-roledescription="diapositive" aria-label="17 sur 17" data-transition="fade">
@@ -541,17 +539,17 @@ section.on .f { animation: fadein 1200ms ease-out both; animation-delay: calc(va
 <h2 class="r" style="--i:1; margin-bottom:48px">Sources</h2>
 <div class="two r" style="--i:2; gap:64px">
 <ul class="list" style="flex:1">
-<li>L. Alpöge, annonce de la preuve de l’hypothèse de Riemann, 20 nov. 2026 ; certification par Lean FRO et Mathlib Initiative, 21 nov. 2026.</li>
-<li>Computerworld, nov. 2026 : pourquoi la preuve ne fragilise pas RSA.</li>
-<li>MIT Technology Review, 30 nov. 2026 : les rumeurs sur l’IA et le chiffrement.</li>
-<li>Live Science, 3 déc. 2026 ; TechTarget, 1er déc. 2026 : les résultats d’Anthropic sur les réseaux.</li>
-<li>C. Gidney, « How to factor 2048 bit RSA integers with less than a million noisy qubits », mai 2025.</li>
+<li>L. Alpöge, annonce de la preuve de l’hypothèse de Riemann, 20 nov. 2026 ; certification par Lean FRO et Mathlib Initiative, 21 nov. 2026.</li>
+<li>Computerworld, nov. 2026 : pourquoi la preuve ne fragilise pas RSA.</li>
+<li>MIT Technology Review, 30 nov. 2026 : les rumeurs sur l’IA et le chiffrement.</li>
+<li>Live Science, 3 déc. 2026 ; TechTarget, 1er déc. 2026 : les résultats d’Anthropic sur les réseaux.</li>
+<li>C. Gidney, « How to factor 2048 bit RSA integers with less than a million noisy qubits », mai 2025.</li>
 </ul>
 <ul class="list" style="flex:1">
-<li>Alice &amp; Bob, estimation RSA-2048 sur qubits « chat », oct. 2026 ; Physics World, mai 2026.</li>
-<li>Quantum Zeitgeist, classement des qubits logiques, 2026 ; Quantinuum, résultats de Helios, oct. 2026.</li>
-<li>NIST, FIPS 203, 204 et 205, août 2024.</li>
-<li>ANSSI, cyber.gouv.fr : cryptographie post-quantique ; annonces de France Quantum, juin 2026.</li>
+<li>Alice &amp; Bob, estimation RSA-2048 sur qubits « chat », oct. 2026 ; Physics World, mai 2026.</li>
+<li>Quantum Zeitgeist, classement des qubits logiques, 2026 ; Quantinuum, résultats de Helios, oct. 2026.</li>
+<li>NIST, FIPS 203, 204 et 205, août 2024 ; IR 8547 (calendrier de transition), 27 oct. 2026.</li>
+<li>ANSSI, cyber.gouv.fr : cryptographie post-quantique ; annonces de France Quantum, juin 2026.</li>
 </ul>
 </div>
 <div class="folio"><p>Riemann · RSA · Quantique</p><p class="pg">17</p></div>

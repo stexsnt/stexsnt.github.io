@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le nombre dérivé, du zoom à la limite</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link href="../commun/polices.css" rel="stylesheet">
 <style>
 /* Idée de mise en page : un diaporama plein écran, texte à gauche, figure manipulable à droite.
    Deux couleurs portent le sens partout : bleu = la courbe, orange = la droite. */
@@ -90,19 +89,24 @@ a{color:var(--curve)}
 #notes[hidden]{display:none}
 #notes b{font-family:var(--display)}
 nav{display:flex;align-items:center;gap:.8em;padding:.5em clamp(16px,5vw,96px);border-top:1px solid var(--line);background:var(--surface);font-size:15px}
+.mt{white-space:nowrap}
+nav button{white-space:nowrap}
 nav .count{font-variant-numeric:tabular-nums;color:var(--muted);min-width:4.5em;text-align:center}
 nav progress{flex:1;height:6px;accent-color:var(--curve);min-width:40px}
+nav .accueil{display:inline-flex;align-items:center;gap:.45em;color:var(--muted);text-decoration:none;font-weight:500}
+nav .accueil:hover{color:var(--ink)}
+nav .accueil svg{width:18px;height:18px}
 @media (max-width:760px){
   .two,.cases,.steps{grid-template-columns:1fr}
   h1{font-size:2.3em}
-  nav .hint{display:none}
+  nav .hint,nav .accueil span{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<script src="../commun/mathjax-tex-svg.js" async></script>
 </head>
 <body>
 <main class="deck" id="deck">
@@ -112,7 +116,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
     <p class="eyebrow">Première · Dérivation</p>
     <h1>Le nombre dérivé</h1>
     <p class="lead">Du zoom sur une courbe à la limite du taux de variation.</p>
-    <p class="src">D'après la vidéo d'un collègue : <a href="https://youtu.be/cv0djQqfwBg">youtu.be/cv0djQqfwBg</a>. Texte et figures refaits pour ce diaporama.</p>
+    <p class="src">D'après la vidéo d'un collègue : <a href="https://youtu.be/cv0djQqfwBg">youtu.be/cv0djQqfwBg</a>. Texte et figures refaits pour ce diaporama.</p>
   </div>
 </section>
 
@@ -120,10 +124,10 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <p class="eyebrow">Plan</p>
   <h2>Une idée, deux temps</h2>
   <div class="center">
-    <p class="lead">Que veut dire « la fonction \(f\) est dérivable en \(a\) » ?</p>
+    <p class="lead">Que veut dire « la fonction \(f\) est dérivable en <span class="mt">\(a\) »</span> ?</p>
     <ol class="steps" style="grid-template-columns:repeat(2,minmax(0,1fr))">
       <li><h3>Voir</h3><p>On zoome sur un point de la courbe et on observe ce qu'elle devient.</p></li>
-      <li><h3>Calculer</h3><p>On remplace le zoom par un calcul : un coefficient directeur, puis une limite.</p></li>
+      <li><h3>Calculer</h3><p>On remplace le zoom par un calcul : un coefficient directeur, puis une limite.</p></li>
     </ol>
   </div>
 </section>
@@ -148,7 +152,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <p class="eyebrow">Partie 1 · Voir</p>
   <h2>Une première définition</h2>
   <div class="center">
-    <p class="box def lead">Le <b>nombre dérivé</b> de \(f\) en \(a\), noté \(f'(a)\), est le coefficient directeur de la droite avec laquelle la courbe se confond quand on zoome sur son point d'abscisse \(a\).</p>
+    <p class="box def lead">Le <b>nombre dérivé</b> de \(f\) en <span class="mt">\(a\),</span> noté <span class="mt">\(f'(a)\),</span> est le coefficient directeur de la droite avec laquelle la courbe se confond quand on zoome sur son point d'abscisse \(a\).</p>
     <ol class="steps">
       <li><p>Placer le point de la courbe d'abscisse \(a\).</p></li>
       <li><p>Zoomer sur ce point jusqu'à voir une droite.</p></li>
@@ -160,10 +164,10 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
 <section class="slide" data-note="Laisser chercher. Même méthode, mais on zoome cette fois sur le point d'abscisse 1. La droite monte de deux carreaux pour un carreau vers la droite : f′(1) = 2.">
   <p class="eyebrow">Partie 1 · À vous</p>
-  <h2>Que vaut \(f'(1)\) ?</h2>
+  <h2>Que vaut <span class="mt">\(f'(1)\) ?</span></h2>
   <div class="two">
     <div class="col">
-      <p>Toujours avec \(f(x)=x^2\). Comment trouver \(f'(1)\) sur le graphique ?</p>
+      <p>Toujours avec \(f(x)=x^2\). Comment trouver \(f'(1)\) sur le graphique ?</p>
       <p><button type="button" class="reveal" data-target="r1">Afficher la réponse</button></p>
       <div class="answer col" id="r1">
         <p>On zoome sur le point d'abscisse \(1\). La droite qui apparaît monte de 2 quand on avance de 1.</p>
@@ -176,15 +180,15 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
 <section class="slide" data-note="Changement de fonction : valeur absolue de x² − 1, au point d'abscisse 1. On peut zoomer autant qu'on veut, on voit toujours deux demi-droites qui forment un angle, jamais une seule droite. La fonction n'est pas dérivable en 1. Faire remarquer les deux pentes différentes, −2 à gauche et 2 à droite.">
   <p class="eyebrow">Partie 1 · Voir</p>
-  <h2>Premier obstacle : un angle</h2>
+  <h2>Premier obstacle : un angle</h2>
   <div class="two">
     <div class="col">
       <p>On prend \(f(x)=\lvert x^2-1\rvert\) et on zoome sur le point d'abscisse \(1\).</p>
       <ul>
-        <li>La courbe ne devient jamais une droite : on voit deux demi-droites qui forment un angle.</li>
-        <li>À gauche la pente s'approche de \(-2\), à droite de \(2\).</li>
+        <li>La courbe ne devient jamais une droite : on voit deux demi-droites qui forment un angle.</li>
+        <li>À gauche la pente s'approche de <span class="mt">\(-2\),</span> à droite de \(2\).</li>
       </ul>
-      <p class="box">Pas de droite unique : \(f\) <b>n'est pas dérivable en 1</b>.</p>
+      <p class="box">Pas de droite unique : \(f\) <b>n'est pas dérivable en 1</b>.</p>
     </div>
     <div class="fig" data-fig="zoom" data-fn="abs" data-a="1" id="z3"></div>
   </div>
@@ -192,15 +196,15 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
 <section class="slide" data-note="Fonction racine carrée, à l'origine. Cette fois la courbe se confond bien avec une droite, mais cette droite est verticale. Rappeler qu'une droite verticale n'a pas de coefficient directeur. Donc pas de nombre dérivé en 0.">
   <p class="eyebrow">Partie 1 · Voir</p>
-  <h2>Second obstacle : une droite verticale</h2>
+  <h2>Second obstacle : une droite verticale</h2>
   <div class="two">
     <div class="col">
       <p>On prend \(f(x)=\sqrt{x}\) et on zoome sur l'origine.</p>
       <ul>
         <li>La courbe se confond bien avec une droite…</li>
-        <li>…mais cette droite est <b>verticale</b> : elle n'a pas de coefficient directeur.</li>
+        <li>…mais cette droite est <b>verticale</b> : elle n'a pas de coefficient directeur.</li>
       </ul>
-      <p class="box">Pas de coefficient directeur : \(f\) <b>n'est pas dérivable en 0</b>.</p>
+      <p class="box">Pas de coefficient directeur : \(f\) <b>n'est pas dérivable en 0</b>.</p>
     </div>
     <div class="fig" data-fig="zoom" data-fn="sqrt" data-a="0" id="z4"></div>
   </div>
@@ -214,19 +218,19 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
       <div class="case">
         <svg viewBox="0 0 120 70" role="img" aria-label="Deux demi-droites formant un angle"><path d="M15 12 L60 58 L105 12"/></svg>
         <h3>Pas de droite</h3>
-        <p>La courbe ne se confond avec aucune droite. Exemple : \(\lvert x^2-1\rvert\) en 1.</p>
+        <p>La courbe ne se confond avec aucune droite. Exemple : \(\lvert x^2-1\rvert\) en 1.</p>
         <span class="pill no">Non dérivable</span>
       </div>
       <div class="case">
         <svg viewBox="0 0 120 70" role="img" aria-label="Une droite verticale"><path d="M60 6 L60 64"/></svg>
         <h3>Une droite verticale</h3>
-        <p>Elle n'a pas de coefficient directeur. Exemple : \(\sqrt{x}\) en 0.</p>
+        <p>Elle n'a pas de coefficient directeur. Exemple : \(\sqrt{x}\) en 0.</p>
         <span class="pill no">Non dérivable</span>
       </div>
       <div class="case">
         <svg viewBox="0 0 120 70" role="img" aria-label="Une droite oblique"><path d="M12 58 L108 12"/></svg>
         <h3>Une droite non verticale</h3>
-        <p>Son coefficient directeur est \(f'(a)\). Exemple : \(x^2\) en 1.</p>
+        <p>Son coefficient directeur est \(f'(a)\). Exemple : \(x^2\) en 1.</p>
         <span class="pill ok">Dérivable</span>
       </div>
     </div>
@@ -235,13 +239,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
 <section class="slide" data-note="On veut retrouver f′(1) = 2 sans zoomer. Idée : placer un second point B sur la courbe et tracer la droite (AB). On rapproche B de A autant qu'on veut, sans jamais les confondre, sinon la droite n'existe plus. Faire lire la pente de (AB) qui s'approche de 2. Cocher la vue rapprochée pour montrer que la courbe et la droite finissent par se superposer.">
   <p class="eyebrow">Partie 2 · Calculer</p>
-  <h2>Sans zoomer : un second point</h2>
+  <h2>Sans zoomer : un second point</h2>
   <div class="two">
     <div class="col">
       <p>On place un second point B sur la <span class="c">courbe</span> et on trace la <span class="d">droite (AB)</span>.</p>
       <ul>
         <li>On rapproche B de A, aussi près qu'on veut.</li>
-        <li>B ne peut pas atteindre A : avec un seul point, il n'y a plus de droite.</li>
+        <li>B ne peut pas atteindre A : avec un seul point, il n'y a plus de droite.</li>
         <li>Le coefficient directeur de (AB) s'approche de celui lu en zoomant.</li>
       </ul>
     </div>
@@ -254,7 +258,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <h2>Le coefficient directeur de (AB)</h2>
   <div class="two">
     <div class="col">
-      <p>L'abscisse de B s'écrit \(a+h\), avec \(h\neq 0\). Les deux points sont sur la courbe :</p>
+      <p>L'abscisse de B s'écrit <span class="mt">\(a+h\),</span> avec \(h\neq 0\). Les deux points sont sur la courbe :</p>
       <p class="math">\(A\,(a\,;f(a))\) et \(B\,(a+h\,;f(a+h))\)</p>
       <div class="math">\[\frac{y_B-y_A}{x_B-x_A}=\frac{f(a+h)-f(a)}{(a+h)-a}=\frac{f(a+h)-f(a)}{h}\]</div>
       <p class="box">Ce quotient est le <b>taux de variation</b> de \(f\) entre \(a\) et \(a+h\) (on dit aussi taux d'accroissement).</p>
@@ -269,10 +273,10 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="center">
     <p>Rapprocher B de A revient à faire tendre \(h\) vers 0.</p>
     <div class="box def">
-      <p>Soit \(f\) une fonction et \(a\) un nombre de son ensemble de définition. On dit que \(f\) est <b>dérivable en \(a\)</b> si le taux de variation a une limite finie quand \(h\) tend vers 0. Cette limite est le nombre dérivé de \(f\) en \(a\) :</p>
+      <p>Soit \(f\) une fonction et \(a\) un nombre de son ensemble de définition. On dit que \(f\) est <b>dérivable en \(a\)</b> si le taux de variation a une limite finie quand \(h\) tend vers 0. Cette limite est le nombre dérivé de \(f\) en <span class="mt">\(a\) :</span></p>
       <div class="math">\[f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}\]</div>
     </div>
-    <p class="muted">Si \(a\) n'est pas dans l'ensemble de définition, la question ne se pose pas : pour \(f\) définie sur \(]3\,;+\infty[\), chercher \(f'(3)\) n'a pas de sens.</p>
+    <p class="muted">Si \(a\) n'est pas dans l'ensemble de définition, la question ne se pose pas : pour \(f\) définie sur <span class="mt">\(]3\,;+\infty[\),</span> chercher \(f'(3)\) n'a pas de sens.</p>
   </div>
 </section>
 
@@ -296,13 +300,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <h2>Retrouver \(f'(1)=2\) par le calcul</h2>
   <div class="two" style="align-items:start">
     <div class="col">
-      <p>Avec \(f(x)=x^2\) et \(a=1\) :</p>
+      <p>Avec \(f(x)=x^2\) et <span class="mt">\(a=1\) :</span></p>
       <div class="math">\[\begin{aligned}\frac{f(1+h)-f(1)}{h}&=\frac{(1+h)^2-1^2}{h}\\[.3em]&=\frac{1+2h+h^2-1}{h}\\[.3em]&=\frac{2h+h^2}{h}=2+h\end{aligned}\]</div>
       <p>Quand \(h\) tend vers 0, \(2+h\) tend vers 2.</p>
-      <p class="box">La limite est finie : \(f\) est dérivable en 1 et \(f'(1)=2\).</p>
+      <p class="box">La limite est finie : \(f\) est dérivable en 1 et \(f'(1)=2\).</p>
     </div>
     <div class="col">
-      <h3>À vous : retrouver \(f'(0{,}5)=1\)</h3>
+      <h3>À vous : retrouver \(f'(0{,}5)=1\)</h3>
       <p><button type="button" class="reveal" data-target="r2">Afficher le calcul</button></p>
       <div class="answer col" id="r2">
         <div class="math">\[\begin{aligned}\frac{(0{,}5+h)^2-0{,}5^2}{h}&=\frac{0{,}25+h+h^2-0{,}25}{h}\\[.3em]&=\frac{h+h^2}{h}=1+h\end{aligned}\]</div>
@@ -318,17 +322,17 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="two" style="align-items:start">
     <div class="col">
       <h3>\(f(x)=\sqrt{x}\) en 0</h3>
-      <p>Pour \(h>0\) :</p>
+      <p>Pour <span class="mt">\(h>0\) :</span></p>
       <div class="math">\[\frac{\sqrt{0+h}-\sqrt{0}}{h}=\frac{\sqrt{h}}{h}=\frac{1}{\sqrt{h}}\]</div>
       <p>Quand \(h\) tend vers 0, ce quotient tend vers \(+\infty\).</p>
-      <p class="box">Limite infinie : non dérivable en 0.</p>
+      <p class="box">Limite infinie : non dérivable en 0.</p>
     </div>
     <div class="col">
       <h3>\(f(x)=\lvert x^2-1\rvert\) en 1</h3>
-      <p>Pour \(h\) proche de 0 :</p>
+      <p>Pour \(h\) proche de 0 :</p>
       <div class="math">\[\frac{\lvert(1+h)^2-1\rvert-0}{h}=\frac{\lvert h\rvert\,(2+h)}{h}\]</div>
-      <p>Ce quotient vaut \(2+h\) si \(h>0\) et \(-(2+h)\) si \(h<0\) : il s'approche de 2 d'un côté, de \(-2\) de l'autre.</p>
-      <p class="box">Pas de limite : non dérivable en 1.</p>
+      <p>Ce quotient vaut \(2+h\) si \(h>0\) et \(-(2+h)\) si <span class="mt">\(h<0\) :</span> il s'approche de 2 d'un côté, de \(-2\) de l'autre.</p>
+      <p class="box">Pas de limite : non dérivable en 1.</p>
     </div>
   </div>
 </section>
@@ -340,7 +344,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
     <ol class="steps">
       <li><h3>Sur le graphique</h3><p>\(f'(a)\) est le coefficient directeur de la droite qui apparaît quand on zoome sur le point d'abscisse \(a\).</p></li>
       <li><h3>Dans le calcul</h3><p>\(\dfrac{f(a+h)-f(a)}{h}\) est le coefficient directeur de la droite (AB). Faire tendre \(h\) vers 0, c'est rapprocher B de A.</p></li>
-      <li><h3>Dérivable ou non</h3><p>Limite finie : dérivable, et \(f'(a)\) est cette limite. Limite infinie ou pas de limite : non dérivable.</p></li>
+      <li><h3>Dérivable ou non</h3><p>Limite finie : dérivable, et \(f'(a)\) est cette limite. Limite infinie ou pas de limite : non dérivable.</p></li>
     </ol>
   </div>
 </section>
@@ -349,6 +353,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
 <aside id="notes" hidden aria-live="polite"></aside>
 <nav aria-label="Navigation du diaporama">
+  <a class="accueil" href="../#diaporamas" title="Retour à l'accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#12805C" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z"/><path fill="#4338CA" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z" transform="rotate(90 16 16)"/><path fill="currentColor" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z" transform="rotate(180 16 16)"/><path fill="#D9A441" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z" transform="rotate(270 16 16)"/></svg><span>Accueil</span></a>
   <button type="button" id="prev" aria-label="Diapositive précédente">←</button>
   <span class="count" id="count"></span>
   <button type="button" id="next" aria-label="Diapositive suivante">→</button>

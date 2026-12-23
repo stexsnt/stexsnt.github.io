@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le raisonnement par récurrence</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="../commun/polices.css" rel="stylesheet">
 <style>
 /* Idée de mise en page : registre éditorial calme. Grands titres en serif fin, texte discret,
    fond blanc cassé, filets fins, une seule teinte chaude (beurre) pour les énoncés clés.
@@ -98,18 +97,23 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--init);outline-o
 #notes b{font-family:var(--display);font-style:italic;font-weight:400;font-size:1.2em;color:var(--ink)}
 nav{display:flex;align-items:center;gap:.9em;padding:.6em clamp(18px,6vw,112px);border-top:1px solid var(--line);font-size:14px}
 nav button{background:transparent;color:var(--ink);border-color:var(--line);padding:.25em .9em}
+.mt{white-space:nowrap}
+nav button{white-space:nowrap}
 nav .count{font-variant-numeric:tabular-nums;color:var(--muted);min-width:4.5em;text-align:center}
 nav progress{flex:1;height:3px;accent-color:var(--ink);min-width:40px}
+nav .accueil{display:inline-flex;align-items:center;gap:.45em;color:var(--muted);text-decoration:none;font-weight:500}
+nav .accueil:hover{color:var(--ink)}
+nav .accueil svg{width:18px;height:18px}
 @media (max-width:760px){
   .two,.steps,.steps.three{grid-template-columns:1fr}
   h1{font-size:2.9em} h2{font-size:2em}
-  nav .hint{display:none}
+  nav .hint,nav .accueil span{display:none}
 }
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<script src="../commun/mathjax-tex-svg.js" async></script>
 </head>
 <body>
 <main class="deck" id="deck">
@@ -124,12 +128,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
 <section class="slide" data-note="Faire avancer le curseur lentement. Les élèves constatent que le nombre obtenu est premier pour n = 0, 1, 2… jusqu'à 40. À 41, tout s'effondre : 41² − 41 + 41 = 41². Message : quarante et une vérifications ne font pas une démonstration.">
   <p class="eyebrow">Le problème</p>
-  <h2>Vérifier, est-ce <em>prouver</em> ?</h2>
+  <h2>Vérifier, est-ce <em>prouver</em> ?</h2>
   <div class="two">
     <div class="col">
-      <p>Affirmation : « pour tout entier naturel \(n\), le nombre \(n^2-n+41\) est premier ».</p>
+      <p>Affirmation : « pour tout entier naturel <span class="mt">\(n\),</span> le nombre \(n^2-n+41\) est premier ».</p>
       <ul>
-        <li>On teste \(n=0\), \(n=1\), \(n=2\)… Tout semble confirmer.</li>
+        <li>On teste <span class="mt">\(n=0\),</span> <span class="mt">\(n=1\),</span> \(n=2\)… Tout semble confirmer.</li>
         <li>Avancez le curseur jusqu'au bout.</li>
       </ul>
       <p class="box">Vérifier des cas, même très nombreux, ne prouve rien pour tous les entiers.</p>
@@ -143,7 +147,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <h2>Une file de <em>dominos</em></h2>
   <div class="two">
     <div class="col">
-      <p>Pour faire tomber toute la file, si longue soit-elle, il suffit de deux choses :</p>
+      <p>Pour faire tomber toute la file, si longue soit-elle, il suffit de deux choses :</p>
       <p class="card init"><span class="i">Le premier tombe.</span><br>Quelqu'un le pousse.</p>
       <p class="card hered"><span class="h">Chacun entraîne le suivant.</span><br>Si un domino tombe, celui d'après tombe aussi.</p>
       <p class="muted">Retirez une condition, puis l'autre, et relancez.</p>
@@ -156,9 +160,9 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <p class="eyebrow">Le principe</p>
   <h2>Des dominos aux propriétés</h2>
   <div class="center">
-    <p>Soit \(P(n)\) une propriété qui dépend d'un entier naturel \(n\), et \(n_0\) un entier naturel.</p>
+    <p>Soit \(P(n)\) une propriété qui dépend d'un entier naturel <span class="mt">\(n\),</span> et \(n_0\) un entier naturel.</p>
     <p class="card init"><span class="i">Initialisation.</span> \(P(n_0)\) est vraie.</p>
-    <p class="card hered"><span class="h">Hérédité.</span> Pour tout entier \(k\geqslant n_0\) : si \(P(k)\) est vraie, alors \(P(k+1)\) est vraie.</p>
+    <p class="card hered"><span class="h">Hérédité.</span> Pour tout entier <span class="mt">\(k\geqslant n_0\) :</span> si \(P(k)\) est vraie, alors \(P(k+1)\) est vraie.</p>
     <p class="box">Alors \(P(n)\) est vraie pour tout entier \(n\geqslant n_0\).</p>
   </div>
 </section>
@@ -170,8 +174,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
     <ol class="steps">
       <li class="card"><h3>Énoncer</h3><p>Écrire clairement la propriété \(P(n)\) et préciser pour quels \(n\).</p></li>
       <li class="card init"><h3 class="i">Initialiser</h3><p>Vérifier \(P(n_0)\) par un calcul direct.</p></li>
-      <li class="card hered"><h3 class="h">Hérédité</h3><p>Fixer \(k\geqslant n_0\), supposer \(P(k)\) vraie (hypothèse de récurrence), en déduire \(P(k+1)\).</p></li>
-      <li class="card"><h3>Conclure</h3><p>Citer le principe de récurrence : \(P(n)\) est vraie pour tout \(n\geqslant n_0\).</p></li>
+      <li class="card hered"><h3 class="h">Hérédité</h3><p>Fixer <span class="mt">\(k\geqslant n_0\),</span> supposer \(P(k)\) vraie (hypothèse de récurrence), en déduire \(P(k+1)\).</p></li>
+      <li class="card"><h3>Conclure</h3><p>Citer le principe de récurrence : \(P(n)\) est vraie pour tout \(n\geqslant n_0\).</p></li>
     </ol>
     <p class="muted">Dans l'hérédité, on écrit toujours ce qu'on suppose et ce qu'on veut démontrer avant de calculer.</p>
   </div>
@@ -182,11 +186,11 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <h2>La somme des premiers entiers</h2>
   <div class="two">
     <div class="col">
-      <p>On veut démontrer que, pour tout entier \(n\geqslant 1\) :</p>
+      <p>On veut démontrer que, pour tout entier <span class="mt">\(n\geqslant 1\) :</span></p>
       <div class="math">\[1+2+\dots+n=\frac{n(n+1)}{2}\]</div>
       <ul>
         <li>Chaque colonne de l'escalier compte un carreau de plus que la précédente.</li>
-        <li>Passer de \(n\) à \(n+1\), c'est ajouter la <span class="i">colonne de \(n+1\) carreaux</span>.</li>
+        <li>Passer de \(n\) à <span class="mt">\(n+1\),</span> c'est ajouter la <span class="i">colonne de \(n+1\) carreaux</span>.</li>
       </ul>
     </div>
     <div class="fig" id="esc"></div>
@@ -198,12 +202,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <h2>La démonstration</h2>
   <div class="two" style="align-items:start">
     <div class="col">
-      <p>\(P(n)\) : « \(1+2+\dots+n=\dfrac{n(n+1)}{2}\) », pour \(n\geqslant 1\).</p>
-      <p class="card init"><span class="i">Initialisation.</span> Pour \(n=1\) : la somme vaut \(1\) et \(\dfrac{1\times 2}{2}=1\). \(P(1)\) est vraie.</p>
-      <p class="box">Conclusion : \(P(n)\) est vraie pour tout entier \(n\geqslant 1\).</p>
+      <p><span class="mt">\(P(n)\) :</span> « <span class="mt">\(1+2+\dots+n=\dfrac{n(n+1)}{2}\) »</span>, pour \(n\geqslant 1\).</p>
+      <p class="card init"><span class="i">Initialisation.</span> Pour <span class="mt">\(n=1\) :</span> la somme vaut \(1\) et \(\dfrac{1\times 2}{2}=1\). \(P(1)\) est vraie.</p>
+      <p class="box">Conclusion : \(P(n)\) est vraie pour tout entier \(n\geqslant 1\).</p>
     </div>
     <div class="card hered col">
-      <p><span class="h">Hérédité.</span> Soit \(k\geqslant 1\). On suppose \(P(k)\) vraie. On veut : \(1+\dots+(k+1)=\dfrac{(k+1)(k+2)}{2}\).</p>
+      <p><span class="h">Hérédité.</span> Soit \(k\geqslant 1\). On suppose \(P(k)\) vraie. On veut : \(1+\dots+(k+1)=\dfrac{(k+1)(k+2)}{2}\).</p>
       <div class="math">\[\begin{aligned}1+\dots+k+(k+1)&=\frac{k(k+1)}{2}+(k+1)\\[.3em]&=(k+1)\left(\frac{k}{2}+1\right)\\[.3em]&=\frac{(k+1)(k+2)}{2}\end{aligned}\]</div>
       <p>Donc \(P(k+1)\) est vraie.</p>
     </div>
@@ -215,11 +219,11 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <h2>L'inégalité de Bernoulli</h2>
   <div class="two">
     <div class="col">
-      <p>Soit \(a\) un réel strictement positif. Pour tout entier naturel \(n\) :</p>
+      <p>Soit \(a\) un réel strictement positif. Pour tout entier naturel <span class="mt">\(n\) :</span></p>
       <div class="math">\[(1+a)^n\geqslant 1+na\]</div>
       <ul>
         <li>Les termes <span class="i">\((1+a)^n\)</span> restent au-dessus des termes <span class="h">\(1+na\)</span>.</li>
-        <li>Faites varier \(a\) : l'ordre ne change jamais.</li>
+        <li>Faites varier <span class="mt">\(a\) :</span> l'ordre ne change jamais.</li>
       </ul>
     </div>
     <div class="fig" id="bern"></div>
@@ -231,12 +235,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <h2>Bernoulli, la démonstration</h2>
   <div class="two" style="align-items:start">
     <div class="col">
-      <p>\(P(n)\) : « \((1+a)^n\geqslant 1+na\) », pour \(n\geqslant 0\).</p>
-      <p class="card init"><span class="i">Initialisation.</span> Pour \(n=0\) : \((1+a)^0=1\) et \(1+0\times a=1\). On a bien \(1\geqslant 1\).</p>
-      <p class="box">Conclusion : \(P(n)\) est vraie pour tout entier naturel \(n\).</p>
+      <p><span class="mt">\(P(n)\) :</span> « <span class="mt">\((1+a)^n\geqslant 1+na\) »</span>, pour \(n\geqslant 0\).</p>
+      <p class="card init"><span class="i">Initialisation.</span> Pour <span class="mt">\(n=0\) :</span> \((1+a)^0=1\) et \(1+0\times a=1\). On a bien \(1\geqslant 1\).</p>
+      <p class="box">Conclusion : \(P(n)\) est vraie pour tout entier naturel \(n\).</p>
     </div>
     <div class="card hered col">
-      <p><span class="h">Hérédité.</span> Soit \(k\geqslant 0\). On suppose \((1+a)^k\geqslant 1+ka\). Comme \(1+a>0\), on multiplie sans changer le sens :</p>
+      <p><span class="h">Hérédité.</span> Soit \(k\geqslant 0\). On suppose \((1+a)^k\geqslant 1+ka\). Comme <span class="mt">\(1+a>0\),</span> on multiplie sans changer le sens :</p>
       <div class="math">\[\begin{aligned}(1+a)^{k+1}&\geqslant(1+ka)(1+a)\\[.3em]&=1+(k+1)a+ka^2\\[.3em]&\geqslant 1+(k+1)a\end{aligned}\]</div>
       <p>car \(ka^2\geqslant 0\). Donc \(P(k+1)\) est vraie.</p>
     </div>
@@ -248,13 +252,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <h2>L'hérédité sans l'initialisation</h2>
   <div class="two" style="align-items:start">
     <div class="card hered col">
-      <p>\(P(n)\) : « \(10^n+1\) est un multiple de 9 ».</p>
-      <p><span class="h">L'hérédité fonctionne.</span> Si \(10^k+1=9m\) avec \(m\) entier, alors :</p>
+      <p><span class="mt">\(P(n)\) :</span> « \(10^n+1\) est un multiple de 9 ».</p>
+      <p><span class="h">L'hérédité fonctionne.</span> Si \(10^k+1=9m\) avec \(m\) entier, alors :</p>
       <div class="math">\[\begin{aligned}10^{k+1}+1&=10\,(10^k+1)-9\\&=90m-9=9\,(10m-1)\end{aligned}\]</div>
     </div>
     <div class="col">
-      <p class="card init"><span class="i">Mais l'initialisation échoue.</span> \(10^0+1=2\), qui n'est pas un multiple de 9.</p>
-      <p>En réalité \(10^n+1\) s'écrit \(2\), \(11\), \(101\), \(1001\)… La somme des chiffres vaut toujours 2 : ce n'est <b>jamais</b> un multiple de 9.</p>
+      <p class="card init"><span class="i">Mais l'initialisation échoue.</span> <span class="mt">\(10^0+1=2\),</span> qui n'est pas un multiple de 9.</p>
+      <p>En réalité \(10^n+1\) s'écrit <span class="mt">\(2\),</span> <span class="mt">\(11\),</span> <span class="mt">\(101\),</span> \(1001\)… La somme des chiffres vaut toujours 2 : ce n'est <b>jamais</b> un multiple de 9.</p>
       <p class="box">Des dominos bien alignés, mais personne ne pousse le premier.</p>
     </div>
   </div>
@@ -264,10 +268,10 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <p class="eyebrow">Piège 2</p>
   <h2>L'initialisation sans l'hérédité</h2>
   <div class="center">
-    <p>Pour \(n^2-n+41\), les premiers cas étaient vrais, mais aucun argument ne faisait passer d'un rang au suivant : la chaîne s'est rompue à \(n=41\).</p>
+    <p>Pour <span class="mt">\(n^2-n+41\),</span> les premiers cas étaient vrais, mais aucun argument ne faisait passer d'un rang au suivant : la chaîne s'est rompue à \(n=41\).</p>
     <div class="two" style="flex:none;align-items:stretch">
-      <div class="card col"><span class="pill no">À ne pas écrire</span><p>« Supposons \(P(n)\) vraie pour tout \(n\). »</p><p class="muted">C'est supposer exactement ce qu'on veut démontrer.</p></div>
-      <div class="card hered col"><span class="pill ok">À écrire</span><p>« Soit \(k\) un entier, \(k\geqslant n_0\). Supposons \(P(k)\) vraie. »</p><p class="muted">Un seul rang, fixé mais quelconque.</p></div>
+      <div class="card col"><span class="pill no">À ne pas écrire</span><p>« Supposons \(P(n)\) vraie pour tout \(n\). »</p><p class="muted">C'est supposer exactement ce qu'on veut démontrer.</p></div>
+      <div class="card hered col"><span class="pill ok">À écrire</span><p>« Soit \(k\) un entier, \(k\geqslant n_0\). Supposons \(P(k)\) vraie. »</p><p class="muted">Un seul rang, fixé mais quelconque.</p></div>
     </div>
   </div>
 </section>
@@ -277,16 +281,16 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <h2>Une suite majorée</h2>
   <div class="two" style="align-items:start">
     <div class="col">
-      <p>La suite \((u_n)\) est définie par \(u_0=2\) et, pour tout entier naturel \(n\) :</p>
+      <p>La suite \((u_n)\) est définie par \(u_0=2\) et, pour tout entier naturel <span class="mt">\(n\) :</span></p>
       <div class="math">\[u_{n+1}=\frac{1}{2}\,u_n+3\]</div>
-      <p>Démontrer par récurrence que, pour tout entier naturel \(n\), \(u_n\leqslant 6\).</p>
+      <p>Démontrer par récurrence que, pour tout entier naturel <span class="mt">\(n\),</span> \(u_n\leqslant 6\).</p>
       <p><button type="button" class="reveal" data-target="r1">Afficher la correction</button></p>
     </div>
     <div class="answer col" id="r1">
-      <p>\(P(n)\) : « \(u_n\leqslant 6\) ».</p>
-      <p class="card init"><span class="i">Initialisation.</span> \(u_0=2\) et \(2\leqslant 6\) : \(P(0)\) est vraie.</p>
-      <p class="card hered"><span class="h">Hérédité.</span> Soit \(k\geqslant 0\) tel que \(u_k\leqslant 6\). Alors \(\frac12 u_k\leqslant 3\), donc \(\frac12 u_k+3\leqslant 6\), c'est-à-dire \(u_{k+1}\leqslant 6\).</p>
-      <p class="box">Conclusion : pour tout entier naturel \(n\), \(u_n\leqslant 6\).</p>
+      <p><span class="mt">\(P(n)\) :</span> « <span class="mt">\(u_n\leqslant 6\) »</span>.</p>
+      <p class="card init"><span class="i">Initialisation.</span> \(u_0=2\) et <span class="mt">\(2\leqslant 6\) :</span> \(P(0)\) est vraie.</p>
+      <p class="card hered"><span class="h">Hérédité.</span> Soit \(k\geqslant 0\) tel que \(u_k\leqslant 6\). Alors <span class="mt">\(\frac12 u_k\leqslant 3\),</span> donc <span class="mt">\(\frac12 u_k+3\leqslant 6\),</span> c'est-à-dire \(u_{k+1}\leqslant 6\).</p>
+      <p class="box">Conclusion : pour tout entier naturel <span class="mt">\(n\),</span> \(u_n\leqslant 6\).</p>
     </div>
   </div>
 </section>
@@ -297,10 +301,10 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
   <div class="center">
     <ol class="steps three">
       <li class="card init"><h3 class="i">Initialisation</h3><p>On vérifie la propriété au premier rang. Sans elle, rien ne démarre.</p></li>
-      <li class="card hered"><h3 class="h">Hérédité</h3><p>On fixe un rang \(k\), on suppose \(P(k)\), on démontre \(P(k+1)\). Sans elle, rien ne se propage.</p></li>
+      <li class="card hered"><h3 class="h">Hérédité</h3><p>On fixe un rang <span class="mt">\(k\),</span> on suppose <span class="mt">\(P(k)\),</span> on démontre \(P(k+1)\). Sans elle, rien ne se propage.</p></li>
       <li class="card"><h3>Conclusion</h3><p>Les deux étapes réunies donnent \(P(n)\) pour tout \(n\geqslant n_0\).</p></li>
     </ol>
-    <p class="box">On ne suppose jamais \(P(n)\) « pour tout \(n\) » : on la suppose pour un seul rang \(k\).</p>
+    <p class="box">On ne suppose jamais \(P(n)\) « pour tout <span class="mt">\(n\) »</span> : on la suppose pour un seul rang \(k\).</p>
   </div>
 </section>
 
@@ -308,6 +312,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
 
 <aside id="notes" hidden aria-live="polite"></aside>
 <nav aria-label="Navigation du diaporama">
+  <a class="accueil" href="../#diaporamas" title="Retour à l'accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#12805C" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z"/><path fill="#4338CA" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z" transform="rotate(90 16 16)"/><path fill="currentColor" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z" transform="rotate(180 16 16)"/><path fill="#D9A441" d="M17.4 14.6C17.4 6.6 12.2 1.4 3.6 1.4C3.6 8.4 8.2 14.6 17.4 14.6Z" transform="rotate(270 16 16)"/></svg><span>Accueil</span></a>
   <button type="button" id="prev" aria-label="Diapositive précédente">←</button>
   <span class="count" id="count"></span>
   <button type="button" id="next" aria-label="Diapositive suivante">→</button>

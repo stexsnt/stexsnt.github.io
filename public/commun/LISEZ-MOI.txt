@@ -1,0 +1,4 @@
+Fichiers communs aux diaporamas, servis par le site pour n'appeler aucun autre serveur.
+
+- polices.css et polices/ : Figtree, Bricolage Grotesque, Fraunces, Geist, Geist Mono, Instrument Sans, Instrument Serif (SIL Open Font License 1.1, https://openfontlicense.org).
+- mathjax-tex-svg.js : MathJax 3.2.2 (licence Apache 2.0, https://www.mathjax.org).
