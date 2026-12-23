@@ -94,20 +94,20 @@
     };
     const maj = () => {
       const a = +w1.value, c = +w2.value, d = +b.value;
-      $("syn-w1-v").textContent = a; $("syn-w2-v").textContent = c; $("syn-b-v").textContent = d;
-      $("syn-b-fig").textContent = signe(d);
+      $("syn-w1-v").textContent = a; $("syn-w2-v").textContent = c; $("syn-b-v").textContent = String(d).replace("-", "−");
+      $("syn-b-fig").textContent = String(d).replace("-", "−");
       trait($("syn-l1"), a); trait($("syn-l2"), c);
-      const sorties = cas.map(([x1, x2]) => { const s = a * x1 + c * x2 + d; return { x1, x2, s, y: s > 0 ? 1 : 0 }; });
+      const sorties = cas.map(([x1, x2]) => { const s = a * x1 + c * x2; return { x1, x2, s, y: s > d ? 1 : 0 }; });
       table.innerHTML = sorties.map(r =>
         `<tr class="${r.y ? "actif" : ""}"><td>${r.x1}</td><td>${r.x2}</td><td>${signe(r.s).replace("+", "")}</td><td><b>${r.y}</b></td></tr>`).join("");
       const motif = sorties.map(r => r.y).join("");
       verdict.dataset.etat = motif === "0001" ? "reussi" : "";
       verdict.textContent =
-        motif === "0001" ? "Réussi : ton neurone calcule un « et ». Dans une IA, personne ne règle les poids à la main : c'est l'entraînement qui les trouve."
-        : motif === "0111" ? "Il s'active dès qu'une entrée vaut 1 : c'est un « ou ». Essaie de baisser le biais."
-        : motif === "0000" ? "Il ne s'active jamais. La somme doit dépasser 0 pour le dernier cas."
-        : motif === "1111" ? "Il s'active toujours, même sans rien en entrée. Regarde le biais."
-        : "La sortie vaut 1 quand la somme dépasse 0. Seule la dernière ligne doit s'activer.";
+        motif === "0001" ? "Réussi : ton neurone calcule un « et ». Dans un système d'IA, personne ne règle ces nombres à la main : ils sont ajustés pendant l'entraînement."
+        : motif === "0111" ? "Il s'active dès qu'une entrée vaut 1 : c'est un « ou ». Essaie de monter le seuil."
+        : motif === "0000" ? "Il ne s'active jamais. La somme doit dépasser le seuil dans le dernier cas."
+        : motif === "1111" ? "Il s'active toujours, même sans rien en entrée. Regarde le seuil."
+        : "La sortie vaut 1 quand la somme dépasse le seuil. Seule la dernière ligne doit s'activer.";
     };
     [w1, w2, b].forEach(c => c.addEventListener("input", maj));
     maj();

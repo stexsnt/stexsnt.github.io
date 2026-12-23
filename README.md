@@ -5,7 +5,7 @@ Page d'accueil commune aux cinq sites pour le lycée :
 | Site | Sujet | Adresse |
 |---|---|---|
 | Mue | Python, de la Seconde à la Terminale | https://stexsnt.github.io/python-lycee/ |
-| Synapse | L'intelligence artificielle en SNT | https://stexsnt.github.io/synapse/ |
+| Synapse | Les données et l'intelligence artificielle en seconde (projet de programme 2027) | https://stexsnt.github.io/synapse/2027/ |
 | Périple | L'histoire des mathématiques | https://stexsnt.github.io/periple/ |
 | Sésame | La cryptographie, de César au quantique | https://stexsnt.github.io/sesame/ |
 | Tremplin | La remédiation en mathématiques et la préparation du bac, de l'épreuve anticipée de première à l'épreuve finale de terminale, et du Grand oral | https://stexsnt.github.io/tremplin/ |
