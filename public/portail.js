@@ -1,4 +1,4 @@
-/* Portail : cinq essais interactifs, un par site. Aucune dépendance. */
+/* Portail : six essais interactifs, un par site. Aucune dépendance. */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -229,5 +229,25 @@
     }
     suite.addEventListener("click", poser);
     poser();
+  })();
+
+  /* ---------- Envol : on répète la touche cos, la suite se referme sur la solution de cos x = x ---------- */
+  (function envol() {
+    const u = $("env-u"), k = $("env-k"), fig = $("env-fig");
+    if (!u) return;
+    const X = v => 22 + v * 186, Y = v => 216 - v * 186, pt = (x, y) => X(x).toFixed(1) + " " + Y(y).toFixed(1);
+    const courbe = "M" + Array.from({ length: 51 }, (_, i) => pt(i * 0.03, Math.cos(i * 0.03))).join("L");
+    const maj = () => {
+      const n = +k.value; let x = +u.value, d = "M" + pt(x, 0);
+      for (let i = 0; i < n; i++) { const y = Math.cos(x); d += "L" + pt(x, y) + "L" + pt(y, y); x = y; }
+      fig.innerHTML = `<line class="axe" x1="${X(0)}" y1="${Y(0)}" x2="314" y2="${Y(0)}"/><line class="axe" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="8"/>` +
+        `<line class="diag" x1="${X(0)}" y1="${Y(0)}" x2="${X(1.1)}" y2="${Y(1.1)}"/><path class="cos" d="${courbe}"/>` +
+        (n ? `<path class="spirale" d="${d}"/>` : "") + `<circle class="pt" cx="${X(+u.value)}" cy="${Y(0)}" r="4.5"/>` + (n ? `<circle class="pt" cx="${X(x)}" cy="${Y(x)}" r="4.5"/>` : "") +
+        `<text class="t-diag" x="${X(1.1) + 6}" y="${Y(1.1) + 10}">y = x</text><text x="${X(1.28)}" y="${Y(0.5)}">y = cos x</text>`;
+      $("env-u-v").textContent = fr(+u.value, 1); $("env-k-v").textContent = n;
+      $("env-valeur").innerHTML = n ? `Affichage : <b>${fr(x, 5)}</b>` : `Affichage : <b>${fr(x, 1)}</b>`;
+      fig.setAttribute("aria-label", `Courbe du cosinus et droite y = x. Après ${n} appuis à partir de ${fr(+u.value, 1)}, on obtient ${fr(x, 5)}.`);
+    };
+    u.addEventListener("input", maj); k.addEventListener("input", maj); maj();
   })();
 })();

@@ -1,4 +1,4 @@
-/* Portail des cinq sites. La page d'accueil est neutre ; chaque bande reprend
+/* Portail des six sites. La page d'accueil est neutre ; chaque bande reprend
    les couleurs et les polices du site qu'elle présente. */
 
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: normal; font-display: swap; src: url(polices/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); }
@@ -17,16 +17,21 @@
 @font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url(polices/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 700; font-display: swap; src: url(polices/jetbrains-mono-latin-700-normal.woff2) format("woff2"); }
 
+@font-face { font-family: "STIX Two Text"; font-weight: 500; font-style: normal; font-display: swap; src: url(polices/stix-two-text-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "STIX Two Text"; font-weight: 500; font-style: italic; font-display: swap; src: url(polices/stix-two-text-latin-500-italic.woff2) format("woff2"); }
+@font-face { font-family: "B612"; font-weight: 400; font-display: swap; src: url(polices/b612-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "B612"; font-weight: 700; font-display: swap; src: url(polices/b612-latin-700-normal.woff2) format("woff2"); }
+
 :root {
   --page: #F4F5F9; --encre: #14213D; --encre2: #4A5672; --trait: #D3D8E6;
-  --mue: #12805C; --synapse: #4338CA; --periple: #0B1026; --sesame: #8A5E00; --sesame-vif: #D9A441; --tremplin: #A84A34; --tremplin-vif: #B5523B;
+  --mue: #12805C; --synapse: #4338CA; --periple: #0B1026; --sesame: #8A5E00; --sesame-vif: #D9A441; --tremplin: #A84A34; --tremplin-vif: #B5523B; --envol: #A8115F;
   --atkinson: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --marge: clamp(1.25rem, 5vw, 4.5rem);
   --large: 74rem;
 }
 /* Thème sombre : choisi par le bouton en haut à droite, sinon par le réglage de l'appareil (voir portail.js). */
 [data-theme="sombre"] { --page: #0D1322; --encre: #EDF0F8; --encre2: #A9B3CC; --trait: #2A3350;
-  --mue: #3CCB96; --synapse: #A9A5FF; --periple: #F5F3FF; --sesame: #E5B95C; --sesame-vif: #E5B95C; --tremplin: #E89C85; --tremplin-vif: #E08F76; color-scheme: dark; }
+  --mue: #3CCB96; --synapse: #A9A5FF; --periple: #F5F3FF; --sesame: #E5B95C; --sesame-vif: #E5B95C; --tremplin: #E89C85; --tremplin-vif: #E08F76; --envol: #F088BB; color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -47,9 +52,9 @@ a { color: inherit; }
 .marque { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; flex: none;
   font: 800 1.28rem/1 "Bricolage Grotesque", "Trebuchet MS", sans-serif; letter-spacing: -0.035em; }
 .logo { width: 2rem; height: 2rem; flex: none; transition: rotate .6s cubic-bezier(.3, 1.4, .5, 1); }
-.marque:hover .logo, .marque:focus-visible .logo { rotate: 72deg; }
+.marque:hover .logo, .marque:focus-visible .logo { rotate: 60deg; }
 .logo .f-mue { fill: var(--mue); } .logo .f-synapse { fill: var(--synapse); }
-.logo .f-periple { fill: var(--periple); } .logo .f-sesame { fill: var(--sesame-vif); } .logo .f-tremplin { fill: var(--tremplin-vif); }
+.logo .f-periple { fill: var(--periple); } .logo .f-sesame { fill: var(--sesame-vif); } .logo .f-tremplin { fill: var(--tremplin-vif); } .logo .f-envol { fill: var(--envol); }
 .menu { margin-left: auto; min-width: 0; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: .15rem; }
 .menu a, .m-court { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .8rem; border-radius: 999px; white-space: nowrap;
@@ -59,7 +64,7 @@ a { color: inherit; }
 .menu a:hover::before { scale: 1.3; }
 .menu a[aria-current], .m-court[aria-current] { color: var(--encre); background: color-mix(in srgb, var(--puce) 16%, transparent); }
 .menu a[aria-current]::before { scale: 1.3; }
-.m-mue { --puce: var(--mue); } .m-synapse { --puce: var(--synapse); } .m-periple { --puce: var(--periple); } .m-sesame { --puce: var(--sesame-vif); } .m-tremplin { --puce: var(--tremplin-vif); }
+.m-mue { --puce: var(--mue); } .m-synapse { --puce: var(--synapse); } .m-periple { --puce: var(--periple); } .m-sesame { --puce: var(--sesame-vif); } .m-tremplin { --puce: var(--tremplin-vif); } .m-envol { --puce: var(--envol); }
 .m-sep { margin-left: .5rem; padding-left: .65rem; border-left: 1px solid var(--trait); }
 .m-diapos { --puce: var(--encre); }
 .m-court { display: none !important; }
@@ -72,7 +77,7 @@ a { color: inherit; }
 [data-theme="sombre"] .ic-soleil { display: block; }
 [id] { scroll-margin-top: calc(var(--barre-h) + .5rem); }
 
-/* ---------- Ouverture : cinq verbes, une police par site ---------- */
+/* ---------- Ouverture : six verbes, une police par site ---------- */
 .ouverture { max-width: var(--large); margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) var(--marge) clamp(2.5rem, 6vw, 4rem); }
 .amorce { margin: 0 0 clamp(1.25rem, 3vw, 2rem); font-size: clamp(1.1rem, 1rem + .6vw, 1.4rem); color: var(--encre2); max-width: 40rem; }
 .verbes { margin: 0; font-size: inherit; font-weight: inherit; display: grid; }
@@ -87,6 +92,7 @@ a { color: inherit; }
 .v-synapse .mot { font-family: "Sora", "Trebuchet MS", sans-serif; font-weight: 700; color: var(--synapse); letter-spacing: -0.045em; font-size: clamp(2.55rem, 1.1rem + 7.2vw, 6.4rem); }
 .v-periple .mot { font-family: "CMU Serif", Georgia, serif; font-weight: 400; font-style: italic; color: var(--periple); letter-spacing: -0.015em; }
 .v-sesame .mot { font-family: "Zilla Slab", Rockwell, serif; font-weight: 700; color: var(--sesame); }
+.v-envol .mot { font-family: "STIX Two Text", Georgia, serif; font-weight: 500; color: var(--envol); letter-spacing: -0.035em; }
 /* Tremplin : le point final est la balle du logo, lancée au-dessus de la ligne ; elle rebondit au survol. */
 .v-tremplin .mot { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-weight: 800; color: var(--tremplin); letter-spacing: -0.035em; }
 .v-tremplin .balle { display: inline-block; width: .19em; height: .19em; margin-left: .07em; border-radius: 50%; background: var(--tremplin-vif); translate: 0 -.62em; }
@@ -436,7 +442,7 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
   .console { min-height: 0; }
   .tre-choix button { font-size: 1.05rem; padding: .45rem .5rem; }
 }
-@media (max-width: 880px) {
+@media (max-width: 1040px) {
   :root { --barre-h: 3.6rem; }
   .barre-int { flex-wrap: wrap; column-gap: .5rem; padding-top: .45rem; }
   .menu { order: 3; flex: 1 0 100%; margin: 0 calc(-1 * var(--marge)); padding: 0 var(--marge) .5rem; overflow-x: auto; scrollbar-width: none; }
@@ -447,14 +453,14 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
   .menu li:first-child a { padding-left: 0; }
   .m-sep { display: none; }
 }
-@media (max-width: 400px) {
-  .menu a { padding: .35rem .25rem; font-size: .88rem; gap: .3rem; }
-  .menu a::before { width: .45rem; height: .45rem; }
+/* Téléphone : six noms sur une ligne. La couleur du site passe sous son nom. */
+@media (max-width: 440px) {
+  .menu a { padding: .3rem 0; font-size: .9rem; border-radius: 0; border-bottom: 2.5px solid var(--puce); }
+  .menu a::before { display: none; }
 }
-@media (max-width: 350px) {
-  .menu a { font-size: .8rem; padding: .35rem .15rem; gap: .25rem; }
-}
-@media (max-width: 880px) {
+@media (max-width: 375px) { .menu a { font-size: .82rem; } }
+@media (max-width: 340px) { .menu a { font-size: .74rem; } .m-court { font-size: .84rem; } .m-court.m-court { padding: .4rem .6rem; } }
+@media (max-width: 1040px) {
   .m-court { display: inline-flex !important; margin-left: auto; padding: .4rem .8rem; border: 1.5px solid var(--trait); }
   .bascule { width: 2.4rem; height: 2.4rem; }
   [id] { scroll-margin-top: 6.4rem; }
@@ -466,6 +472,39 @@ section.projection[id], section.bloc[id] { scroll-margin-top: calc(var(--barre-r
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* ---------- Envol : le relief de sa carte, en bas de la bande ---------- */
+.site-envol { --s-fond: #DDEBD3; --s-carte: #FFFFFF; --s-encre: #14233F; --s-encre2: #41506B; --s-trait: #B9CBB0;
+  --s-accent: #A8115F; --s-sur-accent: #FFFFFF; --s-ombre: #6E0A3E; --s-vif: #A8115F; --s-rayon: 4px;
+  --e-bleu: #0B57A4; --e-axe: #7C89A0; --r1: #EDF0CF; --r2: #F6E9BE; --r3: #F1D9A2;
+  --s-texte: "B612", Verdana, system-ui, sans-serif; --s-titre: 500 clamp(2.5rem, 1.4rem + 4.2vw, 4.5rem)/1.02 "STIX Two Text", Georgia, serif; --s-serrage: -0.025em;
+  --s-enseigne: 500 2rem "STIX Two Text", Georgia, serif; position: relative; overflow: hidden; }
+.site-envol .site-int { position: relative; z-index: 1; }
+.site-envol .chapo { font-size: 1.04rem; }
+.site-envol .reperes { font-size: .97rem; }
+.site-envol .enseigne svg { width: 3rem; height: 2.1rem; }
+.site-envol .enseigne .rampe { fill: none; stroke: var(--s-encre); stroke-width: 4.5; stroke-linecap: round; }
+.site-envol .enseigne .vol { fill: none; stroke: var(--s-accent); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1 5; }
+.site-envol .enseigne .balle { fill: var(--s-accent); }
+.env-relief { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62%; }
+.env-relief .r1 { fill: var(--r1); } .env-relief .r2 { fill: var(--r2); } .env-relief .r3 { fill: var(--r3); }
+.demo-envol { border-radius: 6px; border-color: var(--s-encre); }
+.demo-envol .demo-titre { color: var(--s-encre); font: 500 1.45rem/1.2 "STIX Two Text", Georgia, serif; }
+.demo-envol .reglage { font-weight: 400; } .demo-envol .reglage output { font-weight: 700; }
+.env-fig { width: 100%; height: auto; }
+.env-fig .axe { stroke: var(--e-axe); stroke-width: 1.2; }
+.env-fig .diag { stroke: var(--e-axe); stroke-width: 1.4; stroke-dasharray: 5 5; }
+.env-fig .cos { fill: none; stroke: var(--e-bleu); stroke-width: 2.6; stroke-linecap: round; }
+.env-fig .spirale { fill: none; stroke: var(--s-accent); stroke-width: 1.7; stroke-linejoin: round; }
+.env-fig .pt { fill: var(--s-accent); }
+.env-fig text { font: italic 500 15px "STIX Two Text", Georgia, serif; fill: var(--e-bleu); }
+.env-fig .t-diag { fill: var(--s-encre2); }
+.env-valeur { margin: 0; font: 500 clamp(1.5rem, 1.1rem + 1.6vw, 2rem)/1.2 "STIX Two Text", Georgia, serif; font-variant-numeric: tabular-nums; }
+.env-valeur b { color: var(--s-accent); font-weight: 500; }
+[data-theme="sombre"] .site-envol { --s-fond: #142821; --s-carte: #0F1624; --s-encre: #E8EDF6; --s-encre2: #B4C0D2; --s-trait: #35493E;
+  --s-accent: #F088BB; --s-sur-accent: #2A0318; --s-ombre: #A8115F; --s-vif: #F088BB;
+  --e-bleu: #7DB8F2; --e-axe: #8492AA; --r1: #1D3128; --r2: #2A3A2C; --r3: #3A4430; }
+[data-theme="sombre"] .demo-envol { border-color: #55637D; }
 
 /* ---------- Thème sombre : Mue et Synapse prennent les couleurs de leur propre mode nuit ---------- */
 [data-theme="sombre"] .site-mue { --s-fond: #0E1528; --s-carte: #172038; --s-encre: #E9EEF9; --s-encre2: #A9B5CE; --s-trait: #2B3756;
