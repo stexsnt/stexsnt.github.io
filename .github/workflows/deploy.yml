@@ -20,6 +20,12 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v4
+      - name: Vérifier que le diaporama remplit l'écran, du portable au très grand écran
+        run: |
+          npm install --no-save --no-package-lock --prefix /tmp/ecrans playwright@1.58.0
+          cp outils/ecrans.mjs /tmp/ecrans/ecrans.mjs
+          cd /tmp/ecrans && npx playwright install --with-deps --only-shell chromium
+          node ecrans.mjs "$GITHUB_WORKSPACE/public" exponentielle/index.html nombre-derive/index.html recurrence/index.html riemann-rsa/index.html
       - name: Install, build, and upload your site
         uses: withastro/action@v3
         with:

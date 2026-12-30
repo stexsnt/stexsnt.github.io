@@ -31,8 +31,8 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;overflow:hidden}
 .deck{position:relative;flex:1;min-height:0}
 .slide{position:absolute;inset:0;visibility:hidden;overflow-y:auto;
-  padding:clamp(16px,3.2vw,56px) clamp(16px,5vw,96px);
-  font-size:clamp(15px,min(1.7vw,2.9vh),28px);line-height:1.45;
+  padding:max(16px,3.2vw) max(16px,5vw);
+  font-size:max(15px,min(1.7vw,2.9vh));line-height:1.45;
   display:flex;flex-direction:column;gap:.9em}
 .slide.on{visibility:visible}
 .eyebrow{font-size:.72em;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
@@ -85,17 +85,17 @@ th{font-family:var(--display);font-weight:500}
 .src{font-size:.7em;color:var(--muted)}
 a{color:var(--curve)}
 /* barre de navigation */
-#notes{background:var(--surface);border-top:1px solid var(--line);padding:.7em clamp(16px,5vw,96px);font-size:clamp(14px,1.3vw,19px);max-height:26vh;overflow-y:auto}
+#notes{background:var(--surface);border-top:1px solid var(--line);padding:.7em max(16px,5vw);font-size:max(14px,min(1.1vw,2vh));max-height:26vh;overflow-y:auto}
 #notes[hidden]{display:none}
 #notes b{font-family:var(--display)}
-nav{display:flex;align-items:center;gap:.8em;padding:.5em clamp(16px,5vw,96px);border-top:1px solid var(--line);background:var(--surface);font-size:15px}
+nav{display:flex;align-items:center;gap:.8em;padding:.5em max(16px,5vw);border-top:1px solid var(--line);background:var(--surface);font-size:max(15px,min(.95vw,1.7vh))}
 .mt{white-space:nowrap}
 nav button{white-space:nowrap}
 nav .count{font-variant-numeric:tabular-nums;color:var(--muted);min-width:4.5em;text-align:center}
 nav progress{flex:1;height:6px;accent-color:var(--curve);min-width:40px}
 nav .accueil{display:inline-flex;align-items:center;gap:.45em;color:var(--muted);text-decoration:none;font-weight:500}
 nav .accueil:hover{color:var(--ink)}
-nav .accueil svg{width:18px;height:18px}
+nav .accueil svg{width:1.3em;height:1.3em}
 @media (max-width:760px){
   .two,.cases,.steps{grid-template-columns:1fr}
   h1{font-size:2.3em}
@@ -380,10 +380,10 @@ var FN={
 function Plot(canvas){
   var P={canvas:canvas,cx:0,cy:0,w:1,W:0,H:0,s:1,ctx:null};
   P.resize=function(){
-    var r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+    var r=canvas.getBoundingClientRect(),z=Math.max(1,r.width/640),dpr=(window.devicePixelRatio||1)*z;canvas.z=z; /* grand écran : la figure entière grandit, textes compris */
     if(r.width<2) return false;
-    P.W=r.width;P.H=r.height;
-    canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+    P.W=r.width/z;P.H=r.height/z;
+    canvas.width=Math.round(P.W*dpr);canvas.height=Math.round(P.H*dpr);
     P.ctx=canvas.getContext('2d');P.ctx.setTransform(dpr,0,0,dpr,0,0);
     return true;
   };
