@@ -69,16 +69,35 @@
     });
   })();
 
-  /* ---------- Mue : une boucle for ---------- */
+  /* ---------- Mue : une boucle for écrit la peau du serpent (dessin : serpent.js, copié du site Mue) ---------- */
   (function mue() {
-    const curseur = $("mue-n"), code = $("mue-n-code"), sortie = $("mue-sortie");
+    const curseur = $("mue-n"), code = $("mue-n-code"), sortie = $("mue-sortie"), cv = $("mue-serpent");
     if (!curseur) return;
+    const sombre = () => document.documentElement.dataset.theme === "sombre";
+    function dessiner() {
+      const W = cv.parentElement.clientWidth, H = cv.clientHeight; if (!W || typeof Serpent === "undefined") return;
+      const petit = W < 900, R = petit ? 19 : Math.min(46, 22 + W * .0085), om = petit ? 1.3 : 1.36, M = 2 * Math.PI * om * 1.16 * R, c = Serpent.toile(cv, W, H), ombre = sombre() ? "rgba(0,0,0,.34)" : "rgba(38,18,63,.18)";
+      const cadre = cv.getBoundingClientRect(), d = document.querySelector(".demo-mue").getBoundingClientRect(), g = document.querySelector(".site-mue .site-texte").getBoundingClientRect();
+      const xt = petit ? W - R * 3.2 : Math.min(W - R * 2.4, d.right - cadre.left - R * 1.7), gauche = petit ? 24 : g.left - cadre.left, corps = [];
+      let x = xt - R * .8, y = 0, haut = 0;
+      for (let s = 0; x > gauche && s < 9000; s += 2) { const t = om * Math.sin(2 * Math.PI * s / M); corps.push([x, y]); x -= 2 * Math.cos(t); y -= 2 * Math.sin(t); if (s < M / 2) haut = Math.max(haut, -y); }
+      const bas = H - R * 1.75, yb = bas - haut / 2, h0 = Math.max(R * 3.2, bas - haut - R * (petit ? .3 : .9)); corps.forEach(p => { p[1] += bas; });
+      const cou = Serpent.lisser([[xt - R * .1, h0], [xt + R * .95, h0 + R * 1.1], [xt + R * 1.35, (h0 + bas) / 2], [xt + R * .95, bas - R * .85], [xt + R * .1, bas - R * .1], [xt - R * .8, bas]], 3).map(p => [p.x, p.y]);
+      const l = Serpent.echantillonner([...cou.slice(0, -1), ...corps], 2), n = 2 * curseur.value;
+      const branche = () => { c.fillStyle = sombre() ? "#6A4A8C" : "#6B4391"; c.fillRect(0, yb - R * .55, W, R * 1.1); c.fillStyle = sombre() ? "#4A2F6B" : "#4B2A6E"; c.fillRect(0, yb + R * .16, W, R * .4); };
+      branche(); Serpent.corps(c, l, { R, ombre, peau: t => Math.floor(Math.min(.9999, t) * n) % 2 ? "jaune" : "vert" });
+      for (let k = 1, v = 0; k < l.length; k++) if ((l[k].y - yb) * (l[k - 1].y - yb) <= 0 && l[k].s > R * 6 && l[k].x < l[0].x - R && v++ % 2 === 0) { const w = Serpent.largeur(l[k].s, l.total, R) * 1.55 + 4; c.save(); c.beginPath(); c.rect(l[k].x - w, yb - R, 2 * w, 2 * R); c.clip(); branche(); c.restore(); }
+      Serpent.tete(c, l[4].x, l[4].y + R * .32, Math.atan2(-l[3].ty, -l[3].tx), R * .92, "vert");
+    }
     const maj = () => {
-      const n = +curseur.value;
-      code.textContent = n;
-      sortie.textContent = Array.from({ length: n }, (_, i) => "■".repeat(i + 1)).join("\n");
+      const n = +curseur.value; code.textContent = n;
+      sortie.textContent = `${2 * n} lignes affichées : ${n} fois « vert » et ${n} fois « jaune ». Chaque ligne fait un anneau du serpent.`;
+      dessiner();
     };
-    curseur.addEventListener("input", maj);
+    let att = 0; const plusTard = () => { cancelAnimationFrame(att); att = requestAnimationFrame(dessiner); };
+    curseur.addEventListener("input", maj); window.addEventListener("resize", plusTard);
+    new MutationObserver(plusTard).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    if (document.fonts) document.fonts.ready.then(plusTard);
     maj();
   })();
 

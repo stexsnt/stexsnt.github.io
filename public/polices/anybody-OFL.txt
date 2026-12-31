@@ -1,0 +1,1 @@
+Anybody : licence SIL Open Font License 1.1 (https://openfontlicense.org), fichier issu du paquet @fontsource-variable/anybody.

@@ -5,6 +5,7 @@
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url(polices/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-style: normal; font-display: swap; src: url(polices/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap; src: url(polices/bricolage-grotesque-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Anybody"; font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; src: url(polices/anybody-latin.woff2) format("woff2"); }
 @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(polices/archivo-latin.woff2) format("woff2"); }
 @font-face { font-family: "Sora"; font-weight: 700; font-display: swap; src: url(polices/sora-latin-700-normal.woff2) format("woff2"); }
 @font-face { font-family: "CMU Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url(polices/cmu-serif-500-roman.woff2) format("woff2"); }
@@ -25,14 +26,14 @@
 
 :root {
   --page: #F4F5F9; --encre: #14213D; --encre2: #4A5672; --trait: #D3D8E6;
-  --mue: #12805C; --synapse: #4338CA; --periple: #0B1026; --sesame: #8A5E00; --sesame-vif: #D9A441; --tremplin: #A84A34; --tremplin-vif: #B5523B; --envol: #A8115F;
+  --mue: #14733A; --synapse: #4338CA; --periple: #0B1026; --sesame: #8A5E00; --sesame-vif: #D9A441; --tremplin: #A84A34; --tremplin-vif: #B5523B; --envol: #A8115F;
   --atkinson: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --marge: clamp(1.25rem, 5vw, 4.5rem);
   --large: 74rem;
 }
 /* Thème sombre : choisi par le bouton en haut à droite, sinon par le réglage de l'appareil (voir portail.js). */
 [data-theme="sombre"] { --page: #0D1322; --encre: #EDF0F8; --encre2: #A9B3CC; --trait: #2A3350;
-  --mue: #3CCB96; --synapse: #A9A5FF; --periple: #F5F3FF; --sesame: #E5B95C; --sesame-vif: #E5B95C; --tremplin: #E89C85; --tremplin-vif: #E08F76; --envol: #F088BB; color-scheme: dark; }
+  --mue: #6FD67F; --synapse: #A9A5FF; --periple: #F5F3FF; --sesame: #E5B95C; --sesame-vif: #E5B95C; --tremplin: #E89C85; --tremplin-vif: #E08F76; --envol: #F088BB; color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -89,7 +90,7 @@ a { color: inherit; }
 .quoi { font-size: clamp(.95rem, .85rem + .45vw, 1.2rem); color: var(--encre2); max-width: 22rem; justify-self: end; text-align: right; padding-bottom: .6em; }
 .quoi b { color: var(--encre); }
 .verbe:hover .mot, .verbe:focus-visible .mot { translate: .12em 0; }
-.v-mue .mot { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-weight: 800; color: var(--mue); }
+.v-mue .mot { font-family: "Anybody", "Arial Black", sans-serif; font-weight: 850; font-stretch: 108%; letter-spacing: -.03em; color: var(--mue); }
 .v-synapse .mot { font-family: "Sora", "Trebuchet MS", sans-serif; font-weight: 700; color: var(--synapse); letter-spacing: -0.045em; font-size: clamp(2.55rem, 1.1rem + 7.2vw, 6.4rem); }
 .v-periple .mot { font-family: "CMU Serif", Georgia, serif; font-weight: 400; font-style: italic; color: var(--periple); letter-spacing: -0.015em; }
 .v-sesame .mot { font-family: "Zilla Slab", Rockwell, serif; font-weight: 700; color: var(--sesame); }
@@ -136,17 +137,20 @@ a { color: inherit; }
 input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s-accent)); height: 1.75rem; cursor: pointer; }
 
 /* ---------- Mue ---------- */
-.site-mue { --s-fond: #F3F6F1; --s-carte: #FFFFFF; --s-encre: #14213D; --s-encre2: #4A5672; --s-trait: #D5DDD3;
-  --s-accent: #12805C; --s-sur-accent: #FFFFFF; --s-ombre: #0B5A40;
-  --s-texte: var(--atkinson); --s-titre: 800 clamp(2.2rem, 1.3rem + 3.6vw, 3.9rem)/1.05 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
-  --s-enseigne: 800 1.6rem "Bricolage Grotesque", "Trebuchet MS", sans-serif; }
-.editeur { margin: 0; background: #111A33; color: #E6ECFA; border-radius: 12px; padding: 1rem 1.1rem; font: 400 clamp(.85rem, .7rem + .6vw, 1.02rem)/1.7 "JetBrains Mono", ui-monospace, monospace; overflow-x: auto; }
-.editeur .num { color: #7F8DB3; display: inline-block; width: 1.6em; user-select: none; }
-.editeur i { font-style: normal; color: #7FE0B8; font-weight: 700; }
-.editeur em { font-style: normal; color: #FFD45E; }
-.editeur b { color: #FFD45E; background: rgba(245, 179, 1, .18); border-radius: 4px; padding: 0 .3em; }
-.console { margin: 0; min-height: 13.2em; border: 1px solid #D5DDD3; border-radius: 12px; padding: .8rem 1.1rem; color: #12805C;
-  font: 700 1.02rem/1.55 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; overflow: hidden; }
+.site-mue { --s-fond: #D9CBF7; --s-carte: #26123F; --s-encre: #26123F; --s-encre2: #4A3768; --s-trait: rgba(38, 18, 63, .24);
+  --s-accent: #FFD21C; --s-sur-accent: #26123F; --s-ombre: transparent; --s-vif: #FFD21C; --s-rayon: .3rem 1.5rem 1.5rem .3rem;
+  --s-texte: var(--atkinson); --s-titre: 900 clamp(2.2rem, 1.3rem + 3.6vw, 3.9rem)/1 "Anybody", "Arial Black", sans-serif; --s-serrage: -.035em;
+  --s-enseigne: 900 2rem/1 "Anybody", "Arial Black", sans-serif; position: relative; overflow: hidden; }
+.site-mue h2 { font-stretch: 104%; } .site-mue .site-int { position: relative; z-index: 1; padding-bottom: clamp(13rem, 21vw, 19rem); }
+.mue-mot { letter-spacing: -.05em; } .mue-mot i { font-style: normal; } .mue-mot i:nth-child(1) { font-stretch: 72%; font-weight: 800; } .mue-mot i:nth-child(2) { font-stretch: 105%; } .mue-mot i:nth-child(3) { font-stretch: 150%; }
+.sr-mue { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mue-serpent { position: absolute; z-index: 2; left: 0; bottom: 0; width: 100%; height: clamp(14.5rem, 25vw, 23rem); pointer-events: none; }
+.demo-mue { border: 0; border-radius: .4rem; color: #F6F0FF; } .demo-mue .demo-titre { color: #F6F0FF; } .demo-mue .reglage { color: #F6F0FF; } .mue-sortie { margin: 0; min-height: 3em; color: #C8B8E4; max-width: 24em; }
+.editeur { margin: 0; background: #351D55; color: #F6F0FF; border-radius: .3rem; padding: 1rem 1.1rem; font: 400 clamp(.9rem, .75rem + .6vw, 1.08rem)/1.65 "JetBrains Mono", ui-monospace, monospace; font-variant-ligatures: none; overflow-x: auto; }
+.editeur .num { color: #9D86C4; display: inline-block; width: 1.6em; user-select: none; }
+.editeur i { font-style: normal; color: #FFD21C; font-weight: 700; }
+.editeur em { font-style: normal; color: #A9F0A4; }
+.editeur b { color: #26123F; background: #FFD21C; border-radius: .2rem; padding: 0 .35em; }
 
 /* ---------- Synapse ---------- */
 .site-synapse { --s-fond: #F5F4FB; --s-carte: #FFFFFF; --s-encre: #1E2140; --s-encre2: #565B80; --s-trait: #D8D7EA;
@@ -508,11 +512,8 @@ section.projection[id], section.bloc[id] { scroll-margin-top: calc(var(--barre-r
 [data-theme="sombre"] .demo-envol { border-color: #55637D; }
 
 /* ---------- Thème sombre : Mue et Synapse prennent les couleurs de leur propre mode nuit ---------- */
-[data-theme="sombre"] .site-mue { --s-fond: #0E1528; --s-carte: #172038; --s-encre: #E9EEF9; --s-encre2: #A9B5CE; --s-trait: #2B3756;
-  --s-accent: #3CCB96; --s-sur-accent: #06231A; --s-ombre: #1F8A63; }
-[data-theme="sombre"] .site-mue .enseigne path { stroke: #3CCB96; }
-[data-theme="sombre"] .editeur { background: #1A2545; border: 1px solid #2B3756; }
-[data-theme="sombre"] .console { border-color: #2B3756; color: #3CCB96; }
+[data-theme="sombre"] .site-mue { --s-fond: #321B52; --s-carte: #0E0419; --s-encre: #F5EEFF; --s-encre2: #C9B9E4; --s-trait: rgba(245, 238, 255, .24); }
+[data-theme="sombre"] .editeur { background: #23113A; }
 [data-theme="sombre"] .site-synapse { --s-fond: #12142B; --s-carte: #1C1F42; --s-encre: #ECEBFA; --s-encre2: #B1B4D6; --s-trait: #33376A;
   --s-accent: #948DFF; --s-sur-accent: #12142B; --s-ombre: #5D56C9; }
 [data-theme="sombre"] .site-synapse .enseigne path { stroke: #ECEBFA; }

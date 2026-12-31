@@ -78,8 +78,7 @@
   <div class="site-int">
     <div class="site-texte">
       <p class="enseigne">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23 7c-9-3-14 2-10 7s9 3 8 8-9 5-13 2" fill="none" stroke="#12805C" stroke-width="6" stroke-linecap="round"/><circle cx="23" cy="7" r="1.6" fill="#fff"/></svg>
-        mue
+        <span class="mue-mot" aria-hidden="true"><i>m</i><i>u</i><i>e</i></span><span class="sr-mue">Mue</span>
       </p>
       <h2 id="t-mue">Python s'apprend en l'écrivant.</h2>
       <p class="chapo">Des leçons courtes, puis des exercices corrigés tout de suite. C'est du vrai Python, qui s'exécute dans ton navigateur, avec un mode pas à pas pour voir chaque variable changer.</p>
@@ -91,17 +90,19 @@
       <p class="actions"><a class="bouton" href="https://stexsnt.github.io/python-lycee/">Ouvrir Mue</a></p>
     </div>
 
-    <div class="demo demo-mue" aria-label="Essai : un programme Python">
+    <div class="demo demo-mue" aria-label="Essai : un programme Python qui écrit la peau d'un serpent">
+      <p class="demo-titre">Ce programme écrit la peau du serpent</p>
       <pre class="editeur" aria-hidden="true"><span class="num">1</span>n = <b id="mue-n-code">5</b>
-<span class="num">2</span><i>for</i> i <i>in</i> range(1, n + 1):
-<span class="num">3</span>    print(<em>"■"</em> * i)</pre>
+<span class="num">2</span><i>for</i> tour <i>in</i> range(n):
+<span class="num">3</span>    print(<em>"vert"</em>)
+<span class="num">4</span>    print(<em>"jaune"</em>)</pre>
       <label class="reglage" for="mue-n">Change la valeur de <code>n</code>
-        <input type="range" id="mue-n" min="1" max="8" value="5">
+        <input type="range" id="mue-n" min="1" max="12" value="5">
       </label>
-      <p class="demo-titre">Ce que le programme affiche</p>
-      <pre class="console" id="mue-sortie" aria-live="polite"></pre>
+      <p class="mue-sortie" id="mue-sortie" aria-live="polite"></p>
     </div>
   </div>
+  <canvas class="mue-serpent" id="mue-serpent" aria-hidden="true"></canvas>
 </section>
 
 <!-- ===================== SYNAPSE ===================== -->
@@ -479,6 +480,7 @@
   <p>Une erreur à signaler, une question, le guide complet d'un site : <a href="mailto:jean-marc.kraeber@ac-poitiers.fr">jean-marc.kraeber@ac-poitiers.fr</a></p>
 </footer>
 
+<script src="serpent.js"></script>
 <script src="portail.js"></script>
 </body>
 </html>
