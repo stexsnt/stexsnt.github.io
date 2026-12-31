@@ -5,6 +5,7 @@
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url(polices/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-style: normal; font-display: swap; src: url(polices/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); }
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap; src: url(polices/bricolage-grotesque-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(polices/archivo-latin.woff2) format("woff2"); }
 @font-face { font-family: "Sora"; font-weight: 700; font-display: swap; src: url(polices/sora-latin-700-normal.woff2) format("woff2"); }
 @font-face { font-family: "CMU Serif"; font-weight: 400; font-style: normal; font-display: swap; src: url(polices/cmu-serif-500-roman.woff2) format("woff2"); }
 @font-face { font-family: "CMU Serif"; font-weight: 400; font-style: italic; font-display: swap; src: url(polices/cmu-serif-500-italic.woff2) format("woff2"); }
@@ -94,7 +95,7 @@ a { color: inherit; }
 .v-sesame .mot { font-family: "Zilla Slab", Rockwell, serif; font-weight: 700; color: var(--sesame); }
 .v-envol .mot { font-family: "STIX Two Text", Georgia, serif; font-weight: 500; color: var(--envol); letter-spacing: -0.035em; }
 /* Tremplin : le point final est la balle du logo, lancée au-dessus de la ligne ; elle rebondit au survol. */
-.v-tremplin .mot { font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-weight: 800; color: var(--tremplin); letter-spacing: -0.035em; }
+.v-tremplin .mot { font-family: "Archivo", "Trebuchet MS", sans-serif; font-weight: 800; font-stretch: 112%; color: var(--tremplin); letter-spacing: -0.035em; }
 .v-tremplin .balle { display: inline-block; width: .19em; height: .19em; margin-left: .07em; border-radius: 50%; background: var(--tremplin-vif); translate: 0 -.62em; }
 .v-tremplin:hover .balle, .v-tremplin:focus-visible .balle { animation: rebond .7s cubic-bezier(.3, 0, .4, 1); }
 @keyframes rebond { 0% { translate: 0 -.62em; } 45% { translate: .05em -.02em; scale: 1.15 .8; } 60% { scale: 1; } 100% { translate: 0 -.62em; } }
@@ -216,46 +217,46 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .chiffre { margin: 0; min-height: 2.8em; color: #E5B95C; font: 700 clamp(1.25rem, .9rem + 1.6vw, 1.9rem)/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .14em; overflow-wrap: anywhere; }
 
 /* ---------- Tremplin ---------- */
-.site-tremplin { --s-fond: #F8F4EC; --s-carte: #FFFFFF; --s-encre: #26303B; --s-encre2: #56606B; --s-trait: #E5DCCD;
-  --s-accent: #26303B; --s-sur-accent: #F8F4EC; --s-ombre: #B5523B; --s-vif: #8F3D2A; --s-rayon: 12px;
-  --t-carreau: rgba(38, 48, 59, .05); --t-terre: #B5523B; --t-terre-f: #8F3D2A; --t-pale: #F6E3DA;
-  --t-bon: #235F4E; --t-bon-pale: #E3EBDD; --t-faux: #B02F45; --t-faux-pale: #F8E1E4; --t-vide: #E5DCCD;
-  --s-texte: var(--atkinson); --s-titre: 800 clamp(2.2rem, 1.3rem + 3.6vw, 3.9rem)/1.05 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
-  --s-enseigne: 800 1.6rem "Bricolage Grotesque", "Trebuchet MS", sans-serif;
-  background-image: linear-gradient(var(--t-carreau) 1px, transparent 1px), linear-gradient(90deg, var(--t-carreau) 1px, transparent 1px);
-  background-size: 26px 26px; }
-.site-tremplin .enseigne svg { width: 2.4rem; }
-.site-tremplin .enseigne .rampe { fill: none; stroke: var(--s-encre); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
-.site-tremplin .enseigne .arc { fill: none; stroke: var(--t-terre); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2 5; }
-.site-tremplin .enseigne .balle { fill: var(--t-terre); }
-.site-tremplin h2 { text-decoration: underline; text-decoration-color: var(--t-terre); text-decoration-thickness: .09em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
-.demo-tremplin { border-radius: 16px; box-shadow: 0 1px 0 rgba(23, 32, 51, .06), 0 14px 34px -18px rgba(23, 32, 51, .3); gap: 1.1rem; }
+.site-tremplin { --s-fond: #A9DCE6; --s-carte: #FFFFFF; --s-encre: #0F2C38; --s-encre2: #34505C; --s-trait: rgba(15, 44, 56, .22);
+  --s-accent: #B5523B; --s-sur-accent: #FFFFFF; --s-ombre: transparent; --s-vif: #0F2C38; --s-rayon: 3px;
+  --t-terre: #B5523B; --t-terre-f: #8F3D2A; --t-pale: #F7E3DB; --t-eau: #0F6072; --t-ciel2: #E9F6F5; --t-ecume: #FFFFFF; --t-nage: rgba(255, 255, 255, .8);
+  --t-bon: #1B6E53; --t-bon-pale: #DDEFE6; --t-faux: #B02A44; --t-faux-pale: #FAE3E6; --t-vide: #D3E1E5;
+  --s-texte: "Archivo", "Arial", sans-serif; --s-titre: 800 clamp(2.2rem, 1.3rem + 3.6vw, 3.9rem)/1 "Archivo", "Arial", sans-serif;
+  --s-enseigne: 780 1.6rem "Archivo", "Arial", sans-serif; --s-serrage: -.04em;
+  position: relative; overflow: hidden; background: linear-gradient(var(--t-eau), var(--t-eau)) 0 100% / 100% 4.5rem no-repeat, linear-gradient(var(--t-ecume), var(--t-ecume)) 0 calc(100% - 4.5rem) / 100% 3px no-repeat, linear-gradient(var(--s-fond), var(--t-ciel2)); }
+.site-tremplin h2 { font-stretch: 108%; }
+.site-tremplin .site-int { position: relative; z-index: 1; padding-bottom: calc(clamp(3rem, 8vw, 6.5rem) + 3rem); }
+.tre-droite { min-width: 0; } .tre-plongee { display: block; width: 100%; height: auto; margin-bottom: -1.2rem; } .tre-plongee .arc { fill: none; stroke: var(--s-encre); stroke-width: 1.5; stroke-dasharray: 6 7; opacity: .35; }
+.tre-plongee .pl-aplat { fill: var(--t-nage); } .tre-plongee .pl-corps, .tre-plongee .pl-bras { fill: var(--s-encre); } .tre-plongee .pl-loin { fill: var(--s-encre2); } .tre-plongee .pl-bras { stroke: var(--s-fond); stroke-width: 1.5; paint-order: stroke; } .tre-plongee .pl-maillot { fill: #F6BC45; } .tre-plongee .pl-bonnet { fill: #C4523A; }
+.site-tremplin .enseigne svg { width: 2.4rem; } .site-tremplin .enseigne .tour { fill: var(--s-encre); } .site-tremplin .enseigne .balle { fill: var(--t-terre); }
+.site-tremplin .enseigne .arc { fill: none; stroke: var(--s-encre); stroke-width: 1.8; stroke-dasharray: 2.4 2.6; }
+.demo-tremplin { border: 0; border-radius: 0; gap: 1.1rem; }
 .tre-tete { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-weight: 700; font-size: .92rem; }
-.tre-cap { background: var(--t-pale); color: var(--t-terre-f); padding: .25rem .7rem; border-radius: 999px; }
+.tre-cap { background: var(--t-pale); color: var(--t-terre-f); padding: .25rem .7rem; border-radius: 3px; }
 .tre-num { color: var(--s-encre2); font-variant-numeric: tabular-nums; }
-.tre-enonce { margin: 0; min-height: 2.6em; font: 700 clamp(1.25rem, 1rem + 1vw, 1.55rem)/1.3 var(--atkinson); }
+.tre-enonce { margin: 0; min-height: 2.6em; font: 700 clamp(1.25rem, 1rem + 1vw, 1.55rem)/1.3 var(--s-texte); }
 .tre-choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-.tre-choix button { min-height: 3.3rem; padding: .5rem .8rem; border: 2px solid var(--s-trait); border-radius: 12px; background: var(--s-carte); color: var(--s-encre);
-  font: 700 1.12rem/1.25 var(--atkinson); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, translate .1s ease; }
+.tre-choix button { min-height: 3.3rem; padding: .5rem .8rem; border: 2px solid var(--s-trait); border-radius: 3px; background: var(--s-carte); color: var(--s-encre);
+  font: 700 1.12rem/1.25 var(--s-texte); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, translate .1s ease; }
 .tre-choix button:hover:not(:disabled) { border-color: var(--s-encre); translate: 0 -1px; }
 .tre-choix button:disabled { cursor: default; }
 .tre-choix button.bon { border-color: var(--t-bon); background: var(--t-bon-pale); color: var(--t-bon); }
 .tre-choix button.faux { border-color: var(--t-faux); background: var(--t-faux-pale); color: var(--t-faux); }
 .tre-choix button.eteint { opacity: .45; }
-.tre-retour { margin: 0; min-height: 4.9em; padding: .7rem .9rem; border-left: 4px solid var(--s-trait); border-radius: 0 10px 10px 0; color: var(--s-encre2); font-size: 1rem; }
-.tre-retour[data-etat="bon"] { border-left-color: var(--t-bon); background: var(--t-bon-pale); color: var(--s-encre); }
-.tre-retour[data-etat="faux"] { border-left-color: var(--t-faux); background: var(--t-faux-pale); color: var(--s-encre); }
+.tre-retour { margin: 0; min-height: 4.9em; padding: .7rem .9rem; border-radius: 3px; background: var(--t-neutre, #EDF3F5); color: var(--s-encre2); font-size: 1rem; }
+.tre-retour[data-etat="bon"] { background: var(--t-bon-pale); color: var(--s-encre); }
+.tre-retour[data-etat="faux"] { background: var(--t-faux-pale); color: var(--s-encre); }
 .tre-retour b { color: inherit; }
 .tre-pied { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .tre-boites { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: .92rem; color: var(--s-encre2); }
 .tre-cases { display: flex; gap: .25rem; }
-.tre-cases i { width: 1.05rem; height: 1.05rem; border-radius: 4px; background: var(--t-vide); transition: background-color .3s ease, scale .3s cubic-bezier(.3, 1.6, .5, 1); }
+.tre-cases i { width: 1.7rem; height: .8rem; border-radius: 7px; background: var(--t-vide); transition: background-color .3s ease, scale .3s cubic-bezier(.3, 1.6, .5, 1); }
 .tre-cases i.plein { background: var(--t-terre); }
 .tre-cases i.vient { scale: 1.3; }
-.tre-suite { min-height: 2.75rem; padding: .5rem 1.1rem; border: 2px solid var(--s-encre); border-radius: 12px; background: var(--s-encre); color: var(--s-fond);
-  font: 700 1rem var(--atkinson); cursor: pointer; box-shadow: 0 3px 0 var(--t-terre); transition: translate .08s ease, opacity .15s ease; }
+.tre-suite { min-height: 2.75rem; padding: .5rem 1.1rem; border: 0; border-radius: 3px; background: var(--s-accent); color: var(--s-sur-accent);
+  font: 700 1rem var(--s-texte); cursor: pointer; transition: translate .08s ease, opacity .15s ease; }
 .tre-suite:hover:not(:disabled) { translate: 0 -1px; }
-.tre-suite:active:not(:disabled) { translate: 0 2px; box-shadow: 0 1px 0 var(--t-terre); }
+.tre-suite:active:not(:disabled) { translate: 0 2px; }
 .tre-suite:disabled { opacity: .35; cursor: default; box-shadow: none; }
 .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; font-size: .92em; margin: 0 .08em; }
 .frac > span + span { border-top: 2px solid currentColor; padding-top: .08em; min-width: 1.1em; text-align: center; }
@@ -530,11 +531,10 @@ section.projection[id], section.bloc[id] { scroll-margin-top: calc(var(--barre-r
 [data-theme="sombre"] .verdict[data-etat="reussi"] { color: #4FD1C5; }
 
 /* ---------- Thème sombre : Tremplin reprend son propre mode nuit ---------- */
-[data-theme="sombre"] .site-tremplin { --s-fond: #161A1F; --s-carte: #20262D; --s-encre: #F0EDE7; --s-encre2: #B1B7BD; --s-trait: #343C45;
-  --s-accent: #F0EDE7; --s-sur-accent: #161A1F; --s-ombre: #E08F76; --s-vif: #EEAB96;
-  --t-carreau: rgba(255, 255, 255, .035); --t-terre: #E08F76; --t-terre-f: #EEAB96; --t-pale: #3B2923;
-  --t-bon: #74BE98; --t-bon-pale: #223228; --t-faux: #EE7F90; --t-faux-pale: #3B2229; --t-vide: #343C45; }
-[data-theme="sombre"] .demo-tremplin { box-shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 14px 34px -18px rgba(0, 0, 0, .7); }
+[data-theme="sombre"] .site-tremplin { --s-fond: #071420; --s-carte: #11262F; --s-encre: #EAF3F4; --s-encre2: #B4CAD0; --s-trait: rgba(234, 243, 244, .24);
+  --s-accent: #EE9478; --s-sur-accent: #26100A; --s-vif: #EAF3F4;
+  --t-terre: #EE9478; --t-terre-f: #F4AE97; --t-pale: #3A2620; --t-eau: #0E7288; --t-ciel2: #14384A; --t-ecume: #BDEFF7; --t-nage: rgba(190, 228, 238, .24); --t-neutre: #1A313B;
+  --t-bon: #67C49E; --t-bon-pale: #163529; --t-faux: #F1808F; --t-faux-pale: #3E2029; --t-vide: #2B4753; }
 
 /* ---------- Thème sombre : la salle de projection ---------- */
 [data-theme="sombre"] .projection { --p-fond: #0A0F1C; --p-trait: #1E2740; --ecran: #121A2E; }
