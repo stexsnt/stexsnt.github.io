@@ -12,7 +12,9 @@
 @font-face { font-family: "CMU Serif"; font-weight: 400; font-style: italic; font-display: swap; src: url(polices/cmu-serif-500-italic.woff2) format("woff2"); }
 @font-face { font-family: "CMU Serif"; font-weight: 700; font-style: normal; font-display: swap; src: url(polices/cmu-serif-700-roman.woff2) format("woff2"); }
 @font-face { font-family: "CMU Sans Serif"; font-weight: 400; font-display: swap; src: url(polices/cmu-sans-serif-500-roman.woff2) format("woff2"); }
-@font-face { font-family: "Zilla Slab"; font-weight: 700; font-display: swap; src: url(polices/zilla-slab-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-weight: 400 900; font-style: normal; font-display: swap; src: url(polices/bodoni-moda-latin.woff2) format("woff2"); }
+@font-face { font-family: "Bodoni Moda"; font-weight: 400 900; font-style: italic; font-display: swap; src: url(polices/bodoni-moda-latin-italique.woff2) format("woff2"); }
+@font-face { font-family: "Big Shoulders"; font-weight: 100 900; font-display: swap; src: url(polices/big-shoulders-latin.woff2) format("woff2"); }
 @font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(polices/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "IBM Plex Sans"; font-weight: 700; font-display: swap; src: url(polices/ibm-plex-sans-latin-700-normal.woff2) format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 700; font-display: swap; src: url(polices/ibm-plex-mono-latin-700-normal.woff2) format("woff2"); }
@@ -92,8 +94,8 @@ a { color: inherit; }
 .verbe:hover .mot, .verbe:focus-visible .mot { translate: .12em 0; }
 .v-mue .mot { font-family: "Anybody", "Arial Black", sans-serif; font-weight: 850; font-stretch: 108%; letter-spacing: -.03em; color: var(--mue); }
 .v-synapse .mot { font-family: "Sora", "Trebuchet MS", sans-serif; font-weight: 700; color: var(--synapse); letter-spacing: -0.045em; font-size: clamp(2.55rem, 1.1rem + 7.2vw, 6.4rem); }
-.v-periple .mot { font-family: "CMU Serif", Georgia, serif; font-weight: 400; font-style: italic; color: var(--periple); letter-spacing: -0.015em; }
-.v-sesame .mot { font-family: "Zilla Slab", Rockwell, serif; font-weight: 700; color: var(--sesame); }
+.v-periple .mot { font-family: "Bodoni Moda", "CMU Serif", Georgia, serif; font-weight: 700; font-style: italic; font-variation-settings: "opsz" 20; color: var(--periple); letter-spacing: -0.012em; }
+.v-sesame .mot { font-family: "Big Shoulders", "Arial Narrow", sans-serif; font-weight: 850; letter-spacing: -.01em; color: var(--sesame); }
 .v-envol .mot { font-family: "STIX Two Text", Georgia, serif; font-weight: 500; color: var(--envol); letter-spacing: -0.035em; }
 /* Tremplin : le point final est la balle du logo, lancée au-dessus de la ligne ; elle rebondit au survol. */
 .v-tremplin .mot { font-family: "Archivo", "Trebuchet MS", sans-serif; font-weight: 800; font-stretch: 112%; color: var(--tremplin); letter-spacing: -0.035em; }
@@ -177,48 +179,36 @@ input[type="range"] { width: 100%; margin: 0; accent-color: var(--s-vif, var(--s
 .verdict[data-etat="reussi"] { color: #0A5D65; font-weight: 700; }
 
 /* ---------- Périple ---------- */
-.site-periple { --s-fond: #0B1026; --s-carte: #0B1026; --s-encre: #F5F3FF; --s-encre2: #B8BEE6; --s-trait: #2A3566;
-  --s-accent: #FFD166; --s-sur-accent: #0B1026; --s-ombre: #B98A1B; --s-vif: #FFD166;
+.site-periple { --s-fond: #0A1030; --s-carte: #0A1030; --s-encre: #F5F3FF; --s-encre2: #BFC8F2; --s-trait: #2E3B78;
+  --s-accent: #FFD166; --s-sur-accent: #0B1026; --s-ombre: transparent; --s-vif: #FFD166; --s-rayon: 99px;
   --s-texte: "CMU Serif", "Latin Modern Roman", Georgia, serif; --s-ui: "CMU Sans Serif", "Segoe UI", system-ui, sans-serif;
-  --s-titre: 400 clamp(2.4rem, 1.3rem + 4.2vw, 4.4rem)/1.04 "CMU Serif", "Latin Modern Roman", Georgia, serif; --s-serrage: -0.01em;
-  --s-enseigne: italic 400 1.9rem "CMU Serif", Georgia, serif;
-  background-image:
-    radial-gradient(1.2px 1.2px at 12% 18%, #F5F3FF 50%, transparent 51%), radial-gradient(1px 1px at 31% 72%, #4CC9F0 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 47% 33%, #F5F3FF 50%, transparent 51%), radial-gradient(1px 1px at 58% 86%, #FFD166 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 69% 12%, #B49CFF 50%, transparent 51%), radial-gradient(1px 1px at 83% 58%, #F5F3FF 50%, transparent 51%),
-    radial-gradient(1.3px 1.3px at 92% 27%, #FF5CA8 50%, transparent 51%), radial-gradient(1px 1px at 6% 61%, #FFD166 50%, transparent 51%),
-    radial-gradient(1px 1px at 24% 42%, #F5F3FF 50%, transparent 51%), radial-gradient(1.2px 1.2px at 76% 91%, #F5F3FF 50%, transparent 51%); }
-.site-periple .chapo { font-size: 1.28rem; line-height: 1.5; }
-.site-periple .reperes { font-size: 1.05rem; }
-.demo-periple { border: 0; padding: 0; background: none; justify-items: center; text-align: center; }
-.polygones { width: min(100%, 21rem); height: auto; overflow: visible; }
-.polygones .dehors { fill: none; stroke: #FF5CA8; stroke-width: 1.3; opacity: .75; }
-.polygones .dedans { fill: none; stroke: #4CC9F0; stroke-width: 1.3; opacity: .6; }
-.polygones .cercle { fill: none; stroke: #4CC9F0; stroke-width: 2.6; }
-.polygones .diametre { stroke: #F5F3FF; stroke-width: 1; stroke-dasharray: 4 5; opacity: .6; }
-.polygones .centre { fill: #FFD166; }
-.demo-periple .reglage input, .demo-sesame .reglage input { margin-top: 0; }
-.demo-periple .reglage { display: grid; width: min(100%, 21rem); grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; font-size: 1.1rem; white-space: nowrap; }
-.encadrement { margin: 0; font: 700 clamp(1.5rem, 1rem + 2.2vw, 2.3rem)/1.2 "CMU Serif", Georgia, serif; color: #8F97CF; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.encadrement b { color: #FFD166; }
-.encadrement i { color: #F5F3FF; font-weight: 400; padding: 0 .1em; }
-.encadrement span { font-weight: 400; padding: 0 .15em; }
-.demo-periple .legende { max-width: 22rem; font-size: 1.1rem; }
+  --s-titre: 700 clamp(2.4rem, 1.3rem + 4vw, 4.3rem)/1 "Bodoni Moda", "CMU Serif", Georgia, serif; --s-serrage: -0.025em;
+  --s-enseigne: italic 700 2.1rem/1 "Bodoni Moda", "CMU Serif", Georgia, serif; position: relative; overflow: hidden; }
+.site-periple h2, .site-periple .enseigne { font-variation-settings: "opsz" 20; } .site-periple .enseigne svg { width: 2.5rem; height: 2.5rem; }
+.per-ciel { position: absolute; inset: 0; } .per-ciel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.site-periple .site-int { position: relative; z-index: 1; align-items: end; min-height: min(46rem, 92vh); } .site-periple .site-texte { align-self: center; }
+.site-periple .chapo { font-size: 1.28rem; line-height: 1.5; color: var(--s-encre); text-shadow: 0 0 .6em #0A1030, 0 0 .3em #0A1030; } .site-periple h2 { text-shadow: 0 0 .5em #0A1030; }
+.site-periple .reperes { font-size: 1.05rem; text-shadow: 0 0 .6em #0A1030, 0 0 .3em #0A1030; }
+.demo-periple { border: 0; border-radius: .3rem; padding: 1.1rem 1.4rem 1.2rem; background: rgba(7, 11, 28, .86); gap: .7rem; }
+.per-escale { margin: 0; display: grid; gap: .15rem; min-height: 4.6rem; align-content: start; } .per-escale span { font-family: var(--s-ui); color: var(--s-encre2); } .per-escale strong { font: 700 1.55rem/1.15 "Bodoni Moda", "CMU Serif", Georgia, serif; font-variation-settings: "opsz" 11; }
+.demo-periple .reglage { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; font-size: 1.1rem; white-space: nowrap; } .demo-periple .reglage input, .demo-sesame .reglage input { margin-top: 0; }
+@media (max-width: 899px) { .per-ciel { position: relative; inset: auto; height: 24rem; } .site-periple .site-int { min-height: 0; } .site-periple { display: flex; flex-direction: column-reverse; } .site-periple .site-int { padding-bottom: 1rem; } .per-ciel { margin-top: -1rem; } }
 
 /* ---------- Sésame ---------- */
-.site-sesame { --s-fond: #0C2028; --s-carte: #153540; --s-encre: #F3EBD8; --s-encre2: #A9BDC2; --s-trait: #2B4A55;
-  --s-accent: #D9A441; --s-sur-accent: #0C2028; --s-ombre: #9A7222; --s-vif: #D9A441;
+.site-sesame { --s-fond: #0E2A33; --s-carte: #0A1F26; --s-encre: #F6EEDB; --s-encre2: #BACCCC; --s-trait: #315965;
+  --s-accent: #E5B04A; --s-sur-accent: #0A1F26; --s-ombre: transparent; --s-vif: #E5B04A; --s-rayon: .25rem;
   --s-texte: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --s-titre: 700 clamp(2.4rem, 1.3rem + 4.2vw, 4.3rem)/1.02 "Zilla Slab", Rockwell, serif; --s-serrage: -0.02em;
-  --s-enseigne: 700 1.7rem "Zilla Slab", Rockwell, serif;
-  background-image: repeating-linear-gradient(90deg, rgba(243, 235, 216, .035) 0 1px, transparent 1px 3.2rem); }
-.demo-sesame { border-top: 5px solid #D9A441; border-radius: 4px 4px 18px 18px; }
-.champ { display: grid; gap: .5rem; font: 700 1rem "IBM Plex Sans", sans-serif; color: #A9BDC2; }
-.champ input { width: 100%; background: #0C2028; color: #F3EBD8; border: 1px solid #2B4A55; border-radius: 10px; padding: .7rem .9rem;
+  --s-titre: 880 clamp(2.8rem, 1.4rem + 5vw, 5.4rem)/.94 "Big Shoulders", "Arial Narrow", sans-serif; --s-serrage: -0.005em; --s-enseigne: 800 1.6rem/1 "Big Shoulders", "Arial Narrow", sans-serif; }
+.site-sesame .site-int { padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+.ses-mot { display: flex; gap: 2px; } .ses-mot i { font-style: normal; text-transform: uppercase; display: grid; place-items: center; width: 1.6rem; height: 2.35rem; color: #0E2A33; background: linear-gradient(#8C7F63, #F6EEDB 28%, #F6EEDB 66%, #8C7F63); } .ses-mot i:last-child { background: linear-gradient(#8A5F12, #F2B93B 28%, #F2B93B 66%, #8A5F12); }
+.ses-cadenas { display: block; width: 100%; margin-bottom: 1.6rem; }
+.demo-sesame { border: 0; border-radius: 0; }
+.champ { display: grid; gap: .5rem; font: 700 1rem "IBM Plex Sans", sans-serif; color: #BACCCC; }
+.champ input { width: 100%; background: #0E2A33; color: #F3EBD8; border: 1px solid #2B4A55; border-radius: .2rem; padding: .7rem .9rem;
   font: 700 1.05rem "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .14em; }
-.demo-sesame .reglage { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; color: #A9BDC2; white-space: nowrap; }
+.demo-sesame .reglage { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; color: #BACCCC; white-space: nowrap; }
 .demo-sesame .reglage output { font: 700 1.3rem "IBM Plex Mono", ui-monospace, monospace; display: inline-block; min-width: 1.4em; }
-.chiffre { margin: 0; min-height: 2.8em; color: #E5B95C; font: 700 clamp(1.25rem, .9rem + 1.6vw, 1.9rem)/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .14em; overflow-wrap: anywhere; }
+.chiffre { margin: 0; min-height: 1.4em; color: #F2B93B; font: 700 clamp(1.25rem, .9rem + 1.6vw, 1.9rem)/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .14em; overflow-wrap: anywhere; }
 
 /* ---------- Tremplin ---------- */
 .site-tremplin { --s-fond: #A9DCE6; --s-carte: #FFFFFF; --s-encre: #0F2C38; --s-encre2: #34505C; --s-trait: rgba(15, 44, 56, .22);

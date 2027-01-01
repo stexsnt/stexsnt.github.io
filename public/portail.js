@@ -132,39 +132,22 @@
     maj();
   })();
 
-  /* ---------- Périple : Archimède encadre pi ---------- */
+  /* ---------- Périple : le globe suit la route, les villes déjà visitées s'allument (dessin : globe.js) ---------- */
   (function periple() {
-    const curseur = $("per-n"), fig = $("per-fig");
-    if (!curseur) return;
-    const COTES = [6, 12, 24, 48, 96], C = 140, R = 104;
-    const poly = (n, r) => Array.from({ length: n }, (_, k) => {
-      const t = -Math.PI / 2 + (2 * Math.PI * k) / n;
-      return (C + r * Math.cos(t)).toFixed(2) + "," + (C + r * Math.sin(t)).toFixed(2);
-    }).join(" ");
-    const maj = () => {
-      const n = COTES[+curseur.value];
-      $("per-n-v").textContent = n;
-      fig.innerHTML =
-        `<polygon class="dehors" points="${poly(n, R / Math.cos(Math.PI / n))}"/>` +
-        `<polygon class="dedans" points="${poly(n, R)}"/>` +
-        `<circle class="cercle" cx="${C}" cy="${C}" r="${R}"/>` +
-        `<line class="diametre" x1="${C - R}" y1="${C}" x2="${C + R}" y2="${C}"/>` +
-        `<circle class="centre" cx="${C}" cy="${C}" r="3"/>`;
-      // Un encadrement s'arrondit vers l'extérieur : par défaut à gauche, par excès à droite.
-      const bas = fr(Math.floor(n * Math.sin(Math.PI / n) * 1e4 + 1e-7) / 1e4, 4);
-      const haut = fr(Math.ceil(n * Math.tan(Math.PI / n) * 1e4 - 1e-7) / 1e4, 4);
-      let k = 0;
-      while (k < bas.length && bas[k] === haut[k]) k++;
-      const marque = s => `<b>${s.slice(0, k)}</b>${s.slice(k)}`;
-      $("per-enc").innerHTML = `${marque(bas)} <span>&lt;</span> <i>π</i> <span>&lt;</span> ${marque(haut)}`;
-    };
-    curseur.addEventListener("input", maj);
-    maj();
+    const curseur = $("per-n"), ciel = $("per-ciel"), texte = $("per-escale");
+    if (!curseur || typeof GlobePortail === "undefined") return;
+    let monte = false;
+    const dire = () => { const e = GlobePortail.ROUTE[+curseur.value]; texte.innerHTML = ""; const d = document.createElement("span"), t = document.createElement("strong"); d.textContent = `${e.date}, ${e.lieu}`; t.textContent = e.nom; texte.append(d, t); };
+    const monter = () => { if (monte) return; monte = true; GlobePortail.regler(+curseur.value); GlobePortail.monter(ciel); };
+    curseur.addEventListener("input", () => { dire(); monter(); GlobePortail.aller(+curseur.value); });
+    dire();
+    // Le globe n'est dessiné qu'à l'approche de la bande.
+    if ("IntersectionObserver" in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { monter(); o.disconnect(); } }, { rootMargin: "600px 0px" }); o.observe(ciel); } else monter();
   })();
 
   /* ---------- Sésame : le chiffre de César ---------- */
   (function sesame() {
-    const msg = $("ses-msg"), cle = $("ses-cle"), sortie = $("ses-sortie");
+    const msg = $("ses-msg"), cle = $("ses-cle"), sortie = $("ses-sortie"); let tourner = () => {};
     if (!msg) return;
     const net = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z ]/g, "");
     const maj = () => {
@@ -173,11 +156,14 @@
       const k = +cle.value;
       $("ses-cle-v").textContent = k;
       sortie.textContent = propre.replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0) - 65 + k) % 26 + 65)) || " ";
+      tourner();
     };
     msg.addEventListener("input", maj);
     cle.addEventListener("input", maj);
     maj();
+    if (typeof CadenasMessage !== "undefined") tourner = CadenasMessage($("ses-cadenas"), msg, cle, maj);
   })();
+
   /* ---------- Tremplin : une question flash, avec un retour ciblé pour chaque erreur classique ---------- */
   (function tremplin() {
     const enonce = $("tre-enonce"), choix = $("tre-choix"), retour = $("tre-retour"), suite = $("tre-suite"),
